@@ -10,6 +10,7 @@ import type { AcBlueprint, AcResult } from "../ac/types";
 import type { CvData } from "../cv/types";
 import type { VoiceBlueprint, VoiceResult } from "../voice/types";
 import type { BigFiveInput, BigFiveResult } from "../bigfive/types";
+import { REOPEN_RESETS, resetLedger, type SpendLedger } from "../spend/policy";
 
 let _sb: SupabaseClient | null = null;
 function sb(): SupabaseClient {
@@ -46,6 +47,7 @@ function toCandidate(r: any): Candidate {
     voiceResult: r.voice_result ?? undefined,
     bigFive: r.bigfive ?? undefined,
     reopened: r.reopened ?? undefined,
+    spend: r.spend ?? undefined,
   };
 }
 function toProcess(r: any, candidates: Candidate[]): Process {
@@ -121,6 +123,9 @@ export async function reopenCandidate(candidateId: string, verticals: ReopenVert
   patch.reopened = Object.keys(reopened).length ? reopened : null;
   const { error } = await sb().from("candidates").update(patch).eq("id", candidateId);
   if (error) throw error;
+  // Reabrir devuelve el presupuesto de gasto de esas verticales (compare-and-swap, ver abajo).
+  const kinds = verticals.flatMap((v) => REOPEN_RESETS[v]);
+  if (kinds.length) await updateSpend(candidateId, (cur) => resetLedger(cur, kinds));
 }
 
 export async function clearReopened(candidateId: string, vertical: ReopenVertical) {
@@ -203,4 +208,31 @@ export async function saveBigFive(candidateId: string, input: BigFiveInput, resu
 export async function saveProcessTests(processId: string, tests: Record<string, boolean>) {
   const { error } = await sb().from("processes").update({ tests }).eq("id", processId);
   if (error) throw error;
+}
+
+// Presupuesto de gasto con compare-and-swap sobre la columna jsonb `spend` (ver
+// docs/migrations/2026-12-candidates-spend.sql). El UPDATE solo aplica si `spend.v` sigue siendo
+// el que leímos; Postgres re-evalúa el WHERE tras el lock de la fila, así que de dos peticiones
+// concurrentes solo una escribe y la otra reintenta con el valor nuevo. Nadie más escribe
+// `spend`, de modo que los demás UPDATE (cv, ac_result, ...) no lo pisan.
+const CAS_ATTEMPTS = 8;
+
+export async function updateSpend(
+  candidateId: string,
+  next: (cur: SpendLedger | undefined) => SpendLedger | null
+): Promise<{ applied: boolean; ledger: SpendLedger | undefined }> {
+  for (let attempt = 0; attempt < CAS_ATTEMPTS; attempt++) {
+    const { data: row, error } = await sb().from("candidates").select("spend").eq("id", candidateId).maybeSingle();
+    if (error) throw error;
+    if (!row) throw new Error("Candidato no encontrado");
+    const cur = (row.spend ?? undefined) as SpendLedger | undefined;
+    const n = next(cur);
+    if (!n) return { applied: false, ledger: cur };
+    const base = sb().from("candidates").update({ spend: n }).eq("id", candidateId);
+    const guarded = cur ? base.eq("spend->>v", String(cur.v)) : base.is("spend", null);
+    const { data: written, error: werr } = await guarded.select("id");
+    if (werr) throw werr;
+    if (written && written.length === 1) return { applied: true, ledger: n };
+  }
+  throw new Error("spend: demasiada contención, reintenta");
 }

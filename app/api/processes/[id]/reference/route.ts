@@ -3,6 +3,7 @@ import { getProcess, saveReference } from "@/lib/store";
 import { evaluadorUno } from "@/lib/ai";
 import type { ReferenceProfile } from "@/lib/types";
 import { requireRecruiterApi } from "@/lib/auth/server";
+import { processPromptText } from "@/lib/spend/policy";
 
 export const maxDuration = 60;
 
@@ -15,7 +16,8 @@ export async function POST(_req: Request, { params }: { params: { id: string } }
   if (denied) return denied;
   const proc = await getProcess(params.id);
   if (!proc) return NextResponse.json({ error: "Proceso no encontrado" }, { status: 404 });
-  const reference = await evaluadorUno(proc.puestoText, proc.empresaText);
+  const { puesto, empresa } = processPromptText(proc);
+  const reference = await evaluadorUno(puesto, empresa);
   await saveReference(proc.id, reference);
   return NextResponse.json(reference);
 }

@@ -4,6 +4,7 @@ import type { AcBlueprint, AcResult } from "./ac/types";
 import type { CvData } from "./cv/types";
 import type { VoiceBlueprint, VoiceResult } from "./voice/types";
 import type { BigFiveCapture } from "./bigfive/types";
+import type { SpendLedger } from "./spend/policy";
 
 export interface ReferenceProfile {
   source: "ai" | "none";
@@ -43,6 +44,8 @@ export interface Candidate {
   // Snapshot de los datos previos cuando se reabre una vertical, para comparar al rehacer
   // y solo recalcular lo que cambió (de momento solo HUMAN).
   reopened?: ReopenSnapshot;
+  // Presupuesto de gasto (IA/voz) consumido por este candidato. Ver lib/spend/policy.ts.
+  spend?: SpendLedger;
 }
 
 export interface ReopenSnapshot {

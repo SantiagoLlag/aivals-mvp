@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useT } from "@/components/LangProvider";
 import type { AcBlueprint } from "@/lib/ac/types";
+import { LIMITS } from "@/lib/spend/policy";
 
 const ACCIONES = [
   { v: "Responder yo", en: "Reply myself", icon: "✍️" },
@@ -133,7 +134,7 @@ export default function AcRunner({
               </div>
               <div>
                 <div className="label">{t("¿Por qué? (2-3 líneas)", "Why? (2-3 lines)")}</div>
-                <textarea className="textarea" placeholder={t("Explica tu decisión: prioridad, a quién delegas, qué instrucción das…", "Explain your decision: priority, who you delegate to, what instructions you give…")}
+                <textarea className="textarea" maxLength={LIMITS.acTextChars} placeholder={t("Explica tu decisión: prioridad, a quién delegas, qué instrucción das…", "Explain your decision: priority, who you delegate to, what instructions you give…")}
                   value={charola[it.id]?.rationale ?? ""}
                   onChange={(e) => setCharola((c) => ({ ...c, [it.id]: { ...(c[it.id] ?? {}), rationale: e.target.value } }))} />
               </div>
@@ -152,7 +153,7 @@ export default function AcRunner({
               <div className="text-[11px] text-neutral-400">{t(`Situación ${i + 1} de ${escenarios.length}`, `Situation ${i + 1} of ${escenarios.length}`)}</div>
               <p className="text-sm text-neutral-700">{es.situacion}</p>
               <p className="text-sm font-medium">{es.pregunta}</p>
-              <textarea className="textarea" placeholder={t("Tu respuesta…", "Your answer…")}
+              <textarea className="textarea" maxLength={LIMITS.acTextChars} placeholder={t("Tu respuesta…", "Your answer…")}
                 value={sjt[es.id] ?? ""}
                 onChange={(e) => setSjt((s) => ({ ...s, [es.id]: e.target.value }))} />
             </div>

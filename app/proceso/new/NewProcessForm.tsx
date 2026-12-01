@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useT } from "@/components/LangProvider";
+import { LIMITS } from "@/lib/spend/policy";
 
 export default function NewProcessForm({ linkedinImport }: { linkedinImport?: boolean }) {
   const { t } = useT();
@@ -113,17 +114,17 @@ export default function NewProcessForm({ linkedinImport }: { linkedinImport?: bo
       <form onSubmit={submit} className="card space-y-4">
         <div>
           <label className="label">{t("Nombre del proceso", "Process name")}</label>
-          <input className="input" required value={name} onChange={(e) => setName(e.target.value)}
+          <input className="input" required maxLength={LIMITS.nameChars} value={name} onChange={(e) => setName(e.target.value)}
             placeholder={t("Ej. Gerente de Operaciones — Hotel X", "e.g. Operations Manager — Hotel X")} />
         </div>
         <div>
           <label className="label">{t("Descripción del puesto", "Job description")}</label>
-          <textarea className="input min-h-[120px]" value={puestoText} onChange={(e) => setPuesto(e.target.value)}
+          <textarea className="input min-h-[120px]" maxLength={LIMITS.puestoChars} value={puestoText} onChange={(e) => setPuesto(e.target.value)}
             placeholder={t("Responsabilidades, requisitos, competencias esperadas...", "Responsibilities, requirements, expected competencies...")} />
         </div>
         <div>
           <label className="label">{t("Perfil de la empresa", "Company profile")}</label>
-          <textarea className="input min-h-[100px]" value={empresaText} onChange={(e) => setEmpresa(e.target.value)}
+          <textarea className="input min-h-[100px]" maxLength={LIMITS.empresaChars} value={empresaText} onChange={(e) => setEmpresa(e.target.value)}
             placeholder={t("Sector, cultura, valores, estilo de liderazgo...", "Industry, culture, values, leadership style...")} />
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}

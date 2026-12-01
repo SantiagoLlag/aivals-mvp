@@ -31,3 +31,4 @@ export const saveVoiceBlueprint = impl.saveVoiceBlueprint;
 export const saveVoiceResult = impl.saveVoiceResult;
 export const saveBigFive = impl.saveBigFive;
 export const saveProcessTests = impl.saveProcessTests;
+export const updateSpend = impl.updateSpend;

@@ -1,6 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
 import { useT } from "@/components/LangProvider";
+import { LIMITS } from "@/lib/spend/policy";
+
+const MAX_MB = LIMITS.cvFileBytes / 1024 / 1024;
 
 export default function CvUpload({ token, candidateName }: { token: string; candidateName: string }) {
   const { t } = useT();
@@ -15,7 +18,7 @@ export default function CvUpload({ token, candidateName }: { token: string; cand
     setError(null);
     if (!f) return;
     if (f.type !== "application/pdf") { setError(t("El CV debe ser un archivo PDF.", "The CV must be a PDF file.")); return; }
-    if (f.size > 10 * 1024 * 1024) { setError(t("El archivo es muy grande (máx. 10 MB).", "The file is too large (max. 10 MB).")); return; }
+    if (f.size > LIMITS.cvFileBytes) { setError(t(`El archivo es muy grande (máx. ${MAX_MB} MB).`, `The file is too large (max. ${MAX_MB} MB).`)); return; }
     setFile(f);
   }
 
@@ -71,7 +74,7 @@ export default function CvUpload({ token, candidateName }: { token: string; cand
           <div>
             <div className="text-3xl mb-2">⬆️</div>
             <div className="text-sm font-medium">{t("Arrastra tu PDF aquí o haz clic para elegirlo", "Drag your PDF here or click to choose it")}</div>
-            <div className="text-xs text-neutral-500 mt-1">{t("Solo PDF · máx. 10 MB", "PDF only · max. 10 MB")}</div>
+            <div className="text-xs text-neutral-500 mt-1">{t(`Solo PDF · máx. ${MAX_MB} MB`, `PDF only · max. ${MAX_MB} MB`)}</div>
           </div>
         )}
       </div>

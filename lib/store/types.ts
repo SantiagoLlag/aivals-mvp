@@ -6,6 +6,7 @@ import type { AcBlueprint, AcResult } from "../ac/types";
 import type { CvData } from "../cv/types";
 import type { VoiceBlueprint, VoiceResult } from "../voice/types";
 import type { BigFiveInput, BigFiveResult } from "../bigfive/types";
+import type { SpendLedger } from "../spend/policy";
 
 export type ReopenVertical = "human" | "cv" | "ac" | "voz" | "bigfive";
 
@@ -37,4 +38,11 @@ export interface StoreApi {
   saveBigFive(candidateId: string, input: BigFiveInput, result: BigFiveResult): Promise<void>;
   // Guarda qué tests aplica el proceso (mapa key del catálogo -> on/off).
   saveProcessTests(processId: string, tests: Record<string, boolean>): Promise<void>;
+  // Cambia el presupuesto de gasto del candidato de forma ATÓMICA: `next` recibe el valor
+  // actual y devuelve el nuevo, o null para no escribir (p. ej. presupuesto agotado).
+  // applied=false => no se escribió. Lanza si el candidato no existe o el store falla.
+  updateSpend(
+    candidateId: string,
+    next: (cur: SpendLedger | undefined) => SpendLedger | null
+  ): Promise<{ applied: boolean; ledger: SpendLedger | undefined }>;
 }

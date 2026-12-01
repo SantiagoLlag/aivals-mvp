@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useT } from "@/components/LangProvider";
 
-type Cand = { id: string; name: string; token: string; status: string; human: boolean; cv: boolean; ac: boolean; voice: boolean; bigfive: boolean };
+// blocked: verticales con el presupuesto de IA/voz agotado sin resultado guardado (p. ej. agotó
+// los intentos de llamada). Se ofrecen en "Reabrir" para liberarlas (lib/spend/policy.ts).
+type Cand = { id: string; name: string; token: string; status: string; human: boolean; cv: boolean; ac: boolean; voice: boolean; bigfive: boolean; blocked?: string[] };
 
 export default function ProcessClient({ processId, candidates, reabrir, bigfive }: { processId: string; candidates: Cand[]; reabrir?: boolean; bigfive?: boolean }) {
   const router = useRouter();
@@ -52,9 +54,9 @@ export default function ProcessClient({ processId, candidates, reabrir, bigfive 
   const VERTS = [
     { key: "human" as const, label: "HUMAN", has: (c: Cand) => c.human },
     ...(bigfive ? [{ key: "bigfive" as const, label: "Big Five", has: (c: Cand) => c.bigfive }] : []),
-    { key: "cv" as const, label: "CV", has: (c: Cand) => c.cv },
-    { key: "ac" as const, label: "AC", has: (c: Cand) => c.ac },
-    { key: "voz" as const, label: t("Voz", "Voice"), has: (c: Cand) => c.voice },
+    { key: "cv" as const, label: "CV", has: (c: Cand) => c.cv || !!c.blocked?.includes("cv") },
+    { key: "ac" as const, label: "AC", has: (c: Cand) => c.ac || !!c.blocked?.includes("ac") },
+    { key: "voz" as const, label: t("Voz", "Voice"), has: (c: Cand) => c.voice || !!c.blocked?.includes("voz") },
   ];
   async function doReopen(c: Cand) {
     const verticals = VERTS.filter((v) => reopenSel[v.key] && v.has(c)).map((v) => v.key);
@@ -101,6 +103,7 @@ export default function ProcessClient({ processId, candidates, reabrir, bigfive 
         <div className="grid gap-2">
           {candidates.map((c) => {
             const hasData = c.human || c.cv || c.ac || c.voice || (!!bigfive && c.bigfive);
+            const canReopen = hasData || !!c.blocked?.length;
             return (
               <div key={c.id} className="card py-3">
                 <div className="flex items-center justify-between gap-3">
@@ -122,7 +125,7 @@ export default function ProcessClient({ processId, candidates, reabrir, bigfive 
                     <a href={`/test/${c.token}`} target="_blank" rel="noopener noreferrer" className="btn-ghost text-xs" title={t("Abrir el test del candidato en otra pestaña", "Open the candidate's test in another tab")}>
                       {t("Abrir ↗", "Open ↗")}
                     </a>
-                    {reabrir && hasData && (
+                    {reabrir && canReopen && (
                       <button onClick={() => { setReopenFor((f) => (f === c.id ? null : c.id)); setReopenSel({}); setError(null); }} className="btn-ghost text-xs">
                         {reopenFor === c.id ? t("Cancelar", "Cancel") : t("Reabrir", "Reopen")}
                       </button>

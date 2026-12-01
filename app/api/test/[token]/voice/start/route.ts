@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { getCandidateByToken } from "@/lib/store";
 import { getSignedUrl, voiceEnabled } from "@/lib/voice/elevenlabs";
+import { claimSpend, releaseSpend, spendExhausted } from "@/lib/spend/server";
 
 // Devuelve la URL firmada + las variables dinámicas para que el candidato hable con el agente.
+// Cada URL firmada abre una llamada: hasta VOICE_START_LIMIT (default 3) por candidato.
+// No lee el body.
 export async function POST(_req: Request, { params }: { params: { token: string } }) {
   if (!voiceEnabled()) return NextResponse.json({ error: "Voz no configurada" }, { status: 503 });
   const found = await getCandidateByToken(params.token);
@@ -11,6 +14,12 @@ export async function POST(_req: Request, { params }: { params: { token: string 
   const bp = proc.voiceBlueprint;
   if (!bp?.approved) return NextResponse.json({ error: "Ejercicio no disponible" }, { status: 400 });
   if (candidate.voiceResult) return NextResponse.json({ error: "Ya completado" }, { status: 409 });
+  // La llamada ya se está guardando/calificando: no se abre otra.
+  const scoring = spendExhausted(candidate.spend, "voiceScore");
+  if (scoring) return scoring;
+
+  const over = await claimSpend(candidate.id, "voiceStart");
+  if (over) return over;
 
   try {
     const signedUrl = await getSignedUrl();
@@ -25,6 +34,8 @@ export async function POST(_req: Request, { params }: { params: { token: string 
     };
     return NextResponse.json({ signedUrl, dynamicVariables });
   } catch (e: any) {
+    // Sin URL firmada no hubo llamada: se devuelve el intento.
+    await releaseSpend(candidate.id, "voiceStart");
     return NextResponse.json({ error: "No se pudo iniciar la llamada", detail: String(e?.message ?? e) }, { status: 502 });
   }
 }

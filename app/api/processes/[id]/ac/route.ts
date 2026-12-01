@@ -3,6 +3,8 @@ import { getProcess, saveAcBlueprint } from "@/lib/store";
 import { generateAcBlueprint } from "@/lib/ac/ai";
 import { sanitizeCustomization, hasCustomization } from "@/lib/ac/customize";
 import { requireRecruiterApi } from "@/lib/auth/server";
+import { LIMITS, processPromptText } from "@/lib/spend/policy";
+import { readJsonCapped } from "@/lib/spend/server";
 
 // Genera (o regenera) el ejercicio de Assessment Center calibrado al puesto/empresa.
 // Body opcional: { customization: {...} } cuando el psicólogo eligió "Personalizar".
@@ -11,10 +13,12 @@ export async function POST(req: Request, { params }: { params: { id: string } })
   if (denied) return denied;
   const proc = await getProcess(params.id);
   if (!proc) return NextResponse.json({ error: "Proceso no encontrado" }, { status: 404 });
-  const body = (await req.json().catch(() => ({}))) as { customization?: unknown };
-  const customization = sanitizeCustomization(body?.customization);
+  const body = await readJsonCapped(req, LIMITS.acGenBodyBytes);
+  if (!body.ok) return body.res;
+  const customization = sanitizeCustomization((body.data as { customization?: unknown })?.customization);
+  const { puesto, empresa } = processPromptText(proc);
   const blueprint = await generateAcBlueprint(
-    proc.puestoText, proc.empresaText, proc.reference?.raw,
+    puesto, empresa, proc.reference?.raw,
     hasCustomization(customization) ? customization : undefined
   );
   await saveAcBlueprint(proc.id, blueprint);

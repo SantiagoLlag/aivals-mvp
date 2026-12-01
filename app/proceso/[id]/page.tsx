@@ -14,6 +14,7 @@ import TestsPanel from "./TestsPanel";
 import SetupChecklist from "./SetupChecklist";
 import ConfigSection from "./ConfigSection";
 import { requireRecruiterPage } from "@/lib/auth/server";
+import { blockedVerticals } from "@/lib/spend/policy";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +65,7 @@ export default async function ProcessPage({ params }: { params: { id: string } }
           candidates={proc.candidates.map((c) => ({
             id: c.id, name: c.name, token: c.token, status: c.status,
             human: !!c.result, cv: !!c.cv, ac: !!c.acResult, voice: !!c.voiceResult,
-            bigfive: !!c.bigFive?.result,
+            bigfive: !!c.bigFive?.result, blocked: blockedVerticals(c),
           }))}
         />
       </div>
@@ -116,7 +117,7 @@ export default async function ProcessPage({ params }: { params: { id: string } }
         candidates={proc.candidates.map((c) => ({
           id: c.id, name: c.name, token: c.token, status: c.status,
           human: !!c.result, cv: !!c.cv, ac: !!c.acResult, voice: !!c.voiceResult,
-          bigfive: !!c.bigFive?.result,
+          bigfive: !!c.bigFive?.result, blocked: blockedVerticals(c),
         }))}
       />
 
