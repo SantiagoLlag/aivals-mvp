@@ -2,12 +2,21 @@
 // 1) Refresca la sesión de Supabase Auth (los server components no pueden escribir cookies).
 // 2) Corta temprano: sin sesión de psicólogo autorizado, las páginas redirigen a /login y las
 //    rutas /api responden 401/403. El flujo del candidato (/test, /api/test) pasa sin tocarse.
+// 3) Modo demo (DEMO_MODE=1): toda ruta /api responde 403 y las páginas pasan sin sesión; no se
+//    contacta Supabase. Cada handler y cada página repite la decisión por su cuenta.
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { devBypassActive, isAuthorizedRecruiter, isPublicPath, parseAllowlist } from "@/lib/auth/policy";
+import { DEMO_REFUSAL_MESSAGE, demoModeActive } from "@/lib/demo/mode";
 
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  if (demoModeActive(process.env)) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: DEMO_REFUSAL_MESSAGE, demo: true }, { status: 403 });
+    }
+    return NextResponse.next();
+  }
   if (isPublicPath(pathname) || devBypassActive(process.env)) return NextResponse.next();
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

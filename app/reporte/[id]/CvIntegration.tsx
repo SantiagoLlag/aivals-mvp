@@ -2,12 +2,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useT } from "@/components/LangProvider";
+import { useDemo, DemoHint } from "@/components/Demo";
 import type { CvIntegratedEval } from "@/lib/cv/types";
 
 export default function CvIntegration({
   candidateId, initial, canIntegrate, aiEnabled,
 }: { candidateId: string; initial: CvIntegratedEval | null; canIntegrate: boolean; aiEnabled: boolean }) {
   const { t } = useT();
+  const demo = useDemo();
   const router = useRouter();
   const [data, setData] = useState<CvIntegratedEval | null>(initial);
   const [busy, setBusy] = useState(false);
@@ -34,10 +36,11 @@ export default function CvIntegration({
     return (
       <div className="space-y-2">
         <p className="text-sm text-neutral-600">{t("Cruza la evidencia del CV con los rasgos de HUMAN para detectar congruencias y discrepancias.", "Cross-reference the CV evidence with the HUMAN traits to detect congruences and discrepancies.")}</p>
-        <button className="btn-primary text-sm" disabled={busy || !aiEnabled} onClick={run}>
+        <button className="btn-primary text-sm" disabled={busy || !aiEnabled || demo} onClick={run}>
           {busy ? t("Integrando…", "Integrating…") : t("Evaluar CV + HUMAN en conjunto", "Evaluate CV + HUMAN together")}
         </button>
-        {!aiEnabled && <p className="text-xs text-amber-600">{t("Requiere la capa de IA.", "Requires the AI layer.")}</p>}
+        {!aiEnabled && !demo && <p className="text-xs text-amber-600">{t("Requiere la capa de IA.", "Requires the AI layer.")}</p>}
+        <DemoHint />
         {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
     );
@@ -68,7 +71,7 @@ export default function CvIntegration({
       )}
       {data.summary && <p className="text-sm text-neutral-700 border-t border-line pt-2">{data.summary}</p>}
 
-      <button className="text-xs text-accent" disabled={busy} onClick={run}>{busy ? t("Regenerando…", "Regenerating…") : t("↻ Regenerar integración", "↻ Regenerate integration")}</button>
+      <button className="text-xs text-accent disabled:opacity-50" disabled={busy || demo} onClick={run}>{busy ? t("Regenerando…", "Regenerating…") : t("↻ Regenerar integración", "↻ Regenerate integration")}</button>
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   );

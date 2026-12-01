@@ -1,5 +1,15 @@
 # Aivals — MVP
 
+> **Estado: prototipo (junio–julio 2026), sin desarrollo activo.** Se conserva como muestra de diseño: motor de
+> scoring determinista con caso gold, captura separada de calificación y el agente de voz que actúa pero no califica.
+> El despliegue público corre en **modo demo** (ver [Demo pública](#demo-pública)): datos sintéticos, solo lectura,
+> sin llamadas a IA ni a voz.
+>
+> **Lo que haría distinto hoy:** evals de los evaluadores IA (casos calificados a ciegas por un psicólogo, umbral de
+> acuerdo y estabilidad, corriendo en CI) antes de confiar en un puntaje; salida con esquema validado en lugar de
+> parsear JSON y rellenar con defaults; el CV y los transcripts tratados como datos no confiables frente a prompt
+> injection; consentimiento y retención de datos del candidato desde el primer día.
+
 Sistema de evaluación de talento para psicología organizacional. La IA **amplifica** al psicólogo
 (human-in-the-loop): la IA es insumo, nunca veredicto. Stack: **Next.js (App Router) + Supabase + Claude + ElevenLabs**.
 
@@ -23,6 +33,8 @@ Evaluadores IA: **UNO** (perfil de referencia del puesto), **DOS** (interpreta H
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave anon de Supabase: solo valida la sesión del psicólogo (Supabase Auth) | — |
 | `RECRUITER_EMAILS` | Correos con acceso al panel, separados por coma. Vacía = nadie entra | — |
 | `AUTH_DEV_BYPASS` | Solo local: `1` con `pnpm dev` salta el login (ignorada en producción) | — |
+| `DEMO_MODE` | Solo en el proyecto de la demo pública: `1` = datos sintéticos, solo lectura (ver **Demo pública**) | — |
+| `DEMO_PUBLIC_URL` | Opcional, en producción: URL `https://` de la demo para que `/tour` enlace a ella | — |
 
 > En producción **Supabase es obligatorio** (el filesystem de Vercel es de solo lectura; el store de archivo solo aplica en local). Si `SUPABASE_SERVICE_ROLE_KEY` está definida, la app usa Supabase automáticamente.
 
@@ -48,6 +60,39 @@ Configurar en Supabase (una vez):
 Todos los psicólogos de la lista ven todos los procesos (un solo despacho). Separar datos por psicólogo/organización
 (`owner_id`/`org_id`) es un paso posterior.
 
+## Demo pública
+El despliegue público corre con `DEMO_MODE=1`, para que cualquiera vea el producto real sin cuenta y sin tocar datos ni gastar:
+
+- **Qué muestra**: el panel, dos procesos, seis candidatos, reportes completos (HUMAN, Big Five, CV, Assessment
+  Center, role-play por voz, interpretación y triangulación) y el comparador. Todo sale de `lib/demo/fixtures.json`:
+  **datos sintéticos** (personas y empresas ficticias) generados por `pnpm demo:fixtures`; los puntajes HUMAN y Big Five
+  son los que calculan los motores reales sobre respuestas generadas. Arriba de cada página aparece
+  «Demo: datos sintéticos, solo lectura».
+- **Qué no hace**: con `DEMO_MODE=1` el store de Supabase y la service role no se usan aunque sus variables existan;
+  **toda** ruta `/api` responde `403` (crear, editar, reabrir, IA, CV, voz/ElevenLabs, importar de LinkedIn, login);
+  la IA y la voz quedan apagadas en el código aunque haya claves; el flujo del candidato (`/test/<token>`) está cerrado
+  (enviar respuestas escribiría datos y el CV, el AC y la voz gastan). Los botones de acción se ven deshabilitados,
+  pero el control es el servidor.
+- **Cómo se aplica**: `lib/demo/mode.ts` decide (`DEMO_MODE` exactamente `1`); `lib/store/index.ts` elige el store de
+  fixtures; `requireRecruiterApi()` responde 403 y las rutas del candidato y de login llaman `rejectInDemo()`;
+  `middleware.ts` repite el corte. `pnpm test:demo` llama a **todos** los handlers de `app/api` con `DEMO_MODE=1` y
+  credenciales falsas, con la red bloqueada, y falla si alguno no responde 403 o si algo intenta conectarse.
+- **Si alguien pone `DEMO_MODE=1` por error en producción**: el sitio muestra los datos sintéticos en solo lectura con
+  el banner, el flujo de candidatos se cierra y nada se escribe; los datos reales no se leen. Se corrige quitando la
+  variable y redeployando.
+
+Para correrla como un proyecto de Vercel aparte (si algún día vuelve a haber una instancia con datos reales):
+1. Vercel → **Add New → Project** → importa este mismo repositorio (p. ej. con el nombre `aivals-demo`).
+2. **Environment Variables**: solo `DEMO_MODE` = `1` (Production y Preview). **No** agregues variables de Supabase,
+   `ANTHROPIC_API_KEY`, `ELEVENLABS_*` ni `RECRUITER_EMAILS`.
+3. Deploy. Comprueba el banner en `/` y que `curl -X POST https://<demo>/api/processes` responde `403`.
+4. Si el dominio pide login de Vercel, en **Settings → Deployment Protection** deja Production sin protección.
+5. Opcional: en el proyecto de producción define `DEMO_PUBLIC_URL=https://<demo>` y redeploya; `/tour` enlazará el
+   reporte, el panel y el formulario a la demo.
+
+Ambos proyectos despliegan desde `main`: cada push actualiza los dos. Para cambiar los datos de la demo, edita
+`scripts/build-demo-fixtures.ts` y corre `pnpm demo:fixtures` (`pnpm test:demo` exige que el JSON coincida).
+
 ## Notas de despliegue en Vercel
 - Varias rutas de IA tardan 30–70 s (calificación AC/CV/voz, generación de casos). Llevan `maxDuration` 60–120 s → requieren **Vercel Pro** (o Fluid Compute). En **Hobby** (límite ~10 s) esas rutas harían timeout.
 - El esquema de Supabase ya está migrado (tablas `processes`, `candidates` con columnas JSONB). RLS encendido sin políticas públicas; el acceso es solo server-side con `service_role`.
@@ -60,6 +105,8 @@ pnpm dev                     # http://localhost:3000
 pnpm test:motor              # valida el motor HUMAN contra el caso gold-standard
 pnpm test:bigfive            # sanity check del motor Big Five
 pnpm test:auth               # política de acceso + toda ruta protegida llama a la guardia
+pnpm test:demo               # demo pública: fixtures, y todo /api responde 403 sin tocar red ni Supabase
+DEMO_MODE=1 pnpm dev         # ver la demo pública en local
 ```
 
 Sin Supabase (store de archivo) no hay login posible: para usar el panel en local, `AUTH_DEV_BYPASS=1 pnpm dev`.
@@ -74,8 +121,9 @@ lib/ac/      # Assessment Center (charola + SJT): rúbrica GENTZA + scoreAc (ORC
 lib/cv/      # Evaluador de Evidencias: extracción PDF + evaluación aislada/integrada
 lib/voice/   # Role-play por voz: ElevenLabs + scoreVoice (ORCSE sobre transcript)
 lib/ai.ts    # Evaluador UNO/DOS (Claude), degradación elegante sin clave
-lib/store/   # persistencia: selector archivo <-> Supabase por env
+lib/store/   # persistencia: selector demo (fixtures) / archivo / Supabase por env
 lib/auth/    # acceso: política pura (policy.ts) + guardias server-side (server.ts)
+lib/demo/    # demo pública: decisión DEMO_MODE (mode.ts) + datos sintéticos (fixtures.json)
 middleware.ts # segunda capa de acceso + refresh de la sesión
 app/         # Next.js App Router (dashboard, proceso, test del candidato, reporte)
 ```

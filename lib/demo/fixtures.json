@@ -1,0 +1,2903 @@
+{
+  "_aviso": "DATOS SINTÉTICOS para la demo pública de Aivals. Personas, empresas, CVs, respuestas e interpretaciones son ficticios y fueron escritos para la demo. Generado por scripts/build-demo-fixtures.ts; no editar a mano.",
+  "processes": [
+    {
+      "id": "demo-proc-ventas",
+      "name": "Gerencia de Ventas Regional — Distribuidora Ejemplo (ficticia)",
+      "createdAt": "2026-10-06T15:00:00.000Z",
+      "puestoText": "Gerente de Ventas Regional (zona Bajío). Lidera a 8 ejecutivos de cuenta y 2 supervisores de ruta. Responsable de la cuota trimestral de la región, de la cartera de clientes mayoristas y del pronóstico mensual. Requisitos: 5+ años en ventas B2B, 2+ años liderando equipos, manejo de CRM, negociación con cadenas regionales, disponibilidad para viajar 40% del tiempo.",
+      "empresaText": "Distribuidora Ejemplo (empresa ficticia, creada para esta demo). Distribuye abarrotes y productos de limpieza a tiendas de conveniencia del centro del país. 350 colaboradores. Cultura orientada a metas, con énfasis reciente en servicio al cliente y en reducir la rotación del equipo comercial.",
+      "reference": {
+        "source": "ai",
+        "resumen": "Líder comercial que combina empuje por resultados con capacidad para desarrollar a su equipo. Debe sostener la cuota sin desgastar a los ejecutivos y cuidar relaciones de largo plazo con clientes mayoristas.",
+        "discIdeal": {
+          "D": 70,
+          "I": 72,
+          "S": 40,
+          "C": 48
+        },
+        "valoresDeseados": [
+          "Económico",
+          "Político",
+          "Social"
+        ],
+        "estiloPensamiento": "Pragmático y orientado a la acción (Lógica + Intuición), con el análisis suficiente para sostener el pronóstico.",
+        "notas": "Riesgo: perfiles de mucho empuje que presionan sin escuchar elevan la rotación. Explorar cómo maneja el bajo desempeño.",
+        "raw": "Perfil de referencia sintético escrito para la demo pública (no generado por IA)."
+      },
+      "acBlueprint": {
+        "generatedBy": "ai",
+        "generatedAt": "2026-10-06T16:10:00.000Z",
+        "contextoPuesto": "Eres la persona recién nombrada en la Gerencia de Ventas Regional de Distribuidora Ejemplo (empresa ficticia). Es lunes a las 8:00 y tienes 45 minutos antes de la junta con Dirección.",
+        "charola": {
+          "instrucciones": "Revisa cada mensaje y decide qué harías: responder tú, delegar, escalar a tu jefe, convocar reunión, pedir más información o posponer. Explica brevemente por qué.",
+          "items": [
+            {
+              "id": "c1",
+              "asunto": "Cliente mayorista amenaza con pausar pedidos",
+              "de": "Compras de Cadena Muestra (cliente ficticio)",
+              "cuerpo": "Tuvimos tres entregas incompletas este mes. Si el jueves vuelve a pasar, pausamos los pedidos de noviembre.",
+              "competencias": [
+                "priorizacion",
+                "toma_decisiones"
+              ]
+            },
+            {
+              "id": "c2",
+              "asunto": "Pronóstico de cierre de mes",
+              "de": "Dirección Comercial",
+              "cuerpo": "Necesito el pronóstico ajustado de la región antes de las 12:00 para la junta con Finanzas.",
+              "competencias": [
+                "planeacion_organizacion",
+                "delegacion"
+              ]
+            },
+            {
+              "id": "c3",
+              "asunto": "Dos ejecutivos piden la misma cuenta",
+              "de": "Supervisión de ruta Norte",
+              "cuerpo": "Una tienda nueva en el corredor industrial: la contactaron dos ejecutivos y ambos reclaman la comisión.",
+              "competencias": [
+                "toma_decisiones",
+                "comunicacion_escrita"
+              ]
+            },
+            {
+              "id": "c4",
+              "asunto": "Invitación a congreso de proveedores",
+              "de": "Mercadotecnia",
+              "cuerpo": "¿Confirmas asistencia al congreso del próximo mes? Necesitamos el nombre de quien irá.",
+              "competencias": [
+                "priorizacion"
+              ]
+            }
+          ]
+        },
+        "sjt": {
+          "instrucciones": "Lee cada situación y responde qué harías y cómo lo dirías.",
+          "escenarios": [
+            {
+              "id": "s1",
+              "situacion": "Un ejecutivo con buenos resultados históricos lleva dos meses por debajo de cuota y llega tarde a las juntas.",
+              "pregunta": "¿Cómo abordas la conversación con él?",
+              "competencia": "manejo_conflicto"
+            },
+            {
+              "id": "s2",
+              "situacion": "Un cliente te ofrece un pedido grande si le das un descuento fuera de política «sin que se entere nadie».",
+              "pregunta": "¿Qué le respondes?",
+              "competencia": "integridad_juicio_etico"
+            },
+            {
+              "id": "s3",
+              "situacion": "Una tienda reporta que el ejecutivo asignado no le devuelve las llamadas desde hace una semana.",
+              "pregunta": "¿Qué haces hoy?",
+              "competencia": "orientacion_servicio"
+            }
+          ]
+        },
+        "competencyKeys": [
+          "priorizacion",
+          "delegacion",
+          "toma_decisiones",
+          "planeacion_organizacion",
+          "comunicacion_escrita",
+          "manejo_conflicto",
+          "integridad_juicio_etico",
+          "orientacion_servicio"
+        ],
+        "approved": true,
+        "gentzaFiel": false
+      },
+      "voiceBlueprint": {
+        "generatedBy": "ai",
+        "generatedAt": "2026-10-06T16:12:00.000Z",
+        "contexto": "Eres jefe o jefa de Ramiro Ejemplo, ejecutivo de cuenta de la ruta Norte. Tienes 10 minutos para una conversación de desempeño.",
+        "instrucciones": "Conduce la conversación: plantea los hechos, explora qué está pasando y cierra con un plan concreto.",
+        "scenario": {
+          "nombre_colaborador": "Ramiro Ejemplo",
+          "puesto_colaborador": "Ejecutivo de cuenta, ruta Norte",
+          "historial_desempeno": "Cumplió su cuota seis trimestres seguidos. En los últimos dos meses cerró al 71% y al 64%, y tres clientes reportaron visitas canceladas sin aviso.",
+          "causa_legitima": "Su madre está hospitalizada y él la cuida por las tardes; no lo ha dicho por miedo a perder la ruta."
+        },
+        "competencyKeys": [
+          "coaching",
+          "feedback_asertivo",
+          "manejo_conflicto_ie",
+          "manejo_desempeno",
+          "escucha_activa"
+        ],
+        "approved": true,
+        "gentzaFiel": false
+      },
+      "tests": {
+        "human": true,
+        "bigfive": true,
+        "cv": true,
+        "ac": true,
+        "voz": true
+      },
+      "candidates": [
+        {
+          "id": "demo-cand-valeria",
+          "processId": "demo-proc-ventas",
+          "name": "Valeria Muestra Ríos",
+          "token": "demo-sin-acceso-01",
+          "status": "completado",
+          "createdAt": "2026-10-07T15:00:00.000Z",
+          "completedAt": "2026-10-09T17:42:00.000Z",
+          "input": {
+            "disc": {
+              "1": {
+                "mas": 1,
+                "menos": 3
+              },
+              "2": {
+                "mas": 2,
+                "menos": 4
+              },
+              "3": {
+                "mas": 4,
+                "menos": 2
+              },
+              "4": {
+                "mas": 2,
+                "menos": 1
+              },
+              "5": {
+                "mas": 4,
+                "menos": 1
+              },
+              "6": {
+                "mas": 3,
+                "menos": 4
+              },
+              "7": {
+                "mas": 4,
+                "menos": 3
+              },
+              "8": {
+                "mas": 4,
+                "menos": 2
+              },
+              "9": {
+                "mas": 1,
+                "menos": 2
+              },
+              "10": {
+                "mas": 4,
+                "menos": 2
+              },
+              "11": {
+                "mas": 1,
+                "menos": 3
+              },
+              "12": {
+                "mas": 1,
+                "menos": 3
+              },
+              "13": {
+                "mas": 4,
+                "menos": 3
+              },
+              "14": {
+                "mas": 3,
+                "menos": 4
+              },
+              "15": {
+                "mas": 1,
+                "menos": 4
+              },
+              "16": {
+                "mas": 2,
+                "menos": 3
+              },
+              "17": {
+                "mas": 3,
+                "menos": 2
+              },
+              "18": {
+                "mas": 4,
+                "menos": 1
+              },
+              "19": {
+                "mas": 2,
+                "menos": 4
+              },
+              "20": {
+                "mas": 4,
+                "menos": 2
+              },
+              "21": {
+                "mas": 4,
+                "menos": 2
+              },
+              "22": {
+                "mas": 4,
+                "menos": 1
+              },
+              "23": {
+                "mas": 2,
+                "menos": 3
+              },
+              "24": {
+                "mas": 1,
+                "menos": 4
+              }
+            },
+            "valores": {
+              "BG": 6,
+              "BJ": 5,
+              "BK": 4,
+              "BH": 3,
+              "BL": 2,
+              "BI": 1,
+              "BQ": 6,
+              "BM": 5,
+              "BP": 4,
+              "BO": 3,
+              "BR": 2,
+              "BN": 1,
+              "BV": 6,
+              "BS": 5,
+              "BU": 4,
+              "BX": 3,
+              "BT": 2,
+              "BW": 1,
+              "CB": 6,
+              "CA": 5,
+              "CD": 4,
+              "BZ": 3,
+              "BY": 2,
+              "CC": 1,
+              "CH": 6,
+              "CF": 5,
+              "CG": 4,
+              "CJ": 3,
+              "CE": 2,
+              "CI": 1,
+              "CL": 6,
+              "CO": 5,
+              "CP": 4,
+              "CK": 3,
+              "CN": 2,
+              "CM": 1,
+              "CQ": 6,
+              "CR": 5,
+              "CS": 4,
+              "CT": 3,
+              "CV": 2,
+              "CU": 1,
+              "CY": 6,
+              "CX": 5,
+              "CW": 4,
+              "DA": 3,
+              "CZ": 2,
+              "DB": 1,
+              "DF": 6,
+              "DD": 5,
+              "DC": 4,
+              "DE": 3,
+              "DH": 2,
+              "DG": 1,
+              "DM": 6,
+              "DL": 5,
+              "DN": 4,
+              "DK": 3,
+              "DI": 2,
+              "DJ": 1
+            },
+            "pensante": {
+              "DO": 5,
+              "DR": 4,
+              "DP": 2,
+              "DQ": 1,
+              "DU": 5,
+              "DT": 4,
+              "DS": 2,
+              "DV": 1,
+              "DW": 5,
+              "DX": 4,
+              "DY": 2,
+              "DZ": 1,
+              "EC": 5,
+              "ED": 4,
+              "EB": 2,
+              "EA": 1,
+              "EE": 5,
+              "EF": 4,
+              "EH": 2,
+              "EG": 1,
+              "EI": 3,
+              "EN": 3,
+              "ES": 4,
+              "EX": 5,
+              "EJ": 4,
+              "EO": 2,
+              "ET": 3,
+              "EY": 4,
+              "EK": 3,
+              "EP": 4,
+              "EU": 3,
+              "EZ": 3,
+              "EL": 4,
+              "EQ": 3,
+              "EV": 2,
+              "FA": 5,
+              "EM": 2,
+              "ER": 3,
+              "EW": 5,
+              "FB": 4,
+              "FC": 3,
+              "FM": 4,
+              "FD": 4,
+              "FN": 4,
+              "FE": 3,
+              "FO": 3,
+              "FF": 3,
+              "FP": 3,
+              "FG": 4,
+              "FQ": 3,
+              "FH": 3,
+              "FR": 3,
+              "FI": 3,
+              "FS": 4,
+              "FJ": 3,
+              "FT": 3,
+              "FK": 3,
+              "FU": 4,
+              "FL": 4,
+              "FV": 3
+            }
+          },
+          "result": {
+            "disc": {
+              "profiles": {
+                "observado": {
+                  "D": 75,
+                  "I": 96,
+                  "S": 13,
+                  "C": 21.5
+                },
+                "proyectado": {
+                  "D": 75,
+                  "I": 94,
+                  "S": 24,
+                  "C": 31
+                },
+                "bajoPresion": {
+                  "D": 74,
+                  "I": 85,
+                  "S": 16,
+                  "C": 26
+                }
+              },
+              "interpretedProfile": "bajoPresion",
+              "notInterpretable": false,
+              "notInterpretableReason": null,
+              "combinations": [
+                {
+                  "pair": "D/S",
+                  "nivel": "INTENSO",
+                  "text": "D/S INTENSO. -Responde a retos y metas altas de manera rápida. Muestra movilidad, velocidad y flexibilidad en sus enfoques. Intenta y corrige si es necesario con tal de aproximarse a las metas fijadas.  Es un iniciador versátil que responde rápidamente a la competencia. Se orienta a manejar muchos asuntos a la vez alineándolos en lo básico a los resultados esperados y coordinándolos, aunque de manera superficial. Muestra un gran sentido de urgencia en iniciar y terminar actividades buscando llegar a la meta antes que los demás."
+                },
+                {
+                  "pair": "D/C",
+                  "nivel": "INTENSO",
+                  "text": "D/C INTENSO. - Actúa de manera directa y asertiva ante la oposición. Prepara su postura y va por ella. Es una persona fuerte que toma una posición y lucha por mantenerla. Está dispuesto a tomar riesgos y puede en ocasiones ignorar niveles jerárquicos para sacar adelante su punto de vista. Está convencido generalmente que su propia manera de hacer las cosas es la que debe prevalecer para él."
+                },
+                {
+                  "pair": "I/D",
+                  "nivel": "ALTO",
+                  "text": "I/D ALTO. - Tiende a orientarse hacia el trato con la gente mostrándose socialmente agresivo. Es una persona con orientación hacia metas y resultados, los cuales los obtiene a través de liderazgo con la gente e influencia sobre su grupo de trabajo. Aunque esta persona muestra orientación hacia resultados, el factor primordial siguen siendo las personas, por lo que en situaciones de presión primero son ellas y luego los resultados."
+                },
+                {
+                  "pair": "I/S",
+                  "nivel": "INTENSO",
+                  "text": "i/S INTENSO .-Se inclina a buscar a la gente con entusiasmo y chispa, siente una gran necesidad de interactuar con ella. Es una persona abierta y optimista que trata de ganarse a los demás a través de la persuasión y/o de un acercamiento emotivo. Tiene la capacidad para influenciar y motivar de una manera positiva a una variedad de personas en situaciones cambiantes."
+                },
+                {
+                  "pair": "I/C",
+                  "nivel": "INTENSO",
+                  "text": "I/C INTENSO. - Despliega gran confianza en sí mismo en la mayoría de sus tratos con otras personas. Aunque siempre lucha por ganarse a la gente, se muestra firme, independiente y reacio a ceder en su punto de vista. Siente que sin importar la situación que se presente, siempre puede actuar de forma exitosa. Influencia y motiva de manera positiva a los demás en situaciones en que existen pocos antecedentes o reglas que sirvan de guías"
+                },
+                {
+                  "pair": "C/S",
+                  "nivel": "BAJO",
+                  "text": "C/S BAJO. - Es una persona segura e independiente que le gusta actuar con libertad de movimientos. Busca actuar bajo criterio, pero sólo en situaciones de suma importancia busca consultar sus decisiones."
+                }
+              ]
+            },
+            "valores": {
+              "scores": {
+                "T": 36.666666666666664,
+                "E": 86.66666666666667,
+                "A": 26.666666666666668,
+                "S": 70,
+                "P": 91.66666666666666,
+                "R": 38.333333333333336
+              },
+              "levels": {
+                "T": "BAJO",
+                "E": "ALTO",
+                "A": "BAJO",
+                "S": "ALTO",
+                "P": "ALTO",
+                "R": "BAJO"
+              },
+              "predominant": [
+                "P",
+                "E",
+                "S"
+              ]
+            },
+            "pensante": {
+              "scores": {
+                "A": 39.5,
+                "V": 66.5,
+                "I": 70.5,
+                "L": 54.5
+              },
+              "levels": {
+                "A": "BAJO",
+                "V": "MEDIO",
+                "I": "ALTO",
+                "L": "MEDIO"
+              },
+              "axes": {
+                "conceptualVsEspecifico": "ESPECIFICO",
+                "izquierdoVsDerecho": "DOMINANTE DERECHO"
+              },
+              "cerebroTotal": false
+            }
+          },
+          "dosReport": {
+            "source": "ai",
+            "generatedAt": "2026-10-14T18:20:00.000Z",
+            "markdown": "## Síntesis\nPerfil de **influencia con empuje** (I 85 · D 74): persuade, contagia energía y se mueve rápido hacia el resultado. Su S (16) y su C (26) bajos indican poca tolerancia a la rutina y al detalle: bajo presión tenderá a acelerar y a soltar el seguimiento fino.\n\n## Encaje con el puesto\n- **A favor:** liderazgo comercial visible, negociación y arranque de iniciativas. Su DISC está cerca del ideal del perfil de referencia (D 70 · I 72).\n- **A vigilar:** la disciplina del pronóstico mensual y del CRM. Conviene que tenga a alguien con perfil C fuerte en su equipo o un tablero que la obligue a revisar los números cada semana.\n\n## Motivadores\nPolítico (91.7) y Económico (86.7) predominan: la mueven la influencia y los resultados medibles. Social (70) también sale ALTO, lo que sugiere interés genuino por desarrollar a su gente; es un buen contrapeso para un rol con rotación alta.\n\n## Estilo de pensamiento\nPredominan Intuición (70.5) y Visión (66.5) sobre Análisis (39.5): decide por lectura de personas y de oportunidades más que por análisis detallado.\n\n## Para la entrevista\n1. Pide un ejemplo de un pronóstico que falló: qué vio tarde y qué cambió después.\n2. Explora cómo da seguimiento a acuerdos con su equipo cuando el trimestre ya arrancó.\n3. Pregunta por una vez en que tuvo que sostener un «no» con un cliente importante."
+          },
+          "bigFive": {
+            "input": {
+              "E1": 4,
+              "E2": 1,
+              "E3": 4,
+              "E4": 1,
+              "E5": 4,
+              "E6": 1,
+              "E7": 4,
+              "E8": 1,
+              "E9": 4,
+              "E10": 2,
+              "A1": 3,
+              "A2": 4,
+              "A3": 3,
+              "A4": 4,
+              "A5": 2,
+              "A6": 3,
+              "A7": 3,
+              "A8": 3,
+              "A9": 3,
+              "A10": 3,
+              "C1": 3,
+              "C2": 3,
+              "C3": 2,
+              "C4": 3,
+              "C5": 2,
+              "C6": 3,
+              "C7": 2,
+              "C8": 3,
+              "C9": 3,
+              "C10": 3,
+              "ES1": 2,
+              "ES2": 4,
+              "ES3": 2,
+              "ES4": 3,
+              "ES5": 3,
+              "ES6": 3,
+              "ES7": 2,
+              "ES8": 3,
+              "ES9": 2,
+              "ES10": 3,
+              "O1": 3,
+              "O2": 3,
+              "O3": 5,
+              "O4": 2,
+              "O5": 3,
+              "O6": 2,
+              "O7": 4,
+              "O8": 4,
+              "O9": 3,
+              "O10": 4
+            },
+            "result": {
+              "raw": {
+                "E": 44,
+                "A": 33,
+                "C": 27,
+                "ES": 35,
+                "O": 37
+              },
+              "scores": {
+                "E": 85,
+                "A": 57.5,
+                "C": 42.5,
+                "ES": 62.5,
+                "O": 67.5
+              },
+              "answered": 50,
+              "perFactorCount": {
+                "E": 10,
+                "A": 10,
+                "C": 10,
+                "ES": 10,
+                "O": 10
+              }
+            },
+            "completedAt": "2026-10-09T18:05:00.000Z"
+          },
+          "cv": {
+            "fileName": "CV_Valeria_Muestra_ficticio.pdf",
+            "uploadedAt": "2026-10-08T20:10:00.000Z",
+            "text": "VALERIA MUESTRA RÍOS — CV sintético para la demo (persona ficticia)\nContacto: correo valeria.muestra@example.com · teléfono 000 000 0000\nResumen: líder comercial con 9 años en ventas B2B de consumo masivo y 4 años a cargo de equipos.\nEXPERIENCIA\n2021–2026 · Jefa de Ventas Zona Centro · Comercializadora Ficticia del Centro\n- Lideró a 6 ejecutivos; la zona pasó de 92% a 108% de cuota anual en 2023.\n- Abrió 41 cuentas de tiendas de conveniencia independientes.\n- Redujo la rotación del equipo de 38% a 21% con un programa de acompañamiento en ruta.\n2017–2021 · Ejecutiva de Cuentas Clave · Abarrotes Ejemplo del Bajío\n- Gestionó 12 cuentas mayoristas (cerca del 30% de la venta de la sucursal).\n- Negoció acuerdos anuales de exhibición con 3 cadenas regionales.\nEDUCACIÓN\nLicenciatura en Mercadotecnia · Universidad Ficticia del Centro (2016)\nCERTIFICACIONES Y CURSOS\nDiplomado en Dirección Comercial (2022) · Curso de negociación (2019)\nIDIOMAS\nInglés intermedio (B1)\nHERRAMIENTAS\nCRM de ventas, hojas de cálculo, tableros de pronóstico.",
+            "chars": 1039,
+            "isolated": {
+              "source": "ai",
+              "generatedAt": "2026-10-08T20:11:00.000Z",
+              "overall": 82,
+              "dimensions": [
+                {
+                  "key": "technical",
+                  "score": 4,
+                  "note": "Maneja CRM y tableros de pronóstico; no menciona certificaciones técnicas.",
+                  "evidence": [
+                    "CRM de ventas, hojas de cálculo, tableros de pronóstico."
+                  ]
+                },
+                {
+                  "key": "experience",
+                  "score": 4,
+                  "note": "Experiencia B2B en consumo masivo y 4 años liderando; el puesto pide 2+.",
+                  "evidence": [
+                    "Lideró a 6 ejecutivos",
+                    "Gestionó 12 cuentas mayoristas"
+                  ]
+                },
+                {
+                  "key": "achievement",
+                  "score": 5,
+                  "note": "Logros cuantificados y relevantes para la región.",
+                  "evidence": [
+                    "la zona pasó de 92% a 108% de cuota anual en 2023",
+                    "Redujo la rotación del equipo de 38% a 21%"
+                  ]
+                },
+                {
+                  "key": "culturalFit",
+                  "score": 4,
+                  "note": "El foco en retención del equipo coincide con la prioridad actual de la empresa.",
+                  "evidence": [
+                    "programa de acompañamiento en ruta"
+                  ]
+                },
+                {
+                  "key": "education",
+                  "score": 3,
+                  "note": "Licenciatura afín; sin posgrado.",
+                  "evidence": [
+                    "Licenciatura en Mercadotecnia"
+                  ]
+                },
+                {
+                  "key": "presentation",
+                  "score": 4,
+                  "note": "CV claro y breve, con métricas.",
+                  "evidence": []
+                }
+              ],
+              "strengths": [
+                "Resultados de cuota medibles",
+                "Retención de equipo comercial",
+                "Negociación con cadenas regionales"
+              ],
+              "gaps": [
+                "No muestra experiencia formal con el pronóstico de una región completa",
+                "Inglés intermedio"
+              ],
+              "flags": [
+                "Disponibilidad para viajar 40%: no se menciona"
+              ],
+              "summary": "CV sólido para el puesto: experiencia directa en ventas B2B con logros cuantificados y evidencia de desarrollo de equipos. Falta confirmar experiencia con pronóstico regional y disponibilidad para viajar."
+            },
+            "integrated": {
+              "source": "ai",
+              "generatedAt": "2026-10-08T20:11:00.000Z",
+              "congruencias": [
+                "I alto (HUMAN) ↔ apertura de 41 cuentas nuevas y acuerdos con cadenas (CV).",
+                "Valor Social ALTO ↔ programa de acompañamiento en ruta que bajó la rotación."
+              ],
+              "discrepancias": [
+                "C bajo (HUMAN) frente a un puesto que exige pronóstico mensual: el CV no trae evidencia de disciplina analítica."
+              ],
+              "compatibilidad": {
+                "score": 80,
+                "rationale": "Rasgos y trayectoria apuntan en la misma dirección; el riesgo principal está en el seguimiento de números."
+              },
+              "explorarEnEntrevista": [
+                "Cómo construía el pronóstico en su zona y con qué frecuencia lo revisaba.",
+                "Qué hacía cuando un ejecutivo no registraba visitas en el CRM."
+              ],
+              "summary": "Evidencia y perfil se refuerzan en liderazgo comercial y desarrollo de personas; validar rigor analítico."
+            }
+          },
+          "acResult": {
+            "captura": {
+              "charola": [
+                {
+                  "itemId": "c1",
+                  "accion": "Responder yo",
+                  "rationale": "Es el cliente más grande de la región y el riesgo es inmediato. Le llamo antes de la junta, reconozco las entregas incompletas y le propongo una entrega de reposición mañana; después reviso con logística qué falló."
+                },
+                {
+                  "itemId": "c2",
+                  "accion": "Delegar",
+                  "rationale": "Le pido a la supervisora Norte que consolide el avance por ejecutivo antes de las 10:30; yo lo reviso y ajusto el escenario antes de enviarlo a Dirección a las 11:45."
+                },
+                {
+                  "itemId": "c3",
+                  "accion": "Convocar reunión",
+                  "rationale": "Junta de 15 minutos hoy con ambos y el supervisor. Defino la regla de asignación por zona y dejo por escrito quién lleva la cuenta para que no se repita."
+                },
+                {
+                  "itemId": "c4",
+                  "accion": "Posponer",
+                  "rationale": "No es urgente ni crítico esta semana; lo reviso el jueves."
+                }
+              ],
+              "sjt": [
+                {
+                  "scenarioId": "s1",
+                  "respuesta": "Lo cito en privado. Le digo que valoro su historial y le muestro los dos meses y los retrasos. Le pregunto qué está pasando antes de proponer nada, y acordamos un plan con revisión semanal."
+                },
+                {
+                  "scenarioId": "s2",
+                  "respuesta": "Le agradezco el interés, pero no puedo dar un descuento fuera de política. Le ofrezco lo que sí puedo: precio por volumen dentro de la política y un plan de entregas. Informo a mi jefe del ofrecimiento."
+                },
+                {
+                  "scenarioId": "s3",
+                  "respuesta": "Llamo hoy a la tienda para disculparme y darle un contacto directo. Después hablo con el ejecutivo para entender qué pasó y fijamos un tiempo máximo de respuesta de 24 horas."
+                }
+              ],
+              "submittedAt": "2026-10-09T16:30:00.000Z"
+            },
+            "calificacion": {
+              "source": "ai",
+              "generatedAt": "2026-10-09T16:31:00.000Z",
+              "porCompetencia": [
+                {
+                  "competency": "priorizacion",
+                  "exercise": "charola",
+                  "score": 4,
+                  "rationale": "Atiende primero el riesgo con el cliente mayor y pospone lo no crítico, con criterio explícito.",
+                  "evidence": [
+                    "Es el cliente más grande de la región y el riesgo es inmediato"
+                  ]
+                },
+                {
+                  "competency": "delegacion",
+                  "exercise": "charola",
+                  "score": 5,
+                  "rationale": "Delega con persona, plazo y punto de revisión propio.",
+                  "evidence": [
+                    "Le pido a la supervisora Norte que consolide el avance por ejecutivo antes de las 10:30"
+                  ]
+                },
+                {
+                  "competency": "toma_decisiones",
+                  "exercise": "charola",
+                  "score": 4,
+                  "rationale": "Decide la regla de asignación y la deja por escrito.",
+                  "evidence": [
+                    "Defino la regla de asignación por zona"
+                  ]
+                },
+                {
+                  "competency": "planeacion_organizacion",
+                  "exercise": "charola",
+                  "score": 3,
+                  "rationale": "Ordena bien la mañana, pero el seguimiento explícito aparece solo en dos asuntos.",
+                  "evidence": [
+                    "lo reviso el jueves"
+                  ]
+                },
+                {
+                  "competency": "comunicacion_escrita",
+                  "exercise": "charola",
+                  "score": 4,
+                  "rationale": "Mensajes claros y concretos, con tiempos.",
+                  "evidence": [
+                    "dejo por escrito quién lleva la cuenta para que no se repita"
+                  ]
+                },
+                {
+                  "competency": "manejo_conflicto",
+                  "exercise": "sjt",
+                  "score": 4,
+                  "rationale": "Reconoce el historial y explora antes de proponer.",
+                  "evidence": [
+                    "Le pregunto qué está pasando antes de proponer nada"
+                  ]
+                },
+                {
+                  "competency": "integridad_juicio_etico",
+                  "exercise": "sjt",
+                  "score": 5,
+                  "rationale": "Rechaza la excepción, ofrece una alternativa legítima y transparenta el ofrecimiento.",
+                  "evidence": [
+                    "no puedo dar un descuento fuera de política",
+                    "Informo a mi jefe del ofrecimiento"
+                  ]
+                },
+                {
+                  "competency": "orientacion_servicio",
+                  "exercise": "sjt",
+                  "score": 4,
+                  "rationale": "Atiende al cliente el mismo día y fija un estándar de respuesta.",
+                  "evidence": [
+                    "Llamo hoy a la tienda para disculparme y darle un contacto directo"
+                  ]
+                }
+              ],
+              "resumen": "Desempeño eficiente y consistente. Destaca en delegación e integridad; el área de mejora es formalizar el seguimiento de todos los asuntos.",
+              "semaforo": [
+                {
+                  "competency": "priorizacion",
+                  "color": "verde"
+                },
+                {
+                  "competency": "delegacion",
+                  "color": "verde"
+                },
+                {
+                  "competency": "toma_decisiones",
+                  "color": "verde"
+                },
+                {
+                  "competency": "planeacion_organizacion",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "comunicacion_escrita",
+                  "color": "verde"
+                },
+                {
+                  "competency": "manejo_conflicto",
+                  "color": "verde"
+                },
+                {
+                  "competency": "integridad_juicio_etico",
+                  "color": "verde"
+                },
+                {
+                  "competency": "orientacion_servicio",
+                  "color": "verde"
+                }
+              ]
+            }
+          },
+          "voiceResult": {
+            "captura": {
+              "conversationId": "demo-conv-valeria",
+              "transcript": [
+                {
+                  "role": "agent",
+                  "text": "Hola, ¿querías verme?"
+                },
+                {
+                  "role": "user",
+                  "text": "Sí, Ramiro, gracias por venir. Quiero platicar contigo de los últimos dos meses. Antes que nada: llevas seis trimestres cumpliendo cuota y eso no se me olvida."
+                },
+                {
+                  "role": "agent",
+                  "text": "Ajá… supongo que es por los números."
+                },
+                {
+                  "role": "user",
+                  "text": "En parte. En agosto cerraste al 71% y en septiembre al 64%, y tres clientes me reportaron visitas canceladas sin aviso. Eso no es típico de ti. ¿Qué está pasando?"
+                },
+                {
+                  "role": "agent",
+                  "text": "Nada, ha estado difícil la ruta. La competencia anda agresiva."
+                },
+                {
+                  "role": "user",
+                  "text": "Puede ser. Pero las cancelaciones sin aviso me hacen pensar que hay algo más. No te estoy acusando; quiero entender para ayudarte."
+                },
+                {
+                  "role": "agent",
+                  "text": "…Mi mamá está en el hospital desde hace un mes. La cuido en las tardes. No quería decirlo porque pensé que me iban a quitar la ruta."
+                },
+                {
+                  "role": "user",
+                  "text": "Gracias por contármelo, Ramiro. Lamento mucho lo de tu mamá. Nadie te va a quitar la ruta por eso. Vamos a ver cómo lo resolvemos juntos."
+                },
+                {
+                  "role": "agent",
+                  "text": "¿Y qué hago con las visitas de la tarde?"
+                },
+                {
+                  "role": "user",
+                  "text": "Te propongo esto: por tres semanas concentras tus visitas en la mañana y le pido a Daniela que cubra las cuatro cuentas de la tarde. Tú me avisas un día antes si no llegas, y revisamos el avance cada viernes. ¿Te parece?"
+                },
+                {
+                  "role": "agent",
+                  "text": "Sí, eso me ayudaría mucho."
+                },
+                {
+                  "role": "user",
+                  "text": "Perfecto. El objetivo es que en octubre regreses al menos al 85%. Si algo cambia con tu mamá, me buscas antes, no después."
+                }
+              ],
+              "durationSecs": 412,
+              "analysis": {
+                "criteria": [
+                  {
+                    "id": "confronto_con_hechos",
+                    "result": "success",
+                    "rationale": "Cita porcentajes y cancelaciones concretas."
+                  },
+                  {
+                    "id": "exploro_causa",
+                    "result": "success",
+                    "rationale": "Pregunta y sostiene la exploración hasta que aparece la causa."
+                  },
+                  {
+                    "id": "mantuvo_compostura",
+                    "result": "success",
+                    "rationale": "Tono calmado durante toda la llamada."
+                  },
+                  {
+                    "id": "cerro_con_plan",
+                    "result": "success",
+                    "rationale": "Plan de tres semanas con revisión los viernes."
+                  },
+                  {
+                    "id": "escucha_activa",
+                    "result": "success",
+                    "rationale": "Refleja lo que escucha y valida la emoción."
+                  }
+                ],
+                "dataCollection": [
+                  {
+                    "key": "hechos_citados",
+                    "value": true
+                  },
+                  {
+                    "key": "exploro_causa_raiz",
+                    "value": true
+                  },
+                  {
+                    "key": "tono_respetuoso",
+                    "value": true
+                  },
+                  {
+                    "key": "uso_etiquetas_o_ataques",
+                    "value": false
+                  },
+                  {
+                    "key": "plan_acordado",
+                    "value": true
+                  },
+                  {
+                    "key": "compromiso_concreto",
+                    "value": "Concentrar visitas en la mañana; avisar un día antes; revisión los viernes"
+                  },
+                  {
+                    "key": "colaborador_se_abrio",
+                    "value": true
+                  }
+                ],
+                "summary": "La jefa plantea los hechos, explora la causa, valida la situación personal y acuerda un plan temporal con revisión semanal."
+              },
+              "submittedAt": "2026-10-09T17:40:00.000Z"
+            },
+            "calificacion": {
+              "source": "ai",
+              "generatedAt": "2026-10-09T17:41:00.000Z",
+              "porCompetencia": [
+                {
+                  "competency": "coaching",
+                  "score": 4,
+                  "rationale": "Explora la causa antes de proponer y construye el plan con el colaborador.",
+                  "evidence": [
+                    "¿Qué está pasando?",
+                    "Vamos a ver cómo lo resolvemos juntos."
+                  ]
+                },
+                {
+                  "competency": "feedback_asertivo",
+                  "score": 4,
+                  "rationale": "Feedback basado en hechos y sin juicios.",
+                  "evidence": [
+                    "En agosto cerraste al 71% y en septiembre al 64%"
+                  ]
+                },
+                {
+                  "competency": "manejo_conflicto_ie",
+                  "score": 4,
+                  "rationale": "Baja la defensa del colaborador al aclarar la intención.",
+                  "evidence": [
+                    "No te estoy acusando; quiero entender para ayudarte."
+                  ]
+                },
+                {
+                  "competency": "manejo_desempeno",
+                  "score": 3,
+                  "rationale": "Cierra con meta y revisión semanal, pero la meta queda por debajo del estándar sin acordar cuándo vuelve al 100%.",
+                  "evidence": [
+                    "El objetivo es que en octubre regreses al menos al 85%."
+                  ]
+                },
+                {
+                  "competency": "escucha_activa",
+                  "score": 4,
+                  "rationale": "Agradece la apertura y responde a lo que escuchó.",
+                  "evidence": [
+                    "Gracias por contármelo, Ramiro."
+                  ]
+                }
+              ],
+              "resumen": "Conversación de desempeño bien conducida: hechos, exploración y plan. Falta fijar el camino de regreso al estándar completo.",
+              "semaforo": [
+                {
+                  "competency": "coaching",
+                  "color": "verde"
+                },
+                {
+                  "competency": "feedback_asertivo",
+                  "color": "verde"
+                },
+                {
+                  "competency": "manejo_conflicto_ie",
+                  "color": "verde"
+                },
+                {
+                  "competency": "manejo_desempeno",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "escucha_activa",
+                  "color": "verde"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "demo-cand-tomas",
+          "processId": "demo-proc-ventas",
+          "name": "Tomás Ejemplo Garza",
+          "token": "demo-sin-acceso-02",
+          "status": "completado",
+          "createdAt": "2026-10-07T15:05:00.000Z",
+          "completedAt": "2026-10-10T19:15:00.000Z",
+          "input": {
+            "disc": {
+              "1": {
+                "mas": 2,
+                "menos": 3
+              },
+              "2": {
+                "mas": 3,
+                "menos": 2
+              },
+              "3": {
+                "mas": 2,
+                "menos": 3
+              },
+              "4": {
+                "mas": 1,
+                "menos": 3
+              },
+              "5": {
+                "mas": 3,
+                "menos": 1
+              },
+              "6": {
+                "mas": 3,
+                "menos": 4
+              },
+              "7": {
+                "mas": 2,
+                "menos": 4
+              },
+              "8": {
+                "mas": 4,
+                "menos": 2
+              },
+              "9": {
+                "mas": 2,
+                "menos": 1
+              },
+              "10": {
+                "mas": 1,
+                "menos": 4
+              },
+              "11": {
+                "mas": 3,
+                "menos": 1
+              },
+              "12": {
+                "mas": 2,
+                "menos": 4
+              },
+              "13": {
+                "mas": 1,
+                "menos": 4
+              },
+              "14": {
+                "mas": 1,
+                "menos": 3
+              },
+              "15": {
+                "mas": 1,
+                "menos": 3
+              },
+              "16": {
+                "mas": 4,
+                "menos": 2
+              },
+              "17": {
+                "mas": 4,
+                "menos": 3
+              },
+              "18": {
+                "mas": 3,
+                "menos": 4
+              },
+              "19": {
+                "mas": 4,
+                "menos": 1
+              },
+              "20": {
+                "mas": 1,
+                "menos": 3
+              },
+              "21": {
+                "mas": 4,
+                "menos": 3
+              },
+              "22": {
+                "mas": 2,
+                "menos": 4
+              },
+              "23": {
+                "mas": 1,
+                "menos": 3
+              },
+              "24": {
+                "mas": 3,
+                "menos": 1
+              }
+            },
+            "valores": {
+              "BJ": 6,
+              "BH": 5,
+              "BL": 4,
+              "BK": 3,
+              "BG": 2,
+              "BI": 1,
+              "BO": 6,
+              "BN": 5,
+              "BQ": 4,
+              "BP": 3,
+              "BM": 2,
+              "BR": 1,
+              "BX": 6,
+              "BT": 5,
+              "BU": 4,
+              "BV": 3,
+              "BW": 2,
+              "BS": 1,
+              "CC": 6,
+              "BZ": 5,
+              "CB": 4,
+              "CA": 3,
+              "CD": 2,
+              "BY": 1,
+              "CI": 6,
+              "CH": 5,
+              "CF": 4,
+              "CE": 3,
+              "CG": 2,
+              "CJ": 1,
+              "CM": 6,
+              "CK": 5,
+              "CO": 4,
+              "CL": 3,
+              "CP": 2,
+              "CN": 1,
+              "CV": 6,
+              "CS": 5,
+              "CT": 4,
+              "CR": 3,
+              "CU": 2,
+              "CQ": 1,
+              "DA": 6,
+              "DB": 5,
+              "CX": 4,
+              "CZ": 3,
+              "CY": 2,
+              "CW": 1,
+              "DH": 6,
+              "DC": 5,
+              "DE": 4,
+              "DF": 3,
+              "DD": 2,
+              "DG": 1,
+              "DI": 6,
+              "DN": 5,
+              "DL": 4,
+              "DK": 3,
+              "DJ": 2,
+              "DM": 1
+            },
+            "pensante": {
+              "DQ": 5,
+              "DP": 4,
+              "DR": 2,
+              "DO": 1,
+              "DV": 5,
+              "DS": 4,
+              "DT": 2,
+              "DU": 1,
+              "DZ": 5,
+              "DX": 4,
+              "DW": 2,
+              "DY": 1,
+              "EA": 5,
+              "EB": 4,
+              "ED": 2,
+              "EC": 1,
+              "EG": 5,
+              "EH": 4,
+              "EF": 2,
+              "EE": 1,
+              "EI": 2,
+              "EN": 3,
+              "ES": 4,
+              "EX": 3,
+              "EJ": 3,
+              "EO": 3,
+              "ET": 4,
+              "EY": 4,
+              "EK": 4,
+              "EP": 2,
+              "EU": 3,
+              "EZ": 3,
+              "EL": 4,
+              "EQ": 4,
+              "EV": 5,
+              "FA": 3,
+              "EM": 4,
+              "ER": 2,
+              "EW": 2,
+              "FB": 3,
+              "FC": 4,
+              "FM": 2,
+              "FD": 3,
+              "FN": 3,
+              "FE": 3,
+              "FO": 2,
+              "FF": 5,
+              "FP": 5,
+              "FG": 3,
+              "FQ": 3,
+              "FH": 3,
+              "FR": 3,
+              "FI": 4,
+              "FS": 4,
+              "FJ": 2,
+              "FT": 5,
+              "FK": 4,
+              "FU": 3,
+              "FL": 3,
+              "FV": 4
+            }
+          },
+          "result": {
+            "disc": {
+              "profiles": {
+                "observado": {
+                  "D": 26,
+                  "I": 23,
+                  "S": 77,
+                  "C": 96
+                },
+                "proyectado": {
+                  "D": 32,
+                  "I": 23,
+                  "S": 75.5,
+                  "C": 97
+                },
+                "bajoPresion": {
+                  "D": 27,
+                  "I": 30,
+                  "S": 74.5,
+                  "C": 79
+                }
+              },
+              "interpretedProfile": "bajoPresion",
+              "notInterpretable": false,
+              "notInterpretableReason": null,
+              "combinations": [
+                {
+                  "pair": "S/D",
+                  "nivel": "INTENSO",
+                  "text": "S/D INTENSO. - Es constante y consistente. Prefiere trabajar en un proyecto a la vez. Le gusta dirigir sus habilidades y experiencias hacia áreas que requieren profundización y especialización. Busca la estabilidad y la armonía, así como pocos cambios en su ambiente de trabajo, de manera que mantendrá la ecuanimidad ante presiones laborales que busquen hacerlo cambiar."
+                },
+                {
+                  "pair": "S/I",
+                  "nivel": "INTENSO",
+                  "text": "S/I INTENSO. - Es una persona controlada y paciente, que se mueve con moderación y premeditación en todo lo que hace. Le gusta trabajar con actividades que le demandan concentración sobre las cosas, ideas o números dentro de un ambiente de estabilidad y estructura. Suele reflexionar y profundizar fuertemente en cada actividad antes de tomar decisiones."
+                },
+                {
+                  "pair": "C/D",
+                  "nivel": "INTENSO",
+                  "text": "C/D INTENSO. -Tiende a actuar de una forma cuidadosa y conservadora. En general esta dispuesto a modificar o transigir en su posición con el objeto de lograr objetivos. Es un estricto seguidor de las políticas, instrucciones y procedimientos. Puede parecer estricto en la observancia y aplicación de reglas preestablecidas. Prefiere un ambiente libre de antagonismos y desea la armonía y la tranquilidad. Es muy cuidadoso de los detalles."
+                },
+                {
+                  "pair": "C/I",
+                  "nivel": "INTENSO",
+                  "text": "C/I INTENSO. -Esta persona tiende a ser un seguidor del orden y de los sistemas. Es una persona atenta a los detalles y que busca trabajar con la precisión necesaria para asegurarse de que los estándares fijados se cumplan con precisión y sin error. Su toma de decisiones se basa en su experiencia y en la lógica, y ambas con fuerte apego a las reglas establecidas. Busca llevar una vida ordenada, estable y que tiende a seguir procedimientos tanto en su vida personal como en el trabajo"
+                }
+              ]
+            },
+            "valores": {
+              "scores": {
+                "T": 86.66666666666667,
+                "E": 66.66666666666666,
+                "A": 25,
+                "S": 45,
+                "P": 40,
+                "R": 86.66666666666667
+              },
+              "levels": {
+                "T": "ALTO",
+                "E": "ALTO",
+                "A": "BAJO",
+                "S": "BAJO",
+                "P": "BAJO",
+                "R": "ALTO"
+              },
+              "predominant": [
+                "T",
+                "R",
+                "E"
+              ]
+            },
+            "pensante": {
+              "scores": {
+                "A": 81.5,
+                "V": 29.000000000000004,
+                "I": 48.5,
+                "L": 68.5
+              },
+              "levels": {
+                "A": "ALTO",
+                "V": "BAJO",
+                "I": "MEDIO",
+                "L": "MEDIO"
+              },
+              "axes": {
+                "conceptualVsEspecifico": "ESPECIFICO",
+                "izquierdoVsDerecho": "DOMINANTE IZQUIERDO"
+              },
+              "cerebroTotal": false
+            }
+          },
+          "dosReport": {
+            "source": "ai",
+            "generatedAt": "2026-10-14T18:25:00.000Z",
+            "markdown": "## Síntesis\nPerfil **analítico y estable** (C 79 · S 74.5): cuidadoso, consistente y apegado al procedimiento. D (27) e I (30) bajos: evita la confrontación abierta y no busca protagonismo.\n\n## Encaje con el puesto\n- **A favor:** pronóstico, control de cartera y cumplimiento de políticas comerciales.\n- **A vigilar:** el perfil de referencia pide D 70 · I 72. En un rol de liderazgo comercial, su estilo puede leerse como distante con el equipo y poco persuasivo con clientes.\n\n## Motivadores\nTeórico (86.7) y Regulatorio (86.7) predominan: lo mueven entender a fondo y hacer las cosas conforme a la norma. Político (40) bajo sugiere poco interés por ganar influencia.\n\n## Estilo de pensamiento\nAnálisis (81.5) y Lógica (68.5) dominan sobre Visión (29): decide con datos y método; le costará improvisar.\n\n## Para la entrevista\n1. ¿Cómo condujo la última conversación difícil con alguien de su equipo?\n2. ¿Qué hace cuando el dato y la relación con el cliente apuntan en direcciones distintas?"
+          },
+          "bigFive": {
+            "input": {
+              "E1": 2,
+              "E2": 3,
+              "E3": 2,
+              "E4": 4,
+              "E5": 2,
+              "E6": 4,
+              "E7": 2,
+              "E8": 4,
+              "E9": 2,
+              "E10": 4,
+              "A1": 3,
+              "A2": 4,
+              "A3": 2,
+              "A4": 4,
+              "A5": 3,
+              "A6": 4,
+              "A7": 3,
+              "A8": 5,
+              "A9": 4,
+              "A10": 3,
+              "C1": 5,
+              "C2": 2,
+              "C3": 4,
+              "C4": 2,
+              "C5": 5,
+              "C6": 2,
+              "C7": 5,
+              "C8": 1,
+              "C9": 5,
+              "C10": 5,
+              "ES1": 3,
+              "ES2": 3,
+              "ES3": 3,
+              "ES4": 4,
+              "ES5": 3,
+              "ES6": 3,
+              "ES7": 3,
+              "ES8": 2,
+              "ES9": 2,
+              "ES10": 2,
+              "O1": 4,
+              "O2": 3,
+              "O3": 3,
+              "O4": 3,
+              "O5": 4,
+              "O6": 3,
+              "O7": 4,
+              "O8": 4,
+              "O9": 3,
+              "O10": 4
+            },
+            "result": {
+              "raw": {
+                "E": 21,
+                "A": 37,
+                "C": 46,
+                "ES": 34,
+                "O": 35
+              },
+              "scores": {
+                "E": 27.5,
+                "A": 67.5,
+                "C": 90,
+                "ES": 60,
+                "O": 62.5
+              },
+              "answered": 50,
+              "perFactorCount": {
+                "E": 10,
+                "A": 10,
+                "C": 10,
+                "ES": 10,
+                "O": 10
+              }
+            },
+            "completedAt": "2026-10-10T19:40:00.000Z"
+          },
+          "cv": {
+            "fileName": "CV_Tomas_Ejemplo_ficticio.pdf",
+            "uploadedAt": "2026-10-10T18:00:00.000Z",
+            "text": "TOMÁS EJEMPLO GARZA — CV sintético para la demo (persona ficticia)\nContacto: correo tomas.ejemplo@example.com · teléfono 000 000 0000\nResumen: analista y coordinador comercial con 8 años en planeación de ventas y control de cartera.\nEXPERIENCIA\n2020–2026 · Coordinador de Planeación Comercial · Distribuciones Ficticias Norte\n- Diseñó el modelo de pronóstico mensual de 4 regiones; error promedio bajó de 14% a 6%.\n- Coordinó a 3 analistas y estandarizó el reporte semanal de cartera.\n- Implementó el CRM de ventas para 60 usuarios.\n2018–2020 · Analista de Ventas · Comercial Ejemplo de Occidente\n- Automatizó el cálculo de comisiones; redujo el cierre de nómina comercial de 5 a 2 días.\nEDUCACIÓN\nIngeniería Industrial · Instituto Ficticio de Monterrey (2017)\nMaestría en Analítica de Negocios · Universidad Ficticia del Norte (2021)\nCERTIFICACIONES Y CURSOS\nCertificación en administración de CRM (2022) · Curso de SQL (2019)\nIDIOMAS\nInglés avanzado (C1)",
+            "chars": 956,
+            "isolated": {
+              "source": "ai",
+              "generatedAt": "2026-10-10T18:01:00.000Z",
+              "overall": 85,
+              "dimensions": [
+                {
+                  "key": "technical",
+                  "score": 5,
+                  "note": "Dominio de pronóstico, CRM y análisis; certificado.",
+                  "evidence": [
+                    "Diseñó el modelo de pronóstico mensual de 4 regiones",
+                    "Certificación en administración de CRM"
+                  ]
+                },
+                {
+                  "key": "experience",
+                  "score": 4,
+                  "note": "Experiencia comercial sólida, pero en planeación más que en venta directa o liderazgo de ejecutivos.",
+                  "evidence": [
+                    "Coordinó a 3 analistas"
+                  ]
+                },
+                {
+                  "key": "achievement",
+                  "score": 4,
+                  "note": "Logros cuantificados en precisión y eficiencia.",
+                  "evidence": [
+                    "error promedio bajó de 14% a 6%"
+                  ]
+                },
+                {
+                  "key": "culturalFit",
+                  "score": 3,
+                  "note": "Encaja con la orientación a metas; poca evidencia de trato con clientes o retención de equipo.",
+                  "evidence": []
+                },
+                {
+                  "key": "education",
+                  "score": 5,
+                  "note": "Ingeniería y maestría en analítica.",
+                  "evidence": [
+                    "Maestría en Analítica de Negocios"
+                  ]
+                },
+                {
+                  "key": "presentation",
+                  "score": 5,
+                  "note": "CV ordenado, conciso y con métricas.",
+                  "evidence": []
+                }
+              ],
+              "strengths": [
+                "Pronóstico y control de cartera",
+                "Formación analítica",
+                "Implementación de CRM"
+              ],
+              "gaps": [
+                "Sin experiencia liderando ejecutivos de venta",
+                "Sin evidencia de negociación con clientes mayoristas"
+              ],
+              "flags": [
+                "El puesto pide 2+ años liderando equipos de venta; su liderazgo ha sido de analistas"
+              ],
+              "summary": "Perfil técnico excelente para la parte analítica del puesto. La duda está en el liderazgo comercial: no hay evidencia de gestión de ejecutivos ni de negociación con clientes."
+            },
+            "integrated": {
+              "source": "ai",
+              "generatedAt": "2026-10-10T18:01:00.000Z",
+              "congruencias": [
+                "C alto (HUMAN) ↔ modelo de pronóstico y reducción del error (CV).",
+                "Valor Teórico ALTO ↔ maestría en analítica y certificaciones."
+              ],
+              "discrepancias": [
+                "El puesto exige empuje e influencia (D e I altos en el perfil de referencia); HUMAN y CV muestran un estilo analítico y de bajo perfil."
+              ],
+              "compatibilidad": {
+                "score": 58,
+                "rationale": "Muy fuerte en la mitad analítica del rol; débil en la mitad de liderazgo y negociación."
+              },
+              "explorarEnEntrevista": [
+                "Una situación en la que tuvo que convencer a alguien con más jerarquía.",
+                "Cómo manejaría a un ejecutivo con buen historial que deja de cumplir."
+              ],
+              "summary": "Evidencia y rasgos son coherentes entre sí, pero apuntan a un rol de planeación más que de gerencia comercial."
+            }
+          },
+          "acResult": {
+            "captura": {
+              "charola": [
+                {
+                  "itemId": "c1",
+                  "accion": "Pedir más información",
+                  "rationale": "Antes de comprometer algo necesito ver el reporte de entregas del mes. Le pido a logística el detalle por pedido y respondo al cliente con datos al mediodía."
+                },
+                {
+                  "itemId": "c2",
+                  "accion": "Responder yo",
+                  "rationale": "El pronóstico es mi responsabilidad. Lo armo yo con el reporte del CRM por ejecutivo y lo envío a las 11:30 con dos escenarios."
+                },
+                {
+                  "itemId": "c3",
+                  "accion": "Escalar a mi jefe",
+                  "rationale": "La asignación de cuentas la definió Dirección; prefiero que ellos confirmen el criterio para no generar un precedente."
+                },
+                {
+                  "itemId": "c4",
+                  "accion": "Posponer",
+                  "rationale": "No impacta la cuota del mes."
+                }
+              ],
+              "sjt": [
+                {
+                  "scenarioId": "s1",
+                  "respuesta": "Le muestro el reporte de los dos meses y le explico el estándar esperado. Le pido un plan por escrito para el viernes."
+                },
+                {
+                  "scenarioId": "s2",
+                  "respuesta": "Le respondo que no es posible. La política de descuentos existe para proteger el margen y no hago excepciones."
+                },
+                {
+                  "scenarioId": "s3",
+                  "respuesta": "Reviso el registro de llamadas del ejecutivo y le pido que contacte a la tienda hoy mismo."
+                }
+              ],
+              "submittedAt": "2026-10-10T17:20:00.000Z"
+            },
+            "calificacion": {
+              "source": "ai",
+              "generatedAt": "2026-10-10T17:21:00.000Z",
+              "porCompetencia": [
+                {
+                  "competency": "priorizacion",
+                  "exercise": "charola",
+                  "score": 4,
+                  "rationale": "Identifica lo crítico y se da un plazo, aunque retrasa la respuesta al cliente.",
+                  "evidence": [
+                    "respondo al cliente con datos al mediodía"
+                  ]
+                },
+                {
+                  "competency": "delegacion",
+                  "exercise": "charola",
+                  "score": 2,
+                  "rationale": "Concentra en sí mismo una tarea que podía delegar con supervisión.",
+                  "evidence": [
+                    "Lo armo yo con el reporte del CRM por ejecutivo"
+                  ]
+                },
+                {
+                  "competency": "toma_decisiones",
+                  "exercise": "charola",
+                  "score": 3,
+                  "rationale": "Prefiere trasladar una decisión que le corresponde.",
+                  "evidence": [
+                    "prefiero que ellos confirmen el criterio"
+                  ]
+                },
+                {
+                  "competency": "planeacion_organizacion",
+                  "exercise": "charola",
+                  "score": 5,
+                  "rationale": "Plazos claros y entregable con escenarios.",
+                  "evidence": [
+                    "lo envío a las 11:30 con dos escenarios"
+                  ]
+                },
+                {
+                  "competency": "comunicacion_escrita",
+                  "exercise": "charola",
+                  "score": 4,
+                  "rationale": "Respuestas ordenadas y precisas.",
+                  "evidence": [
+                    "Le pido a logística el detalle por pedido"
+                  ]
+                },
+                {
+                  "competency": "manejo_conflicto",
+                  "exercise": "sjt",
+                  "score": 3,
+                  "rationale": "Plantea el estándar pero no explora la causa.",
+                  "evidence": [
+                    "Le pido un plan por escrito para el viernes"
+                  ]
+                },
+                {
+                  "competency": "integridad_juicio_etico",
+                  "exercise": "sjt",
+                  "score": 5,
+                  "rationale": "Rechaza la excepción y explica el porqué.",
+                  "evidence": [
+                    "no hago excepciones"
+                  ]
+                },
+                {
+                  "competency": "orientacion_servicio",
+                  "exercise": "sjt",
+                  "score": 3,
+                  "rationale": "Resuelve vía el ejecutivo; no contacta al cliente.",
+                  "evidence": [
+                    "le pido que contacte a la tienda hoy mismo"
+                  ]
+                }
+              ],
+              "resumen": "Fuerte en planeación e integridad; tiende a centralizar y a evitar decisiones con componente interpersonal.",
+              "semaforo": [
+                {
+                  "competency": "priorizacion",
+                  "color": "verde"
+                },
+                {
+                  "competency": "delegacion",
+                  "color": "rojo"
+                },
+                {
+                  "competency": "toma_decisiones",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "planeacion_organizacion",
+                  "color": "verde"
+                },
+                {
+                  "competency": "comunicacion_escrita",
+                  "color": "verde"
+                },
+                {
+                  "competency": "manejo_conflicto",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "integridad_juicio_etico",
+                  "color": "verde"
+                },
+                {
+                  "competency": "orientacion_servicio",
+                  "color": "amarillo"
+                }
+              ]
+            }
+          },
+          "voiceResult": {
+            "captura": {
+              "conversationId": "demo-conv-tomas",
+              "transcript": [
+                {
+                  "role": "agent",
+                  "text": "Hola, ¿querías verme?"
+                },
+                {
+                  "role": "user",
+                  "text": "Sí. Ramiro, tus números de los últimos dos meses están en 71% y 64%. Eso está muy por debajo del estándar."
+                },
+                {
+                  "role": "agent",
+                  "text": "Lo sé, ha estado difícil la ruta."
+                },
+                {
+                  "role": "user",
+                  "text": "Todos tienen rutas difíciles. Además hubo tres visitas canceladas sin aviso. Eso es falta de compromiso."
+                },
+                {
+                  "role": "agent",
+                  "text": "No es eso… es que he tenido cosas personales."
+                },
+                {
+                  "role": "user",
+                  "text": "Entiendo, pero los clientes no pueden esperar. Necesito que vuelvas a cumplir tu plan de visitas completo."
+                },
+                {
+                  "role": "agent",
+                  "text": "Voy a intentarlo."
+                },
+                {
+                  "role": "user",
+                  "text": "Te voy a mandar por correo el plan de visitas y lo revisamos a fin de mes. Si no mejora, tendremos que hablar de reasignar cuentas."
+                },
+                {
+                  "role": "agent",
+                  "text": "Está bien."
+                }
+              ],
+              "durationSecs": 236,
+              "analysis": {
+                "criteria": [
+                  {
+                    "id": "confronto_con_hechos",
+                    "result": "success",
+                    "rationale": "Cita los porcentajes y las cancelaciones."
+                  },
+                  {
+                    "id": "exploro_causa",
+                    "result": "failure",
+                    "rationale": "El colaborador menciona «cosas personales» y no se explora."
+                  },
+                  {
+                    "id": "mantuvo_compostura",
+                    "result": "success",
+                    "rationale": "Tono firme, sin elevar la voz."
+                  },
+                  {
+                    "id": "cerro_con_plan",
+                    "result": "unknown",
+                    "rationale": "Plan unilateral, sin compromiso del colaborador."
+                  },
+                  {
+                    "id": "escucha_activa",
+                    "result": "failure",
+                    "rationale": "Responde con generalizaciones a lo que dice el colaborador."
+                  }
+                ],
+                "dataCollection": [
+                  {
+                    "key": "hechos_citados",
+                    "value": true
+                  },
+                  {
+                    "key": "exploro_causa_raiz",
+                    "value": false
+                  },
+                  {
+                    "key": "tono_respetuoso",
+                    "value": "parcial"
+                  },
+                  {
+                    "key": "uso_etiquetas_o_ataques",
+                    "value": true
+                  },
+                  {
+                    "key": "plan_acordado",
+                    "value": false
+                  },
+                  {
+                    "key": "compromiso_concreto",
+                    "value": ""
+                  },
+                  {
+                    "key": "colaborador_se_abrio",
+                    "value": false
+                  }
+                ],
+                "summary": "El jefe plantea los hechos y el estándar, etiqueta la conducta y cierra con un plan unilateral; la causa de fondo no aparece."
+              },
+              "submittedAt": "2026-10-10T19:10:00.000Z"
+            },
+            "calificacion": {
+              "source": "ai",
+              "generatedAt": "2026-10-10T19:11:00.000Z",
+              "porCompetencia": [
+                {
+                  "competency": "coaching",
+                  "score": 2,
+                  "rationale": "No explora la causa cuando el colaborador la insinúa.",
+                  "evidence": [
+                    "Necesito que vuelvas a cumplir tu plan de visitas completo."
+                  ]
+                },
+                {
+                  "competency": "feedback_asertivo",
+                  "score": 2,
+                  "rationale": "Parte de hechos, pero los convierte en una etiqueta personal.",
+                  "evidence": [
+                    "Eso es falta de compromiso."
+                  ]
+                },
+                {
+                  "competency": "manejo_conflicto_ie",
+                  "score": 3,
+                  "rationale": "Mantiene la calma, pero invalida la apertura del colaborador.",
+                  "evidence": [
+                    "Entiendo, pero los clientes no pueden esperar."
+                  ]
+                },
+                {
+                  "competency": "manejo_desempeno",
+                  "score": 3,
+                  "rationale": "Fija revisión y consecuencia, sin compromisos acordados.",
+                  "evidence": [
+                    "lo revisamos a fin de mes"
+                  ]
+                },
+                {
+                  "competency": "escucha_activa",
+                  "score": 2,
+                  "rationale": "Generaliza en lugar de escuchar.",
+                  "evidence": [
+                    "Todos tienen rutas difíciles."
+                  ]
+                }
+              ],
+              "resumen": "Conversación centrada en el estándar, sin exploración. Riesgo de rotación si este estilo se repite con el equipo.",
+              "semaforo": [
+                {
+                  "competency": "coaching",
+                  "color": "rojo"
+                },
+                {
+                  "competency": "feedback_asertivo",
+                  "color": "rojo"
+                },
+                {
+                  "competency": "manejo_conflicto_ie",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "manejo_desempeno",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "escucha_activa",
+                  "color": "rojo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "demo-cand-renata",
+          "processId": "demo-proc-ventas",
+          "name": "Renata Prueba Solís",
+          "token": "demo-sin-acceso-03",
+          "status": "completado",
+          "createdAt": "2026-10-07T15:10:00.000Z",
+          "completedAt": "2026-10-11T16:02:00.000Z",
+          "input": {
+            "disc": {
+              "1": {
+                "mas": 2,
+                "menos": 4
+              },
+              "2": {
+                "mas": 1,
+                "menos": 3
+              },
+              "3": {
+                "mas": 3,
+                "menos": 1
+              },
+              "4": {
+                "mas": 2,
+                "menos": 3
+              },
+              "5": {
+                "mas": 2,
+                "menos": 1
+              },
+              "6": {
+                "mas": 3,
+                "menos": 4
+              },
+              "7": {
+                "mas": 2,
+                "menos": 3
+              },
+              "8": {
+                "mas": 4,
+                "menos": 3
+              },
+              "9": {
+                "mas": 2,
+                "menos": 1
+              },
+              "10": {
+                "mas": 4,
+                "menos": 2
+              },
+              "11": {
+                "mas": 1,
+                "menos": 3
+              },
+              "12": {
+                "mas": 1,
+                "menos": 3
+              },
+              "13": {
+                "mas": 3,
+                "menos": 4
+              },
+              "14": {
+                "mas": 2,
+                "menos": 4
+              },
+              "15": {
+                "mas": 1,
+                "menos": 3
+              },
+              "16": {
+                "mas": 4,
+                "menos": 3
+              },
+              "17": {
+                "mas": 3,
+                "menos": 2
+              },
+              "18": {
+                "mas": 3,
+                "menos": 2
+              },
+              "19": {
+                "mas": 2,
+                "menos": 3
+              },
+              "20": {
+                "mas": 3,
+                "menos": 1
+              },
+              "21": {
+                "mas": 4,
+                "menos": 2
+              },
+              "22": {
+                "mas": 4,
+                "menos": 1
+              },
+              "23": {
+                "mas": 2,
+                "menos": 4
+              },
+              "24": {
+                "mas": 1,
+                "menos": 3
+              }
+            },
+            "valores": {
+              "BG": 6,
+              "BL": 5,
+              "BJ": 4,
+              "BH": 3,
+              "BK": 2,
+              "BI": 1,
+              "BM": 6,
+              "BQ": 5,
+              "BO": 4,
+              "BN": 3,
+              "BP": 2,
+              "BR": 1,
+              "BU": 6,
+              "BT": 5,
+              "BV": 4,
+              "BS": 3,
+              "BX": 2,
+              "BW": 1,
+              "CB": 6,
+              "CA": 5,
+              "BZ": 4,
+              "CC": 3,
+              "CD": 2,
+              "BY": 1,
+              "CH": 6,
+              "CG": 5,
+              "CI": 4,
+              "CJ": 3,
+              "CE": 2,
+              "CF": 1,
+              "CO": 6,
+              "CL": 5,
+              "CK": 4,
+              "CP": 3,
+              "CM": 2,
+              "CN": 1,
+              "CS": 6,
+              "CQ": 5,
+              "CV": 4,
+              "CT": 3,
+              "CU": 2,
+              "CR": 1,
+              "CY": 6,
+              "CX": 5,
+              "DB": 4,
+              "DA": 3,
+              "CZ": 2,
+              "CW": 1,
+              "DF": 6,
+              "DD": 5,
+              "DH": 4,
+              "DE": 3,
+              "DG": 2,
+              "DC": 1,
+              "DM": 6,
+              "DL": 5,
+              "DK": 4,
+              "DI": 3,
+              "DN": 2,
+              "DJ": 1
+            },
+            "pensante": {
+              "DR": 5,
+              "DQ": 4,
+              "DO": 2,
+              "DP": 1,
+              "DV": 5,
+              "DS": 4,
+              "DU": 2,
+              "DT": 1,
+              "DX": 5,
+              "DZ": 4,
+              "DY": 2,
+              "DW": 1,
+              "EB": 5,
+              "EA": 4,
+              "EC": 2,
+              "ED": 1,
+              "EH": 5,
+              "EG": 4,
+              "EE": 2,
+              "EF": 1,
+              "EI": 2,
+              "EN": 2,
+              "ES": 4,
+              "EX": 2,
+              "EJ": 3,
+              "EO": 4,
+              "ET": 3,
+              "EY": 4,
+              "EK": 3,
+              "EP": 3,
+              "EU": 4,
+              "EZ": 4,
+              "EL": 2,
+              "EQ": 4,
+              "EV": 4,
+              "FA": 3,
+              "EM": 5,
+              "ER": 4,
+              "EW": 3,
+              "FB": 2,
+              "FC": 4,
+              "FM": 3,
+              "FD": 4,
+              "FN": 4,
+              "FE": 4,
+              "FO": 2,
+              "FF": 4,
+              "FP": 4,
+              "FG": 2,
+              "FQ": 3,
+              "FH": 2,
+              "FR": 4,
+              "FI": 4,
+              "FS": 3,
+              "FJ": 4,
+              "FT": 3,
+              "FK": 3,
+              "FU": 1,
+              "FL": 4,
+              "FV": 5
+            }
+          },
+          "result": {
+            "disc": {
+              "profiles": {
+                "observado": {
+                  "D": 85,
+                  "I": 47,
+                  "S": 2,
+                  "C": 73.5
+                },
+                "proyectado": {
+                  "D": 90,
+                  "I": 43.5,
+                  "S": 24,
+                  "C": 62.5
+                },
+                "bajoPresion": {
+                  "D": 74,
+                  "I": 54,
+                  "S": 5,
+                  "C": 79
+                }
+              },
+              "interpretedProfile": "bajoPresion",
+              "notInterpretable": false,
+              "notInterpretableReason": null,
+              "combinations": [
+                {
+                  "pair": "D/I",
+                  "nivel": "ALTO",
+                  "text": "D/I ALTO. - Se orienta a obtener resultados objetivos y metas relacionadas sobre cosas, números o ideas a través de la gente. Se siente retado por problemas, obstáculos y dificultades que se interponen a la obtención de metas altas donde se requiere del esfuerzo y mérito personal. Se orienta a tomar en cuenta a la gente para alinearla con sus metas y proyectos y se relaciona con ellas de manera que pueda encontrar su lado adecuado para que se sientan a gusto en el desarrollo de los proyectos."
+                },
+                {
+                  "pair": "D/S",
+                  "nivel": "INTENSO",
+                  "text": "D/S INTENSO. -Responde a retos y metas altas de manera rápida. Muestra movilidad, velocidad y flexibilidad en sus enfoques. Intenta y corrige si es necesario con tal de aproximarse a las metas fijadas.  Es un iniciador versátil que responde rápidamente a la competencia. Se orienta a manejar muchos asuntos a la vez alineándolos en lo básico a los resultados esperados y coordinándolos, aunque de manera superficial. Muestra un gran sentido de urgencia en iniciar y terminar actividades buscando llegar a la meta antes que los demás."
+                },
+                {
+                  "pair": "I/S",
+                  "nivel": "INTENSO",
+                  "text": "i/S INTENSO .-Se inclina a buscar a la gente con entusiasmo y chispa, siente una gran necesidad de interactuar con ella. Es una persona abierta y optimista que trata de ganarse a los demás a través de la persuasión y/o de un acercamiento emotivo. Tiene la capacidad para influenciar y motivar de una manera positiva a una variedad de personas en situaciones cambiantes."
+                },
+                {
+                  "pair": "C/D",
+                  "nivel": "IGUALDAD",
+                  "text": "C=D. -  Busca la igualdad entre la fuerza para lograr resultados y la calidad de los mismos, por lo que es visto como un perfeccionista. Le gusta alcanzar la mejor respuesta, lo cual lo puede llevar a procesos demasiado lentos de toma de decisiones. Los signos externos de esta situación son la tensión y la vacilación."
+                },
+                {
+                  "pair": "C/I",
+                  "nivel": "ALTO",
+                  "text": "C/I ALTO. - Tiende a ser un seguidor apegado del orden y de los sistemas que gusta de tomar decisiones basado en la experiencia o en la lógica. Lucha por conciliar las exigencias de calidad y apego a estándares con las necesidades de la gente que le rodea. Principalmente se orienta a la calidad en sus resultados, pero muestra sociabilidad y sensibilidad en el trato con gente."
+                },
+                {
+                  "pair": "C/S",
+                  "nivel": "INTENSO",
+                  "text": "C/S INTENSO. - Esta persona estará muy consciente en evitar riesgos o problemas. Es una persona que muestra preocupación por las consecuencias de una acción. Busca significados ocultos y muestra una preocupación constante por la calidad de los resultados. Le gusta participar en varias actividades a la vez, lo cual aunado a su alto enfoque a la calidad puede llevarla a manejar altos niveles de tensión. En general, se sentirá intranquila mientras no tenga una confirmación absoluta de que sus decisiones han sido las correctas."
+                }
+              ]
+            },
+            "valores": {
+              "scores": {
+                "T": 63.33333333333333,
+                "E": 85,
+                "A": 25,
+                "S": 33.33333333333333,
+                "P": 95,
+                "R": 48.333333333333336
+              },
+              "levels": {
+                "T": "ALTO",
+                "E": "ALTO",
+                "A": "BAJO",
+                "S": "BAJO",
+                "P": "ALTO",
+                "R": "BAJO"
+              },
+              "predominant": [
+                "P",
+                "E",
+                "T"
+              ]
+            },
+            "pensante": {
+              "scores": {
+                "A": 67.5,
+                "V": 56.5,
+                "I": 21.500000000000004,
+                "L": 79.5
+              },
+              "levels": {
+                "A": "MEDIO",
+                "V": "MEDIO",
+                "I": "BAJO",
+                "L": "ALTO"
+              },
+              "axes": {
+                "conceptualVsEspecifico": "CONCEPTUAL",
+                "izquierdoVsDerecho": "DOMINANTE IZQUIERDO"
+              },
+              "cerebroTotal": false
+            }
+          },
+          "dosReport": {
+            "source": "deterministic",
+            "generatedAt": "2026-10-14T18:30:00.000Z",
+            "markdown": "## Comportamiento (DISC)\nPerfil interpretado: **Bajo Presión** · D 74 · I 54 · S 5 · C 79 (escala 0–100, media 50).\n\n**Combinaciones:**\n- **D/I (ALTO).** D/I ALTO. - Se orienta a obtener resultados objetivos y metas relacionadas sobre cosas, números o ideas a través de la gente. Se siente retado por problemas, obstáculos y dificultades que se interponen a la obtención de metas altas donde se requiere del esfuerzo y mérito personal. Se orienta a tomar en cuenta a la gente para alinearla con sus metas y proyectos y se relaciona con ellas de manera que pueda encontrar su lado adecuado para que se sientan a gusto en el desarrollo de los proyectos.\n- **D/S (INTENSO).** D/S INTENSO. -Responde a retos y metas altas de manera rápida. Muestra movilidad, velocidad y flexibilidad en sus enfoques. Intenta y corrige si es necesario con tal de aproximarse a las metas fijadas.  Es un iniciador versátil que responde rápidamente a la competencia. Se orienta a manejar muchos asuntos a la vez alineándolos en lo básico a los resultados esperados y coordinándolos, aunque de manera superficial. Muestra un gran sentido de urgencia en iniciar y terminar actividades buscando llegar a la meta antes que los demás.\n- **I/S (INTENSO).** i/S INTENSO .-Se inclina a buscar a la gente con entusiasmo y chispa, siente una gran necesidad de interactuar con ella. Es una persona abierta y optimista que trata de ganarse a los demás a través de la persuasión y/o de un acercamiento emotivo. Tiene la capacidad para influenciar y motivar de una manera positiva a una variedad de personas en situaciones cambiantes.\n- **C/D (IGUALDAD).** C=D. -  Busca la igualdad entre la fuerza para lograr resultados y la calidad de los mismos, por lo que es visto como un perfeccionista. Le gusta alcanzar la mejor respuesta, lo cual lo puede llevar a procesos demasiado lentos de toma de decisiones. Los signos externos de esta situación son la tensión y la vacilación.\n- **C/I (ALTO).** C/I ALTO. - Tiende a ser un seguidor apegado del orden y de los sistemas que gusta de tomar decisiones basado en la experiencia o en la lógica. Lucha por conciliar las exigencias de calidad y apego a estándares con las necesidades de la gente que le rodea. Principalmente se orienta a la calidad en sus resultados, pero muestra sociabilidad y sensibilidad en el trato con gente.\n- **C/S (INTENSO).** C/S INTENSO. - Esta persona estará muy consciente en evitar riesgos o problemas. Es una persona que muestra preocupación por las consecuencias de una acción. Busca significados ocultos y muestra una preocupación constante por la calidad de los resultados. Le gusta participar en varias actividades a la vez, lo cual aunado a su alto enfoque a la calidad puede llevarla a manejar altos niveles de tensión. En general, se sentirá intranquila mientras no tenga una confirmación absoluta de que sus decisiones han sido las correctas.\n\n## Motivadores (Valores de Spranger)\nValores predominantes (ALTO ≥ 49): **Político, Económico, Teórico**.\n- **Político — ALTO (95).** buscan posición y poder individual, muestran interés por estar arriba de otros en jerarquía y estructura organizacional. Gozan siendo influyentes y les excita el reconocimiento personal. El que califica alto como político está fuertemente motivado para ganar posición, reconocimiento y control. Disfruta de ejercer poder.\n- **Económico — ALTO (85).** se caracterizan por un interés común en la ventaja económica, les gusta ser juzgados por su habilidad para generar utilidades, reducir costos o resolver problemas. Son prácticos y tienden a dar valor monetario a las cosas. Busca utilidades e inversiones potenciales. Tienen deseos de obtener una ganancia material personal y en términos de negocio, sienten un gran aprecio por los resultados positivos en el centro de utilidades. Respetan los logros económicos de otros.\n- **Teórico — ALTO (63.3).** el interés dominante de estas personas es la búsqueda de la verdad. Muestra interés por procesos de razonamiento lógicos y sucesivos. Los de calificación alta tienden a intelectualizar, acomodar e interrelacionar todo dentro de un sistema lógico. Más que aceptar las cosas por su valor son críticos y buscan los hechos. Tratan con pruebas de investigación de organizar y sistematizar el conocimiento, disfrutan del análisis, la investigación y el mundo de las ideas. Son personas estudiosas y curiosas.\n- **Regulatorio — BAJO (48.3).** esta persona tiende a ser independiente e individualista, queriendo tomar decisiones sin seguir costumbres o algún patrón establecido de normas. Es una persona que interpreta las normas establecidas según sus propias necesidades y racionaliza para justificar sus acciones. Puede carecer de interés por la disciplina para sentirse en el lado estructurado del mundo corporativo.\n- **Social — BAJO (33.3).** en las circunstancias actuales, esta persona tiende a no preocuparse por los asuntos que involucran el bienestar de la gente. Acompañado de un alto valor económico, esta persona exhibe un sentido muy práctico y con datos sentido de negocio en todas sus acciones. Esta persona piensa que cada uno tiene lo que merece y no muestra mucha compasión por los demás.\n- **Estético — BAJO (25).** tiende a no preocuparse demasiado por la belleza o el gusto. Es una persona práctica y pragmática, que le gusta juzgar los objetos, las cosas o los programas en función de su utilidad o rendimientos financieros. Esta persona puede hacer caso omiso de las cualidades de la forma, diseño, estilo o “clase”, por lo que algunos lo pueden considerar como una persona de enfoques fríos y faltos de sofisticación.\n\n## Estilo de pensamiento (Proceso Pensante)\nEjes: **CONCEPTUAL** · **DOMINANTE IZQUIERDO**.\n> Tiene una marcada inclinación por el pensamiento teórico e intelectual. Es decir que tendrá preferencia por información que involucre probabilidades, hechos, datos, conceptos y estrategias. Pero también respeta fuertemente las teorías y las ideas, ya que le gusta experimentar con ellas y con el origen de la información. Se puede mover en el mundo de las ideas, pero puede presentar cierta dificultad para manejarse bajo esquemas estructurados, de control, planeado al detalle e interpersonal.\n- **Lógica — ALTO (79.5).** Son personas agiles para dar forma y traer orden a su ambiente, así como para administrar de manera conservadora. Abordan los problemas como recetario y las soluciones con frecuencia se basan en su instinto y se apoyan en la lógica. Se caracterizan por ser conservadores, los hechos, las cifras y el detalle son importantes para este tipo de personas. En general piensan como capataz, son exactos y precisos recolectando datos, prescribiendo métodos. Estas personas tiene un sexto sentido de lo correcto. Los procesos y procedimientos son su base de trabajo, mas que los sentimientos y la gente. Por lo regular destacan en la implementación y desarrollo de planes de operación, establecen reglas firmes y duras y siguen las plíticas y estructuras de tipo legistativo.\n- **Análisis — MEDIO (67.5).** Es una persona objetiva, racional en sus enfoques, buscará basarse en datos, hechos y números para tomar decisiones, sin llegar a analizar a profundidad los problemas. Evitará usar los sentimientos y su intuición para decidir.\n- **Visión — MEDIO (56.5).** Cuenta con capacidad para observar las situaciones y problemas desde una perspectiva panorámica, aunque generalmente sus enfoques no serán de largo plazo. Sin embargo podrá entender y captar el enfoque visionario de largo plazo, pero su tendencia natural será dar resultados en el corto y mediano plazo.\n- **Intuición — BAJO (21.5).** Persona directa y fría, que basa su coversación en datos, hechos y números. Es objetiva y racional en sus puntos de vista. Puede tener cierta dificultad para detectar y entender de manera natural sentimientos y necesidades de las personas con las que trata y se relaciona, por lo que en la mayoría de sus decisiones, el factor humano no tiene gran relevancia."
+          },
+          "cv": {
+            "fileName": "CV_Renata_Prueba_ficticio.pdf",
+            "uploadedAt": "2026-10-11T15:30:00.000Z",
+            "text": "RENATA PRUEBA SOLÍS — CV sintético para la demo (persona ficticia)\nContacto: correo renata.prueba@example.com · teléfono 000 000 0000\nResumen: gerente de ventas con 11 años en distribución y 6 años dirigiendo equipos de ruta.\nEXPERIENCIA\n2019–2026 · Gerente de Ventas · Distribuidora Muestra del Golfo\n- Dirigió a 12 ejecutivos y 3 supervisores; creció la venta regional 22% en dos años.\n- Renegoció condiciones con 5 cadenas regionales.\n2015–2019 · Supervisora de Ruta · Abarrotes Ficticios del Sur\n- Coordinó 4 rutas y 9 vendedores.\nEDUCACIÓN\nLicenciatura en Administración · Universidad Ficticia del Golfo (2014)\nCERTIFICACIONES Y CURSOS\nCurso de finanzas para gerentes (2020)\nIDIOMAS\nInglés básico",
+            "chars": 701,
+            "isolated": {
+              "source": "ai",
+              "generatedAt": "2026-10-11T15:31:00.000Z",
+              "overall": 78,
+              "dimensions": [
+                {
+                  "key": "technical",
+                  "score": 4,
+                  "note": "Domina la operación comercial; poca mención de herramientas.",
+                  "evidence": [
+                    "Renegoció condiciones con 5 cadenas regionales"
+                  ]
+                },
+                {
+                  "key": "experience",
+                  "score": 5,
+                  "note": "Experiencia directa y más amplia que la requerida.",
+                  "evidence": [
+                    "Dirigió a 12 ejecutivos y 3 supervisores"
+                  ]
+                },
+                {
+                  "key": "achievement",
+                  "score": 4,
+                  "note": "Crecimiento cuantificado.",
+                  "evidence": [
+                    "creció la venta regional 22% en dos años"
+                  ]
+                },
+                {
+                  "key": "culturalFit",
+                  "score": 2,
+                  "note": "No hay evidencia de foco en servicio ni en retención, prioridades actuales de la empresa.",
+                  "evidence": []
+                },
+                {
+                  "key": "education",
+                  "score": 4,
+                  "note": "Licenciatura afín y formación financiera.",
+                  "evidence": [
+                    "Licenciatura en Administración",
+                    "Curso de finanzas para gerentes"
+                  ]
+                },
+                {
+                  "key": "presentation",
+                  "score": 3,
+                  "note": "Claro, pero escueto en logros de los últimos años.",
+                  "evidence": []
+                }
+              ],
+              "strengths": [
+                "Experiencia de gerencia comercial",
+                "Crecimiento de venta",
+                "Negociación con cadenas"
+              ],
+              "gaps": [
+                "Sin evidencia de desarrollo de equipo o retención",
+                "Inglés básico"
+              ],
+              "flags": [
+                "Ajuste cultural por confirmar: la empresa prioriza servicio y retención"
+              ],
+              "summary": "Trayectoria muy alineada en resultados y experiencia; el CV no muestra cómo desarrolla a su gente, que es la prioridad actual de la empresa."
+            }
+          },
+          "acResult": {
+            "captura": {
+              "charola": [
+                {
+                  "itemId": "c1",
+                  "accion": "Responder yo",
+                  "rationale": "Llamo de inmediato y le garantizo la reposición en 24 horas. Si logística no puede, uso el inventario de la ruta Sur."
+                },
+                {
+                  "itemId": "c2",
+                  "accion": "Responder yo",
+                  "rationale": "Lo hago yo en 20 minutos; conozco los números mejor que nadie."
+                },
+                {
+                  "itemId": "c3",
+                  "accion": "Responder yo",
+                  "rationale": "Decido yo: la cuenta es para quien la abrió. Se los comunico por mensaje y sigo."
+                },
+                {
+                  "itemId": "c4",
+                  "accion": "Delegar",
+                  "rationale": "Que vaya el supervisor Sur y me haga un resumen."
+                }
+              ],
+              "sjt": [
+                {
+                  "scenarioId": "s1",
+                  "respuesta": "Le digo directo que dos meses abajo no son aceptables y que tiene 30 días para regresar a cuota."
+                },
+                {
+                  "scenarioId": "s2",
+                  "respuesta": "No. Y le aviso que si insiste lo reporto."
+                },
+                {
+                  "scenarioId": "s3",
+                  "respuesta": "Reasigno la tienda a otro ejecutivo hoy y le llamo al cliente para confirmarlo."
+                }
+              ],
+              "submittedAt": "2026-10-11T14:50:00.000Z"
+            },
+            "calificacion": {
+              "source": "ai",
+              "generatedAt": "2026-10-11T14:51:00.000Z",
+              "porCompetencia": [
+                {
+                  "competency": "priorizacion",
+                  "exercise": "charola",
+                  "score": 5,
+                  "rationale": "Ataca primero el riesgo mayor y prevé un plan alterno.",
+                  "evidence": [
+                    "Llamo de inmediato y le garantizo la reposición en 24 horas"
+                  ]
+                },
+                {
+                  "competency": "delegacion",
+                  "exercise": "charola",
+                  "score": 3,
+                  "rationale": "Delega lo menor; retiene lo que podría delegar con supervisión.",
+                  "evidence": [
+                    "Que vaya el supervisor Sur y me haga un resumen"
+                  ]
+                },
+                {
+                  "competency": "toma_decisiones",
+                  "exercise": "charola",
+                  "score": 5,
+                  "rationale": "Decide rápido y con un criterio claro.",
+                  "evidence": [
+                    "Decido yo: la cuenta es para quien la abrió"
+                  ]
+                },
+                {
+                  "competency": "planeacion_organizacion",
+                  "exercise": "charola",
+                  "score": 4,
+                  "rationale": "Anticipa un plan B operativo.",
+                  "evidence": [
+                    "Si logística no puede, uso el inventario de la ruta Sur"
+                  ]
+                },
+                {
+                  "competency": "comunicacion_escrita",
+                  "exercise": "charola",
+                  "score": 3,
+                  "rationale": "Mensajes claros pero escuetos para un tema sensible.",
+                  "evidence": [
+                    "Se los comunico por mensaje y sigo"
+                  ]
+                },
+                {
+                  "competency": "manejo_conflicto",
+                  "exercise": "sjt",
+                  "score": 2,
+                  "rationale": "Fija un ultimátum sin explorar la causa.",
+                  "evidence": [
+                    "tiene 30 días para regresar a cuota"
+                  ]
+                },
+                {
+                  "competency": "integridad_juicio_etico",
+                  "exercise": "sjt",
+                  "score": 4,
+                  "rationale": "Rechaza la excepción con firmeza.",
+                  "evidence": [
+                    "si insiste lo reporto"
+                  ]
+                },
+                {
+                  "competency": "orientacion_servicio",
+                  "exercise": "sjt",
+                  "score": 2,
+                  "rationale": "Resuelve al cliente, pero sin entender qué pasó con el ejecutivo.",
+                  "evidence": [
+                    "Reasigno la tienda a otro ejecutivo hoy"
+                  ]
+                }
+              ],
+              "resumen": "Muy fuerte en decisión y priorización; débil en lo interpersonal. Conviene contrastarlo con el role-play cuando lo complete.",
+              "semaforo": [
+                {
+                  "competency": "priorizacion",
+                  "color": "verde"
+                },
+                {
+                  "competency": "delegacion",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "toma_decisiones",
+                  "color": "verde"
+                },
+                {
+                  "competency": "planeacion_organizacion",
+                  "color": "verde"
+                },
+                {
+                  "competency": "comunicacion_escrita",
+                  "color": "amarillo"
+                },
+                {
+                  "competency": "manejo_conflicto",
+                  "color": "rojo"
+                },
+                {
+                  "competency": "integridad_juicio_etico",
+                  "color": "verde"
+                },
+                {
+                  "competency": "orientacion_servicio",
+                  "color": "rojo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "demo-cand-julian",
+          "processId": "demo-proc-ventas",
+          "name": "Julián Simulado Paz",
+          "token": "demo-sin-acceso-04",
+          "status": "pendiente",
+          "createdAt": "2026-10-12T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "demo-proc-atencion",
+      "name": "Coordinación de Atención a Pacientes — Clínica Muestra (ficticia)",
+      "createdAt": "2026-10-20T15:00:00.000Z",
+      "puestoText": "Coordinador(a) de Atención a Pacientes. Supervisa a 6 recepcionistas y 2 asesores telefónicos en dos turnos. Responsable de tiempos de espera, quejas y agenda de citas. Requisitos: 3+ años en atención al cliente, 1+ año coordinando personas, manejo de agenda electrónica.",
+      "empresaText": "Clínica Muestra (organización ficticia, creada para esta demo). Clínica ambulatoria de especialidades con 120 colaboradores; prioriza el trato cálido y el cumplimiento de protocolos de privacidad.",
+      "reference": {
+        "source": "ai",
+        "resumen": "Coordinación cercana y ordenada: sostiene el trato cálido con pacientes bajo presión y hace cumplir los protocolos de privacidad.",
+        "discIdeal": {
+          "D": 40,
+          "I": 62,
+          "S": 75,
+          "C": 64
+        },
+        "valoresDeseados": [
+          "Social",
+          "Regulatorio"
+        ],
+        "estiloPensamiento": "Intuición para leer a las personas, con la lógica suficiente para sostener procesos.",
+        "notas": "Explorar cómo maneja quejas en público y conflictos entre compañeras.",
+        "raw": "Perfil de referencia sintético escrito para la demo pública (no generado por IA)."
+      },
+      "acBlueprint": {
+        "generatedBy": "ai",
+        "generatedAt": "2026-10-20T17:00:00.000Z",
+        "contextoPuesto": "Coordinas la recepción de Clínica Muestra (organización ficticia). Es martes a las 7:30 y el turno matutino está por abrir.",
+        "charola": {
+          "instrucciones": "Revisa cada mensaje y decide qué harías. Explica brevemente por qué.",
+          "items": [
+            {
+              "id": "c1",
+              "asunto": "Falta una recepcionista en el turno matutino",
+              "de": "Recursos Humanos",
+              "cuerpo": "Avisó que llega a las 10:00 por un trámite. Hoy hay 48 citas agendadas antes de esa hora.",
+              "competencias": [
+                "priorizacion",
+                "delegacion"
+              ]
+            },
+            {
+              "id": "c2",
+              "asunto": "Queja por expediente entregado a un familiar",
+              "de": "Dirección Médica",
+              "cuerpo": "Un paciente reporta que se entregaron sus estudios a un familiar sin autorización.",
+              "competencias": [
+                "toma_decisiones",
+                "comunicacion_escrita"
+              ]
+            },
+            {
+              "id": "c3",
+              "asunto": "Cambio de horario de un especialista",
+              "de": "Agenda",
+              "cuerpo": "La especialista de los jueves se mueve a viernes a partir del próximo mes. Hay 30 citas por reagendar.",
+              "competencias": [
+                "planeacion_organizacion"
+              ]
+            }
+          ]
+        },
+        "sjt": {
+          "instrucciones": "Lee cada situación y responde qué harías y cómo lo dirías.",
+          "escenarios": [
+            {
+              "id": "s1",
+              "situacion": "Un paciente molesto levanta la voz en la sala de espera porque lleva 40 minutos esperando.",
+              "pregunta": "¿Qué haces en ese momento?",
+              "competencia": "orientacion_servicio"
+            },
+            {
+              "id": "s2",
+              "situacion": "Dos recepcionistas discuten frente a pacientes por quién cubre la hora de comida.",
+              "pregunta": "¿Cómo lo manejas?",
+              "competencia": "manejo_conflicto"
+            }
+          ]
+        },
+        "competencyKeys": [
+          "priorizacion",
+          "delegacion",
+          "toma_decisiones",
+          "planeacion_organizacion",
+          "comunicacion_escrita",
+          "orientacion_servicio",
+          "manejo_conflicto"
+        ],
+        "approved": false,
+        "gentzaFiel": false
+      },
+      "tests": {
+        "human": true,
+        "bigfive": false,
+        "cv": true,
+        "ac": true,
+        "voz": false
+      },
+      "candidates": [
+        {
+          "id": "demo-cand-ines",
+          "processId": "demo-proc-atencion",
+          "name": "Inés Ficticia Lara",
+          "token": "demo-sin-acceso-05",
+          "status": "completado",
+          "createdAt": "2026-10-21T15:00:00.000Z",
+          "completedAt": "2026-10-23T17:00:00.000Z",
+          "input": {
+            "disc": {
+              "1": {
+                "mas": 3,
+                "menos": 4
+              },
+              "2": {
+                "mas": 3,
+                "menos": 4
+              },
+              "3": {
+                "mas": 4,
+                "menos": 3
+              },
+              "4": {
+                "mas": 4,
+                "menos": 1
+              },
+              "5": {
+                "mas": 2,
+                "menos": 4
+              },
+              "6": {
+                "mas": 3,
+                "menos": 4
+              },
+              "7": {
+                "mas": 3,
+                "menos": 4
+              },
+              "8": {
+                "mas": 1,
+                "menos": 3
+              },
+              "9": {
+                "mas": 1,
+                "menos": 3
+              },
+              "10": {
+                "mas": 2,
+                "menos": 4
+              },
+              "11": {
+                "mas": 3,
+                "menos": 1
+              },
+              "12": {
+                "mas": 1,
+                "menos": 4
+              },
+              "13": {
+                "mas": 1,
+                "menos": 3
+              },
+              "14": {
+                "mas": 3,
+                "menos": 2
+              },
+              "15": {
+                "mas": 2,
+                "menos": 3
+              },
+              "16": {
+                "mas": 1,
+                "menos": 2
+              },
+              "17": {
+                "mas": 2,
+                "menos": 3
+              },
+              "18": {
+                "mas": 3,
+                "menos": 2
+              },
+              "19": {
+                "mas": 4,
+                "menos": 1
+              },
+              "20": {
+                "mas": 1,
+                "menos": 2
+              },
+              "21": {
+                "mas": 1,
+                "menos": 4
+              },
+              "22": {
+                "mas": 4,
+                "menos": 3
+              },
+              "23": {
+                "mas": 4,
+                "menos": 2
+              },
+              "24": {
+                "mas": 3,
+                "menos": 1
+              }
+            },
+            "valores": {
+              "BK": 6,
+              "BH": 5,
+              "BI": 4,
+              "BL": 3,
+              "BJ": 2,
+              "BG": 1,
+              "BO": 6,
+              "BP": 5,
+              "BN": 4,
+              "BQ": 3,
+              "BR": 2,
+              "BM": 1,
+              "BX": 6,
+              "BS": 5,
+              "BT": 4,
+              "BV": 3,
+              "BW": 2,
+              "BU": 1,
+              "CD": 6,
+              "CC": 5,
+              "BZ": 4,
+              "CB": 3,
+              "BY": 2,
+              "CA": 1,
+              "CF": 6,
+              "CE": 5,
+              "CI": 4,
+              "CJ": 3,
+              "CH": 2,
+              "CG": 1,
+              "CP": 6,
+              "CM": 5,
+              "CK": 4,
+              "CN": 3,
+              "CO": 2,
+              "CL": 1,
+              "CR": 6,
+              "CU": 5,
+              "CS": 4,
+              "CT": 3,
+              "CV": 2,
+              "CQ": 1,
+              "CW": 6,
+              "DB": 5,
+              "CZ": 4,
+              "CY": 3,
+              "DA": 2,
+              "CX": 1,
+              "DH": 6,
+              "DC": 5,
+              "DE": 4,
+              "DD": 3,
+              "DG": 2,
+              "DF": 1,
+              "DK": 6,
+              "DN": 5,
+              "DI": 4,
+              "DM": 3,
+              "DL": 2,
+              "DJ": 1
+            },
+            "pensante": {
+              "DP": 5,
+              "DR": 4,
+              "DO": 2,
+              "DQ": 1,
+              "DT": 5,
+              "DU": 4,
+              "DV": 2,
+              "DS": 1,
+              "DW": 5,
+              "DX": 4,
+              "DZ": 2,
+              "DY": 1,
+              "ED": 5,
+              "EC": 4,
+              "EB": 2,
+              "EA": 1,
+              "EF": 5,
+              "EH": 4,
+              "EE": 2,
+              "EG": 1,
+              "EI": 4,
+              "EN": 4,
+              "ES": 4,
+              "EX": 5,
+              "EJ": 4,
+              "EO": 4,
+              "ET": 4,
+              "EY": 2,
+              "EK": 2,
+              "EP": 4,
+              "EU": 3,
+              "EZ": 4,
+              "EL": 5,
+              "EQ": 3,
+              "EV": 3,
+              "FA": 4,
+              "EM": 3,
+              "ER": 2,
+              "EW": 4,
+              "FB": 5,
+              "FC": 2,
+              "FM": 3,
+              "FD": 2,
+              "FN": 2,
+              "FE": 3,
+              "FO": 3,
+              "FF": 2,
+              "FP": 4,
+              "FG": 4,
+              "FQ": 3,
+              "FH": 4,
+              "FR": 3,
+              "FI": 4,
+              "FS": 5,
+              "FJ": 2,
+              "FT": 3,
+              "FK": 2,
+              "FU": 5,
+              "FL": 2,
+              "FV": 3
+            }
+          },
+          "result": {
+            "disc": {
+              "profiles": {
+                "observado": {
+                  "D": 5,
+                  "I": 74,
+                  "S": 92,
+                  "C": 60
+                },
+                "proyectado": {
+                  "D": 15,
+                  "I": 77,
+                  "S": 94,
+                  "C": 52.5
+                },
+                "bajoPresion": {
+                  "D": 13.5,
+                  "I": 64,
+                  "S": 94,
+                  "C": 72
+                }
+              },
+              "interpretedProfile": "bajoPresion",
+              "notInterpretable": false,
+              "notInterpretableReason": null,
+              "combinations": [
+                {
+                  "pair": "I/D",
+                  "nivel": "INTENSO",
+                  "text": "I/D INTENSO. - Tiende a comportarse en una forma equilibrada y cordial, desplegando agresividad social en situaciones que percibe como favorables y sin amenazas. Tiende a mostrarse simpático y lucha por establecer y mantener relaciones con la gente desde el primer contacto. Esta persona se distinguirá por su tacto, amabilidad y por la venta suave de sus ideas."
+                },
+                {
+                  "pair": "S/D",
+                  "nivel": "INTENSO",
+                  "text": "S/D INTENSO. - Es constante y consistente. Prefiere trabajar en un proyecto a la vez. Le gusta dirigir sus habilidades y experiencias hacia áreas que requieren profundización y especialización. Busca la estabilidad y la armonía, así como pocos cambios en su ambiente de trabajo, de manera que mantendrá la ecuanimidad ante presiones laborales que busquen hacerlo cambiar."
+                },
+                {
+                  "pair": "S/I",
+                  "nivel": "ALTO",
+                  "text": "S/I ALTO. - Es una persona sistemática y muy consistente en su trabajo. Esta persona tiene habilidad y preferencia para trabajar con actividades que le demandan por un lado, concentración y reflexión enfocada en pocas actividades, y por otro lado habilidad para mostrarse sociable, abierto y con capacidad para influenciar de manera positiva en la gente."
+                },
+                {
+                  "pair": "S/C",
+                  "nivel": "ALTO",
+                  "text": "S/C ALTO. - Le gusta trabajar en pocas actividades a la vez. Es consistente en su actuar y busca concentrarse y analizar los detalles de sus acciones con el objetivo de obtener resultados apegados a los estándares establecidos. Es alguien con muy fuerte apego a las reglas y políticas establecidas, pudiendo llegar a mostrarse rígido y estricto en sus puntos de vista. No descansará hasta ver que los objetivos se cumplan al pie de la letra."
+                },
+                {
+                  "pair": "C/D",
+                  "nivel": "INTENSO",
+                  "text": "C/D INTENSO. -Tiende a actuar de una forma cuidadosa y conservadora. En general esta dispuesto a modificar o transigir en su posición con el objeto de lograr objetivos. Es un estricto seguidor de las políticas, instrucciones y procedimientos. Puede parecer estricto en la observancia y aplicación de reglas preestablecidas. Prefiere un ambiente libre de antagonismos y desea la armonía y la tranquilidad. Es muy cuidadoso de los detalles."
+                }
+              ]
+            },
+            "valores": {
+              "scores": {
+                "T": 58.333333333333336,
+                "E": 38.333333333333336,
+                "A": 46.666666666666664,
+                "S": 95,
+                "P": 26.666666666666668,
+                "R": 85
+              },
+              "levels": {
+                "T": "ALTO",
+                "E": "BAJO",
+                "A": "BAJO",
+                "S": "ALTO",
+                "P": "BAJO",
+                "R": "ALTO"
+              },
+              "predominant": [
+                "S",
+                "R",
+                "T"
+              ]
+            },
+            "pensante": {
+              "scores": {
+                "A": 30.5,
+                "V": 47.5,
+                "I": 87,
+                "L": 56.99999999999999
+              },
+              "levels": {
+                "A": "BAJO",
+                "V": "MEDIO",
+                "I": "ALTO",
+                "L": "MEDIO"
+              },
+              "axes": {
+                "conceptualVsEspecifico": "ESPECIFICO",
+                "izquierdoVsDerecho": "DOMINANTE DERECHO"
+              },
+              "cerebroTotal": false
+            }
+          },
+          "cv": {
+            "fileName": "CV_Ines_Ficticia.pdf",
+            "uploadedAt": "2026-10-23T16:30:00.000Z",
+            "text": "INÉS FICTICIA LARA — CV sintético para la demo (persona ficticia)\nContacto: correo ines.ficticia@example.com · teléfono 000 000 0000\nEXPERIENCIA\n2022–2026 · Supervisora de Recepción · Consultorios Ejemplo\n- Supervisó a 5 recepcionistas en dos turnos.\n- Redujo el tiempo de espera promedio de 25 a 12 minutos con un nuevo flujo de registro.\n2019–2022 · Asesora de Atención Telefónica · Centro de Contacto Muestra\n- Atendió un promedio de 60 llamadas diarias con 94% de satisfacción.\nEDUCACIÓN\nLicenciatura en Psicología · Universidad Ficticia del Valle (2018)\nCERTIFICACIONES Y CURSOS\nCurso de protección de datos personales en salud (2023)\nIDIOMAS\nInglés intermedio",
+            "chars": 665,
+            "isolated": {
+              "source": "ai",
+              "generatedAt": "2026-10-23T16:31:00.000Z",
+              "overall": 87,
+              "dimensions": [
+                {
+                  "key": "technical",
+                  "score": 4,
+                  "note": "Conoce flujos de registro y protección de datos.",
+                  "evidence": [
+                    "Curso de protección de datos personales en salud"
+                  ]
+                },
+                {
+                  "key": "experience",
+                  "score": 4,
+                  "note": "Supervisión directa en un entorno similar.",
+                  "evidence": [
+                    "Supervisó a 5 recepcionistas en dos turnos"
+                  ]
+                },
+                {
+                  "key": "achievement",
+                  "score": 5,
+                  "note": "Mejora operativa cuantificada.",
+                  "evidence": [
+                    "Redujo el tiempo de espera promedio de 25 a 12 minutos"
+                  ]
+                },
+                {
+                  "key": "culturalFit",
+                  "score": 5,
+                  "note": "Trato y servicio alineados con la cultura de la clínica.",
+                  "evidence": [
+                    "94% de satisfacción"
+                  ]
+                },
+                {
+                  "key": "education",
+                  "score": 4,
+                  "note": "Licenciatura afín al trato con personas.",
+                  "evidence": [
+                    "Licenciatura en Psicología"
+                  ]
+                },
+                {
+                  "key": "presentation",
+                  "score": 4,
+                  "note": "Claro y breve.",
+                  "evidence": []
+                }
+              ],
+              "strengths": [
+                "Servicio al paciente",
+                "Mejora de tiempos de espera",
+                "Supervisión de turnos"
+              ],
+              "gaps": [
+                "Sin experiencia con asesores telefónicos a su cargo"
+              ],
+              "flags": [],
+              "summary": "CV muy alineado con el puesto: supervisión en recepción, mejora de tiempos y foco en servicio."
+            }
+          }
+        },
+        {
+          "id": "demo-cand-bruno",
+          "processId": "demo-proc-atencion",
+          "name": "Bruno Ensayo Vidal",
+          "token": "demo-sin-acceso-06",
+          "status": "pendiente",
+          "createdAt": "2026-10-21T15:05:00.000Z"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useT } from "@/components/LangProvider";
+import { useDemo, DemoHint } from "@/components/Demo";
 import type { ReferenceProfile } from "@/lib/types";
 
 const VALORES = ["Teórico", "Económico", "Estético", "Social", "Político", "Regulatorio"];
@@ -11,6 +12,7 @@ export default function ReferencePanel({
   processId, reference, aiEnabled,
 }: { processId: string; reference: ReferenceProfile; aiEnabled: boolean }) {
   const { t } = useT();
+  const demo = useDemo();
   const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState<"save" | "regen" | null>(null);
@@ -84,8 +86,8 @@ export default function ReferencePanel({
           </div>
           {reference.estiloPensamiento && <p className="text-xs text-neutral-500 mt-2">{t("Pensamiento:", "Thinking:")} {reference.estiloPensamiento}</p>}
           <div className="flex gap-2 mt-3">
-            <button className="btn-ghost text-sm" onClick={() => setEditing(true)}>{t("Editar", "Edit")}</button>
-            <button className="btn-ghost text-sm" disabled={busy === "regen" || !aiEnabled} onClick={regenerate}>
+            <button className="btn-ghost text-sm" disabled={demo} onClick={() => setEditing(true)}>{t("Editar", "Edit")}</button>
+            <button className="btn-ghost text-sm" disabled={busy === "regen" || !aiEnabled || demo} onClick={regenerate}>
               {busy === "regen" ? t("Regenerando…", "Regenerating…") : t("Regenerar con IA", "Regenerate with AI")}
             </button>
           </div>
@@ -135,6 +137,7 @@ export default function ReferencePanel({
           </div>
         </div>
       )}
+      <DemoHint className="mt-2" />
       {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
     </div>
   );

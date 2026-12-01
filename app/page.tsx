@@ -100,6 +100,12 @@ export default async function Dashboard() {
 
       {/* Estado del sistema: discreto, al pie, en lenguaje del psicólogo (sin jerga de despliegue). */}
       <div className="pt-4 mt-2 border-t border-line flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-neutral-400">
+        {backend === "demo" ? (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-warning" />
+            {t("Demo pública: datos sintéticos incluidos en el código; sin base de datos, IA ni voz.", "Public demo: synthetic data bundled with the code; no database, AI or voice.")}
+          </span>
+        ) : (<>
         <span className="inline-flex items-center gap-1.5" title={ai ? t("Las interpretaciones de los reportes las redacta la IA.", "The report interpretations are written by the AI.") : t("Sin IA, los reportes usan el texto determinista del manual.", "Without AI, the reports use the deterministic text from the manual.")}>
           <span className={`h-1.5 w-1.5 rounded-full ${ai ? "bg-success" : "bg-warning"}`} />
           {ai ? t("Interpretaciones con IA activadas", "AI interpretations enabled") : t("Interpretaciones con IA no disponibles", "AI interpretations not available")}
@@ -108,6 +114,7 @@ export default async function Dashboard() {
           <span className={`h-1.5 w-1.5 rounded-full ${backend === "supabase" ? "bg-success" : "bg-neutral-400"}`} />
           {backend === "supabase" ? t("Datos guardados en la nube", "Data stored in the cloud") : t("Datos guardados en este equipo", "Data stored on this device")}
         </span>
+        </>)}
       </div>
     </div>
   );

@@ -10,9 +10,13 @@ import type { AcBlueprint, AcResult } from "../ac/types";
 import type { CvData } from "../cv/types";
 import type { VoiceBlueprint, VoiceResult } from "../voice/types";
 import type { BigFiveInput, BigFiveResult } from "../bigfive/types";
+import { assertNotDemo } from "../demo/mode";
 
 let _sb: SupabaseClient | null = null;
 function sb(): SupabaseClient {
+  // Modo demo: este store nunca se usa (index.ts elige el de fixtures); si algo lo llamara
+  // directo, falla aquí antes de crear el cliente con la service role.
+  assertNotDemo("el store de Supabase");
   if (_sb) return _sb;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();

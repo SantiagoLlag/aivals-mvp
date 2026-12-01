@@ -3,12 +3,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useT } from "@/components/LangProvider";
+import { useDemo, DemoHint } from "@/components/Demo";
 
 type Cand = { id: string; name: string; token: string; status: string; human: boolean; cv: boolean; ac: boolean; voice: boolean; bigfive: boolean };
 
 export default function ProcessClient({ processId, candidates, reabrir, bigfive }: { processId: string; candidates: Cand[]; reabrir?: boolean; bigfive?: boolean }) {
   const router = useRouter();
   const { t } = useT();
+  const demo = useDemo();
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
@@ -90,9 +92,10 @@ export default function ProcessClient({ processId, candidates, reabrir, bigfive 
       </div>
 
       <form onSubmit={add} className="flex gap-2">
-        <input className="input" placeholder={t("Nombre del candidato", "Candidate name")} value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="btn-primary whitespace-nowrap" disabled={loading}>{t("+ Agregar", "+ Add")}</button>
+        <input className="input" placeholder={t("Nombre del candidato", "Candidate name")} value={name} onChange={(e) => setName(e.target.value)} disabled={demo} />
+        <button className="btn-primary whitespace-nowrap" disabled={loading || demo}>{t("+ Agregar", "+ Add")}</button>
       </form>
+      <DemoHint />
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       {candidates.length === 0 ? (
@@ -116,14 +119,20 @@ export default function ProcessClient({ processId, candidates, reabrir, bigfive 
                   </div>
                   <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
                     {hasData && <Link href={`/reporte/${c.id}`} className="btn-primary text-xs">{t("Ver reporte", "View report")}</Link>}
-                    <button onClick={() => copyLink(c.token)} className="btn-ghost text-xs">
+                    <button onClick={() => copyLink(c.token)} className="btn-ghost text-xs" disabled={demo}>
                       {copied === c.token ? t("¡Copiado!", "Copied!") : t("Copiar link", "Copy link")}
                     </button>
-                    <a href={`/test/${c.token}`} target="_blank" rel="noopener noreferrer" className="btn-ghost text-xs" title={t("Abrir el test del candidato en otra pestaña", "Open the candidate's test in another tab")}>
-                      {t("Abrir ↗", "Open ↗")}
-                    </a>
+                    {demo ? (
+                      <span className="btn-ghost text-xs opacity-50 cursor-not-allowed" title={t("El flujo del candidato está cerrado en la demo", "The candidate flow is closed in the demo")}>
+                        {t("Abrir ↗", "Open ↗")}
+                      </span>
+                    ) : (
+                      <a href={`/test/${c.token}`} target="_blank" rel="noopener noreferrer" className="btn-ghost text-xs" title={t("Abrir el test del candidato en otra pestaña", "Open the candidate's test in another tab")}>
+                        {t("Abrir ↗", "Open ↗")}
+                      </a>
+                    )}
                     {reabrir && hasData && (
-                      <button onClick={() => { setReopenFor((f) => (f === c.id ? null : c.id)); setReopenSel({}); setError(null); }} className="btn-ghost text-xs">
+                      <button onClick={() => { setReopenFor((f) => (f === c.id ? null : c.id)); setReopenSel({}); setError(null); }} className="btn-ghost text-xs" disabled={demo}>
                         {reopenFor === c.id ? t("Cancelar", "Cancel") : t("Reabrir", "Reopen")}
                       </button>
                     )}

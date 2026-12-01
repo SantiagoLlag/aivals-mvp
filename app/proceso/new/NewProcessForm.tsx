@@ -3,9 +3,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useT } from "@/components/LangProvider";
+import { useDemo, DemoHint } from "@/components/Demo";
 
 export default function NewProcessForm({ linkedinImport }: { linkedinImport?: boolean }) {
   const { t } = useT();
+  const demo = useDemo();
   const router = useRouter();
   const [name, setName] = useState("");
   const [puestoText, setPuesto] = useState("");
@@ -97,7 +99,7 @@ export default function NewProcessForm({ linkedinImport }: { linkedinImport?: bo
               value={importUrl}
               onChange={(e) => setImportUrl(e.target.value)}
             />
-            <button type="button" className="btn-ghost whitespace-nowrap" disabled={importing || !importUrl.trim()} onClick={doImport}>
+            <button type="button" className="btn-ghost whitespace-nowrap" disabled={importing || !importUrl.trim() || demo} onClick={doImport}>
               {importing ? t("Importando…", "Importing…") : t("Importar", "Import")}
             </button>
           </div>
@@ -127,9 +129,10 @@ export default function NewProcessForm({ linkedinImport }: { linkedinImport?: bo
             placeholder={t("Sector, cultura, valores, estilo de liderazgo...", "Industry, culture, values, leadership style...")} />
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <button className="btn-primary" disabled={loading}>
+        <button className="btn-primary" disabled={loading || demo}>
           {loading ? t("Creando…", "Creating…") : t("Crear proceso", "Create process")}
         </button>
+        <DemoHint />
       </form>
     </div>
   );
