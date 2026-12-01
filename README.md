@@ -1,5 +1,15 @@
 # Aivals — MVP
 
+> **Estado: prototipo (junio–julio 2026), sin desarrollo activo.** Se conserva como muestra de diseño: motor de
+> scoring determinista con caso gold, captura separada de calificación y el agente de voz que actúa pero no califica.
+> El despliegue público corre en **modo demo** (ver [Demo pública](#demo-pública)): datos sintéticos, solo lectura,
+> sin llamadas a IA ni a voz.
+>
+> **Lo que haría distinto hoy:** evals de los evaluadores IA (casos calificados a ciegas por un psicólogo, umbral de
+> acuerdo y estabilidad, corriendo en CI) antes de confiar en un puntaje; salida con esquema validado en lugar de
+> parsear JSON y rellenar con defaults; el CV y los transcripts tratados como datos no confiables frente a prompt
+> injection; consentimiento y retención de datos del candidato desde el primer día.
+
 Sistema de evaluación de talento para psicología organizacional. La IA **amplifica** al psicólogo
 (human-in-the-loop): la IA es insumo, nunca veredicto. Stack: **Next.js (App Router) + Supabase + Claude + ElevenLabs**.
 
@@ -51,7 +61,7 @@ Todos los psicólogos de la lista ven todos los procesos (un solo despacho). Sep
 (`owner_id`/`org_id`) es un paso posterior.
 
 ## Demo pública
-Un segundo despliegue del mismo repo, para que cualquiera vea el producto real sin cuenta y sin tocar datos ni gastar:
+El despliegue público corre con `DEMO_MODE=1`, para que cualquiera vea el producto real sin cuenta y sin tocar datos ni gastar:
 
 - **Qué muestra**: el panel, dos procesos, seis candidatos, reportes completos (HUMAN, Big Five, CV, Assessment
   Center, role-play por voz, interpretación y triangulación) y el comparador. Todo sale de `lib/demo/fixtures.json`:
@@ -71,7 +81,7 @@ Un segundo despliegue del mismo repo, para que cualquiera vea el producto real s
   el banner, el flujo de candidatos se cierra y nada se escribe; los datos reales no se leen. Se corrige quitando la
   variable y redeployando.
 
-Desplegarla como segundo proyecto de Vercel (una vez):
+Para correrla como un proyecto de Vercel aparte (si algún día vuelve a haber una instancia con datos reales):
 1. Vercel → **Add New → Project** → importa este mismo repositorio (p. ej. con el nombre `aivals-demo`).
 2. **Environment Variables**: solo `DEMO_MODE` = `1` (Production y Preview). **No** agregues variables de Supabase,
    `ANTHROPIC_API_KEY`, `ELEVENLABS_*` ni `RECRUITER_EMAILS`.
