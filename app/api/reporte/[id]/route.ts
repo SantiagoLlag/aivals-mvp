@@ -2,8 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCandidate, saveDosReport, saveAcResult, saveVoiceResult } from "@/lib/store";
 import { evaluadorDos } from "@/lib/ai";
 import { FLAGS } from "@/lib/flags";
+import { requireRecruiterApi } from "@/lib/auth/server";
 
 export async function POST(_req: NextRequest, { params }: { params: { id: string } }) {
+  const denied = await requireRecruiterApi();
+  if (denied) return denied;
   const found = await getCandidate(params.id);
   if (!found || !found.candidate.result) {
     return NextResponse.json({ error: "Resultado no disponible" }, { status: 404 });
@@ -23,6 +26,8 @@ export async function POST(_req: NextRequest, { params }: { params: { id: string
 // El override del score se guarda EN porCompetencia[].score para que el reporte y /comparar
 // queden sincronizados (el ranking lee ese mismo campo), marcando edited:true.
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+  const denied = await requireRecruiterApi();
+  if (denied) return denied;
   const found = await getCandidate(params.id);
   if (!found) return NextResponse.json({ error: "Candidato no encontrado" }, { status: 404 });
   const c = found.candidate;

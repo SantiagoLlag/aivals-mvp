@@ -5,10 +5,12 @@ import { compareCandidates, referenceMini } from "@/lib/compare/score";
 import CompareBoard from "./CompareBoard";
 import { getServerT } from "@/lib/i18n-server";
 import { FLAGS } from "@/lib/flags";
+import { requireRecruiterPage } from "@/lib/auth/server";
 
 export const dynamic = "force-dynamic";
 
 export default async function CompararProceso({ params }: { params: { id: string } }) {
+  await requireRecruiterPage(`/comparar/${encodeURIComponent(params.id)}`);
   const { t } = getServerT();
   const proc = await getProcess(params.id);
   if (!proc) notFound();

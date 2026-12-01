@@ -2,11 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCandidateByToken, saveCv } from "@/lib/store";
 import { extractCvText } from "@/lib/cv/extract";
 import { evaluateCvIsolated } from "@/lib/cv/ai";
+import { rejectInDemo } from "@/lib/auth/server";
 
 export const maxDuration = 60;
 
 // El candidato sube su CV (PDF). Se extrae el texto y se evalúa AISLADO contra el puesto.
 export async function POST(req: NextRequest, { params }: { params: { token: string } }) {
+  const demo = rejectInDemo(); // modo demo: 403 antes de leer el body o gastar
+  if (demo) return demo;
   const found = await getCandidateByToken(params.token);
   if (!found) return NextResponse.json({ error: "Token inválido" }, { status: 404 });
   const { process: proc, candidate } = found;

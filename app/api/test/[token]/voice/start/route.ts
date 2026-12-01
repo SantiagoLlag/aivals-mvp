@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import { getCandidateByToken } from "@/lib/store";
 import { getSignedUrl, voiceEnabled } from "@/lib/voice/elevenlabs";
+import { rejectInDemo } from "@/lib/auth/server";
 
 // Devuelve la URL firmada + las variables dinámicas para que el candidato hable con el agente.
 export async function POST(_req: Request, { params }: { params: { token: string } }) {
+  const demo = rejectInDemo(); // modo demo: 403 antes de leer el body o gastar
+  if (demo) return demo;
   if (!voiceEnabled()) return NextResponse.json({ error: "Voz no configurada" }, { status: 503 });
   const found = await getCandidateByToken(params.token);
   if (!found) return NextResponse.json({ error: "Token inválido" }, { status: 404 });

@@ -1,13 +1,16 @@
 // Cliente server-side de ElevenLabs Conversational AI (signed URL + transcript).
 import type { TranscriptTurn, ElevenAnalysis } from "./types";
+import { assertNotDemo, isDemoMode } from "../demo/mode";
 
 const BASE = "https://api.elevenlabs.io";
 const key = () => (process.env.ELEVENLABS_API_KEY ?? "").trim();
 export const agentId = () => (process.env.ELEVENLABS_AGENT_ID ?? "").trim();
-export const voiceEnabled = () => !!key() && !!agentId();
+// En modo demo la voz no existe aunque haya clave (sin URLs firmadas ni transcripts).
+export const voiceEnabled = () => !isDemoMode() && !!key() && !!agentId();
 
 // Firma una URL de sesión para que el candidato hable con el agente (agente privado).
 export async function getSignedUrl(): Promise<string> {
+  assertNotDemo("la voz (ElevenLabs)");
   const res = await fetch(`${BASE}/v1/convai/conversation/get-signed-url?agent_id=${agentId()}`, {
     headers: { "xi-api-key": key() },
     cache: "no-store",
@@ -33,6 +36,7 @@ function parseAnalysis(j: any): ElevenAnalysis | undefined {
 export async function getTranscript(
   conversationId: string
 ): Promise<{ transcript: TranscriptTurn[]; durationSecs?: number; analysis?: ElevenAnalysis }> {
+  assertNotDemo("la voz (ElevenLabs)");
   for (let attempt = 0; attempt < 10; attempt++) {
     const res = await fetch(`${BASE}/v1/convai/conversations/${conversationId}`, {
       headers: { "xi-api-key": key() },

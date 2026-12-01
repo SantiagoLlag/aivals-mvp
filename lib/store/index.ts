@@ -1,17 +1,27 @@
-// Selector de store. Si hay credenciales de Supabase, usa Supabase; si no, el archivo local.
-// Migrar de uno a otro = solo definir (o quitar) las variables de entorno. La app
-// siempre importa desde "@/lib/store" sin saber cuál implementación hay debajo.
+// Selector de store. La app siempre importa desde "@/lib/store" sin saber qué hay debajo.
+//  1) DEMO_MODE=1 → fixtures sintéticos de solo lectura (lib/store/demo.ts). Gana SIEMPRE,
+//     aunque existan las variables de Supabase: la demo nunca lee la base real.
+//  2) Si hay credenciales de Supabase → Supabase.
+//  3) Si no → archivo local (.data/db.json).
+// Migrar entre 2 y 3 = solo definir (o quitar) las variables de entorno.
 import type { StoreApi } from "./types";
 import * as fileStore from "./file";
 import * as supabaseStore from "./supabase";
+import { demoStore } from "./demo";
+import { demoModeActive } from "../demo/mode";
 
-const useSupabase = !!(
+const demo = demoModeActive(process.env);
+const useSupabase = !demo && !!(
   process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL
 );
 
-const impl: StoreApi = useSupabase ? supabaseStore : fileStore;
+if (demo && (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_URL)) {
+  console.warn("[store] DEMO_MODE=1: se ignoran las variables de Supabase; solo se sirven datos sintéticos.");
+}
 
-export const backend: "supabase" | "file" = useSupabase ? "supabase" : "file";
+const impl: StoreApi = demo ? demoStore : useSupabase ? supabaseStore : fileStore;
+
+export const backend: "demo" | "supabase" | "file" = demo ? "demo" : useSupabase ? "supabase" : "file";
 
 export const listProcesses = impl.listProcesses;
 export const getProcess = impl.getProcess;

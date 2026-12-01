@@ -2,6 +2,7 @@
 // LinkedIn bloquea el scraping desde IPs de datacenter (Vercel) y su ToS lo restringe,
 // así que puede fallar → siempre queda la captura manual como respaldo. Solo se contacta
 // el host linkedin.com (además de ser la feature, evita SSRF a URLs internas).
+import { assertNotDemo } from "../demo/mode";
 
 export interface LinkedInJob {
   title?: string;
@@ -177,6 +178,7 @@ function sanitizeDescription(text?: string): string | undefined {
 }
 
 export async function importLinkedInJob(rawUrl: string): Promise<ImportResult> {
+  assertNotDemo("la importación de LinkedIn");
   let url: URL;
   try { url = new URL(rawUrl.trim()); } catch { return { ok: false, reason: "invalid_url", error: "URL inválida" }; }
   if (url.protocol !== "https:" && url.protocol !== "http:") return { ok: false, reason: "invalid_url", error: "URL inválida" };

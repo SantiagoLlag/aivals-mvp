@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listProcesses } from "@/lib/store";
 import { getServerT } from "@/lib/i18n-server";
+import { requireRecruiterPage } from "@/lib/auth/server";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,7 @@ export function generateMetadata() {
 }
 
 export default async function CompararPicker() {
+  await requireRecruiterPage("/comparar");
   const { t } = getServerT();
   const processes = await listProcesses();
 

@@ -7,6 +7,7 @@ import type { HumanResult } from "./human/types";
 import type { BigFiveResult } from "./bigfive/types";
 import type { ReferenceProfile, DosReport } from "./types";
 import { interpretDeterministic, factsBlock } from "./human/interpret";
+import { assertNotDemo, isDemoMode } from "./demo/mode";
 
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6";
 
@@ -14,11 +15,14 @@ function apiKey(): string {
   return (process.env.ANTHROPIC_API_KEY ?? "").trim();
 }
 
+// En modo demo la IA no existe aunque haya clave: no se gasta en una vitrina pública.
 export function aiEnabled(): boolean {
+  if (isDemoMode()) return false;
   return apiKey().length > 0;
 }
 
 function client(): Anthropic {
+  assertNotDemo("la IA");
   return new Anthropic({ apiKey: apiKey() });
 }
 

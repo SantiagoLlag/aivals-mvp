@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useT } from "@/components/LangProvider";
+import { useDemo, DemoHint } from "@/components/Demo";
 
 export type TestRow = {
   key: string; nameEs: string; nameEn: string; descEs: string; descEn: string;
@@ -10,6 +11,7 @@ export type TestRow = {
 
 export default function TestsPanel({ processId, tests }: { processId: string; tests: TestRow[] }) {
   const { t, lang } = useT();
+  const demo = useDemo();
   const router = useRouter();
   const [sel, setSel] = useState<Record<string, boolean>>(
     Object.fromEntries(tests.map((x) => [x.key, x.selected]))
@@ -52,7 +54,7 @@ export default function TestsPanel({ processId, tests }: { processId: string; te
           const on = !!sel[x.key];
           return (
             <label key={x.key} className={`flex items-start gap-3 rounded-lg border px-3 py-2.5 cursor-pointer transition ${on ? "border-accent bg-accentSoft" : "border-line hover:border-accent"}`}>
-              <input type="checkbox" checked={on} disabled={busy} onChange={() => toggle(x.key)} className="mt-1 accent-[#1d4e57]" />
+              <input type="checkbox" checked={on} disabled={busy || demo} onChange={() => toggle(x.key)} className="mt-1 accent-[#1d4e57]" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium">{lang === "en" ? x.nameEn : x.nameEs}</span>
@@ -67,6 +69,7 @@ export default function TestsPanel({ processId, tests }: { processId: string; te
           );
         })}
       </div>
+      <DemoHint />
       {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );

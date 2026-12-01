@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useT } from "@/components/LangProvider";
+import { useDemo } from "@/components/Demo";
 
 export type ScoreRow = {
   competency: string; name: string; score: number;
@@ -14,6 +15,7 @@ export default function CompetencyScores({
   candidateId, target, rows: initial,
 }: { candidateId: string; target: "ac" | "voz"; rows: ScoreRow[] }) {
   const { t } = useT();
+  const demo = useDemo(); // demo: puntajes visibles, no editables
   const [rows, setRows] = useState(initial);
   const [saving, setSaving] = useState<string | null>(null);
 
@@ -44,11 +46,11 @@ export default function CompetencyScores({
               {p.exercise && <span className="text-[10px] text-neutral-400 ml-1.5 uppercase">{p.exercise}</span>}
               {p.edited && <span className="text-[10px] text-accent ml-1.5">{t("· ajustado por ti", "· adjusted by you")}</span>}
             </span>
-            <span className="inline-flex gap-0.5" title={t("Haz clic para ajustar el puntaje 1–5", "Click to adjust the score 1–5")}>
+            <span className="inline-flex gap-0.5" title={demo ? t("Solo lectura en la demo", "Read-only in the demo") : t("Haz clic para ajustar el puntaje 1–5", "Click to adjust the score 1–5")}>
               {[1, 2, 3, 4, 5].map((n) => (
-                <button key={n} type="button" disabled={saving === p.competency}
+                <button key={n} type="button" disabled={demo || saving === p.competency}
                   onClick={() => setScore(p.competency, n)}
-                  className={`h-5 w-5 rounded-sm text-[9px] grid place-items-center transition disabled:opacity-50 ${n <= p.score ? "bg-accent text-white" : "bg-paper border border-line text-neutral-300 hover:border-accent"}`}>
+                  className={`h-5 w-5 rounded-sm text-[9px] grid place-items-center transition ${saving === p.competency ? "opacity-50" : ""} ${demo ? "cursor-default" : ""} ${n <= p.score ? "bg-accent text-white" : "bg-paper border border-line text-neutral-300 hover:border-accent"}`}>
                   {n}
                 </button>
               ))}

@@ -2,8 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCandidateByToken, saveBigFive } from "@/lib/store";
 import { scoreBigFive, BIGFIVE_TOTAL_ITEMS } from "@/lib/bigfive/motor";
 import type { BigFiveInput } from "@/lib/bigfive/types";
+import { rejectInDemo } from "@/lib/auth/server";
 
 export async function POST(req: NextRequest, { params }: { params: { token: string } }) {
+  const demo = rejectInDemo(); // modo demo: 403 antes de leer el body o gastar
+  if (demo) return demo;
   const found = await getCandidateByToken(params.token);
   if (!found) return NextResponse.json({ error: "Token inválido" }, { status: 404 });
   if (found.candidate.bigFive?.result) {
