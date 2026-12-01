@@ -3,11 +3,14 @@ import { createProcess, saveVoiceBlueprint } from "@/lib/store";
 import { evaluadorUno, aiEnabled } from "@/lib/ai";
 import { generateVoiceBlueprint } from "@/lib/voice/ai";
 import { agentId, voiceEnabled } from "@/lib/voice/elevenlabs";
+import { requireRecruiterApi } from "@/lib/auth/server";
 
 // Dos llamadas de IA secuenciales (perfil + escenario de voz); deja margen en Vercel.
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
+  const denied = await requireRecruiterApi();
+  if (denied) return denied;
   const { name, puestoText, empresaText } = await req.json();
   if (!name || typeof name !== "string") {
     return NextResponse.json({ error: "Falta el nombre" }, { status: 400 });

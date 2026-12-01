@@ -7,10 +7,13 @@ import LanguageToggle from "./LanguageToggle";
 // Un solo header para toda la app que cambia de rol según la ruta:
 //  - rutas del candidato (/test/...): marca neutra, SIN enlace al dashboard y SIN "Panel del psicólogo"
 //    (el candidato no debe poder saltar al panel con la lista de todas las empresas).
-//  - resto (panel del psicólogo): logo que vuelve al panel + leyenda "Panel del psicólogo".
+//  - resto (panel del psicólogo): logo que vuelve al panel + leyenda "Panel del psicólogo" + "Salir".
+// Ocultar enlaces NO es control de acceso: el acceso lo decide el servidor en cada página y ruta
+// (lib/auth/server.ts, requireRecruiterPage / requireRecruiterApi) y el middleware.
 export default function SiteHeader({ i18nOn }: { i18nOn?: boolean }) {
   const path = usePathname() ?? "";
   const isCandidate = path.startsWith("/test/");
+  const showLogout = !isCandidate && path !== "/login" && path !== "/tour";
   const { t } = useT();
 
   const brand = (
@@ -32,6 +35,11 @@ export default function SiteHeader({ i18nOn }: { i18nOn?: boolean }) {
             {isCandidate ? t("Evaluación de talento", "Talent assessment") : t("Panel del psicólogo", "Psychologist panel")}
           </span>
           {i18nOn && <LanguageToggle />}
+          {showLogout && (
+            <form action="/api/auth/logout" method="post">
+              <button type="submit" className="text-[12px] text-text3 hover:text-accent">{t("Salir", "Sign out")}</button>
+            </form>
+          )}
         </div>
       </div>
     </header>

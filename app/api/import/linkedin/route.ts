@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { importLinkedInJob } from "@/lib/import/linkedin";
 import { FLAGS } from "@/lib/flags";
+import { requireRecruiterApi } from "@/lib/auth/server";
 
 export const maxDuration = 20; // hasta 2 fetches con timeout
 
 // Importa una vacante de LinkedIn desde su URL y devuelve { title, company, location, description }
 // para prellenar el formulario de nuevo proceso. No crea nada: el psicólogo revisa y crea.
 export async function POST(req: Request) {
+  const denied = await requireRecruiterApi();
+  if (denied) return denied;
   if (!FLAGS.linkedinImport) return NextResponse.json({ error: "Función desactivada" }, { status: 403 });
 
   const body = (await req.json().catch(() => ({}))) as { url?: unknown };

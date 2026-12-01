@@ -13,10 +13,12 @@ import VoiceBlueprintPanel from "./VoiceBlueprintPanel";
 import TestsPanel from "./TestsPanel";
 import SetupChecklist from "./SetupChecklist";
 import ConfigSection from "./ConfigSection";
+import { requireRecruiterPage } from "@/lib/auth/server";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProcessPage({ params }: { params: { id: string } }) {
+  await requireRecruiterPage(`/proceso/${encodeURIComponent(params.id)}`);
   const proc = await getProcess(params.id);
   if (!proc) notFound();
   const ref = proc.reference;

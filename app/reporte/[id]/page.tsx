@@ -23,6 +23,7 @@ import { BIGFIVE_FACTORS, BIGFIVE_FACTOR_LABELS } from "@/lib/bigfive/types";
 import { BIGFIVE_TOTAL_ITEMS } from "@/lib/bigfive/motor";
 import ReportNav from "./ReportNav";
 import PrintCover from "./PrintCover";
+import { requireRecruiterPage } from "@/lib/auth/server";
 
 // Semáforo disciplinado: colores semánticos desaturados, idénticos a los del comparador.
 const SEM: Record<string, string> = { verde: "bg-success", amarillo: "bg-warning", rojo: "bg-danger" };
@@ -56,6 +57,7 @@ export const dynamic = "force-dynamic";
 const VAL_NAME: Record<string, string> = { T: "Teórico", E: "Económico", A: "Estético", S: "Social", P: "Político", R: "Regulatorio" };
 
 export default async function ReportPage({ params, searchParams }: { params: { id: string }; searchParams: { tour?: string } }) {
+  await requireRecruiterPage(`/reporte/${encodeURIComponent(params.id)}${searchParams.tour ? "?tour=1" : ""}`);
   const { t, lang } = getServerT();
   const found = await getCandidate(params.id);
   if (!found) notFound();

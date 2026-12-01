@@ -3,10 +3,12 @@ import { listProcesses, backend } from "@/lib/store";
 import { aiEnabled } from "@/lib/ai";
 import { candidateProgress } from "@/lib/progress";
 import { getServerT } from "@/lib/i18n-server";
+import { requireRecruiterPage } from "@/lib/auth/server";
 
 export const dynamic = "force-dynamic";
 
 export default async function Dashboard() {
+  await requireRecruiterPage("/");
   const processes = await listProcesses();
   const ai = aiEnabled();
   const { t } = getServerT();

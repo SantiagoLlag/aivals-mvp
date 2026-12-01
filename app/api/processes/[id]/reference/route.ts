@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getProcess, saveReference } from "@/lib/store";
 import { evaluadorUno } from "@/lib/ai";
 import type { ReferenceProfile } from "@/lib/types";
+import { requireRecruiterApi } from "@/lib/auth/server";
 
 export const maxDuration = 60;
 
@@ -10,6 +11,8 @@ const clamp = (n: unknown) => Math.max(0, Math.min(100, Math.round(Number(n)) ||
 
 // Regenerar: vuelve a correr el Evaluador UNO desde el puesto/empresa.
 export async function POST(_req: Request, { params }: { params: { id: string } }) {
+  const denied = await requireRecruiterApi();
+  if (denied) return denied;
   const proc = await getProcess(params.id);
   if (!proc) return NextResponse.json({ error: "Proceso no encontrado" }, { status: 404 });
   const reference = await evaluadorUno(proc.puestoText, proc.empresaText);
@@ -20,6 +23,8 @@ export async function POST(_req: Request, { params }: { params: { id: string } }
 // Editar a mano: se hace merge sobre el perfil actual; source se mantiene "ai" (sigue siendo el
 // ancla activa del encaje) y solo se marca edited:true para mostrar la procedencia.
 export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+  const denied = await requireRecruiterApi();
+  if (denied) return denied;
   const proc = await getProcess(params.id);
   if (!proc?.reference) return NextResponse.json({ error: "Sin perfil de referencia" }, { status: 404 });
   const body = await req.json().catch(() => ({} as any));
