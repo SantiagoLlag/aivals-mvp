@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import SiteHeader from "@/components/SiteHeader";
 import { LangProvider } from "@/components/LangProvider";
 import { getLang, getServerT } from "@/lib/i18n-server";
@@ -8,9 +8,18 @@ import { FLAGS } from "@/lib/flags";
 
 // Tipografía del design language: Plex Sans (UI/datos), Plex Mono (datos de instrumento),
 // Newsreader italic (solo la cita-resumen humana). Pesos contenidos: 400 y 500/600.
-const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
-const newsreader = Newsreader({ subsets: ["latin"], weight: ["400", "500"], style: ["italic"], variable: "--font-newsreader", display: "swap", adjustFontFallback: false });
+// Fuentes servidas desde el repo (app/fonts, licencia SIL OFL 1.1): el build no depende de Google Fonts.
+// Plex Sans y Newsreader son variables; Plex Mono trae un archivo por peso. Solo el subconjunto latin.
+const plexSans = localFont({ src: "./fonts/plex-sans-var.woff2", weight: "400 600", variable: "--font-plex-sans", display: "swap" });
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/plex-mono-500.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+const newsreader = localFont({ src: "./fonts/newsreader-italic-var.woff2", weight: "400 500", style: "italic", variable: "--font-newsreader", display: "swap", adjustFontFallback: false });
 
 export function generateMetadata(): Metadata {
   const { t } = getServerT();
