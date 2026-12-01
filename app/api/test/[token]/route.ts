@@ -3,8 +3,11 @@ import { getCandidateByToken, saveResult, saveDosReport, clearReopened } from "@
 import { scoreHuman } from "@/lib/human/motor";
 import { humanInputChanges } from "@/lib/insights/human";
 import type { HumanInput } from "@/lib/human/types";
+import { rejectInDemo } from "@/lib/auth/server";
 
 export async function POST(req: NextRequest, { params }: { params: { token: string } }) {
+  const demo = rejectInDemo(); // modo demo: 403 antes de leer el body o gastar
+  if (demo) return demo;
   const found = await getCandidateByToken(params.token);
   if (!found) return NextResponse.json({ error: "Token inválido" }, { status: 404 });
   const c = found.candidate;

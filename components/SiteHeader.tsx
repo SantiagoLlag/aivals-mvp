@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "./LangProvider";
 import LanguageToggle from "./LanguageToggle";
+import { useDemo } from "./Demo";
 
 // Un solo header para toda la app que cambia de rol según la ruta:
 //  - rutas del candidato (/test/...): marca neutra, SIN enlace al dashboard y SIN "Panel del psicólogo"
@@ -13,7 +14,8 @@ import LanguageToggle from "./LanguageToggle";
 export default function SiteHeader({ i18nOn }: { i18nOn?: boolean }) {
   const path = usePathname() ?? "";
   const isCandidate = path.startsWith("/test/");
-  const showLogout = !isCandidate && path !== "/login" && path !== "/tour";
+  const demo = useDemo(); // en la demo no hay sesión que cerrar
+  const showLogout = !demo && !isCandidate && path !== "/login" && path !== "/tour";
   const { t } = useT();
 
   const brand = (

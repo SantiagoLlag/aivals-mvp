@@ -5,6 +5,8 @@ import SiteHeader from "@/components/SiteHeader";
 import { LangProvider } from "@/components/LangProvider";
 import { getLang, getServerT } from "@/lib/i18n-server";
 import { FLAGS } from "@/lib/flags";
+import { isDemoMode } from "@/lib/demo/mode";
+import { DemoBanner, DemoProvider } from "@/components/Demo";
 
 // Tipografía del design language: Plex Sans (UI/datos), Plex Mono (datos de instrumento),
 // Newsreader italic (solo la cita-resumen humana). Pesos contenidos: 400 y 500/600.
@@ -34,12 +36,16 @@ export function generateMetadata(): Metadata {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = getLang();
+  const demo = isDemoMode();
   return (
     <html lang={lang} className={`${plexSans.variable} ${plexMono.variable} ${newsreader.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         <LangProvider lang={lang}>
-          <SiteHeader i18nOn={FLAGS.i18n} />
-          <main className="mx-auto max-w-5xl px-5 py-8">{children}</main>
+          <DemoProvider demo={demo}>
+            <SiteHeader i18nOn={FLAGS.i18n} />
+            {demo && <DemoBanner />}
+            <main className="mx-auto max-w-5xl px-5 py-8">{children}</main>
+          </DemoProvider>
         </LangProvider>
       </body>
     </html>

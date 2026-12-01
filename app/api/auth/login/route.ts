@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
-import { authConfigured, supabaseAuthClient } from "@/lib/auth/server";
+import { authConfigured, supabaseAuthClient, rejectInDemo } from "@/lib/auth/server";
 import { isAuthorizedRecruiter, parseAllowlist, safeNextPath } from "@/lib/auth/policy";
 
 // Login del psicólogo (email + contraseña de Supabase Auth). Recibe el <form> de /login y
 // responde con un redirect 303. La sesión queda en cookies httpOnly gestionadas por @supabase/ssr.
 export async function POST(req: Request) {
+  const demo = rejectInDemo(); // modo demo: 403 antes de leer el body o gastar
+  if (demo) return demo;
   const form = await req.formData().catch(() => null);
   const email = String(form?.get("email") ?? "").trim();
   const password = String(form?.get("password") ?? "");

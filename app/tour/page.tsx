@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getServerT } from "@/lib/i18n-server";
+import { demoPublicUrl, isDemoMode } from "@/lib/demo/mode";
+import { DEMO_FEATURED_CANDIDATE_ID } from "@/lib/demo/ids";
 
 export function generateMetadata() {
   const { t } = getServerT();
@@ -12,8 +14,26 @@ const EXPERIENCIA_CANDIDATO = "/test/6fcfaaf49621";                       // Inv
 const PANEL = "/";
 const NUEVO = "/proceso/new";
 
+// Destino de los enlaces de exploración:
+//  - En la demo pública (DEMO_MODE=1): rutas locales con los ids SINTÉTICOS de lib/demo; el
+//    flujo del candidato no se enlaza porque está cerrado.
+//  - Fuera de la demo con DEMO_PUBLIC_URL (https): reporte, panel y nuevo proceso apuntan a la
+//    demo, que se ve sin cuenta. El enlace del candidato no cambia.
+//  - Sin DEMO_PUBLIC_URL: los enlaces de siempre.
+function exploreLinks() {
+  if (isDemoMode()) {
+    return { demo: true, report: `/reporte/${DEMO_FEATURED_CANDIDATE_ID}?tour=1`, panel: "/", nuevo: "/proceso/new", candidato: null };
+  }
+  const base = demoPublicUrl(process.env.DEMO_PUBLIC_URL);
+  if (base) {
+    return { demo: true, report: `${base}/reporte/${DEMO_FEATURED_CANDIDATE_ID}?tour=1`, panel: `${base}/`, nuevo: `${base}/proceso/new`, candidato: EXPERIENCIA_CANDIDATO };
+  }
+  return { demo: false, report: REPORTE_COMPLETO, panel: PANEL, nuevo: NUEVO, candidato: EXPERIENCIA_CANDIDATO };
+}
+
 export default function TourPage() {
   const { t } = getServerT();
+  const L = exploreLinks();
   return (
     <div className="-mt-8">
       {/* HERO */}
@@ -26,7 +46,7 @@ export default function TourPage() {
         </p>
         <div className="mt-7 flex flex-wrap gap-2 justify-center anim-fadeup" style={{ animationDelay: "180ms" }}>
           <a href="#explorar" className="btn-primary anim-pulse">{t("Explorar la demo ↓", "Explore the demo ↓")}</a>
-          <Link href={PANEL} className="btn-ghost">{t("Ir al panel", "Go to dashboard")}</Link>
+          <Link href={L.panel} className="btn-ghost">{t("Ir al panel", "Go to dashboard")}</Link>
         </div>
       </section>
 
@@ -81,16 +101,30 @@ export default function TourPage() {
         {/* EXPLORAR */}
         <section id="explorar" className="scroll-mt-4">
           <h2 className="text-xl font-bold anim-fadeup">{t("Explóralo tú misma", "Explore it yourself")}</h2>
-          <p className="text-sm text-neutral-600 mt-1 anim-fadeup">{t("Todo lo de abajo es la demo real, en vivo. Empieza por el reporte para ver el resultado final.", "Everything below is the real, live demo. Start with the report to see the final result.")}</p>
+          <p className="text-sm text-neutral-600 mt-1 anim-fadeup">
+            {L.demo
+              ? t("El reporte y el panel abren la demo pública: el producto real con datos sintéticos, en solo lectura y sin cuenta. Empieza por el reporte para ver el resultado final.", "The report and the dashboard open the public demo: the real product with synthetic data, read-only and with no account. Start with the report to see the final result.")
+              : t("Todo lo de abajo es la demo real, en vivo. Empieza por el reporte para ver el resultado final.", "Everything below is the real, live demo. Start with the report to see the final result.")}
+          </p>
           <div className="grid sm:grid-cols-2 gap-3 mt-4">
-            <Explore href={REPORTE_COMPLETO} emoji="📊" title={t("Reporte completo — tour guiado", "Full report — guided tour")} badge={t("Empieza aquí", "Start here")}
+            <Explore href={L.report} emoji="📊" title={t("Reporte completo — tour guiado", "Full report — guided tour")} badge={t("Empieza aquí", "Start here")}
               desc={t("Un candidato evaluado con las 4 verticales. Se abre con un recorrido paso a paso que explica, sección por sección, cómo se generó cada parte y cómo la IA la analiza.", "A candidate assessed with all 4 verticals. It opens with a step-by-step walkthrough that explains, section by section, how each part was generated and how the AI analyzes it.")} primary />
-            <Explore href={EXPERIENCIA_CANDIDATO} emoji="🎤" title={t("Vívelo como candidato", "Experience it as a candidate")}
-              desc={t("Abre el link de un candidato y prueba las actividades (incluida la llamada por voz — necesita micrófono). Así lo experimenta el evaluado.", "Open a candidate's link and try the activities (including the voice call — needs a microphone). This is how the assessed person experiences it.")} />
-            <Explore href={PANEL} emoji="🧑‍⚕️" title={t("El panel del psicólogo", "The psychologist's dashboard")}
+            {L.candidato ? (
+              <Explore href={L.candidato} emoji="🎤" title={t("Vívelo como candidato", "Experience it as a candidate")}
+                desc={t("Abre el link de un candidato y prueba las actividades (incluida la llamada por voz — necesita micrófono). Así lo experimenta el evaluado.", "Open a candidate's link and try the activities (including the voice call — needs a microphone). This is how the assessed person experiences it.")} />
+            ) : (
+              <div className="card opacity-70">
+                <span className="text-2xl">🎤</span>
+                <div className="font-semibold mt-2">{t("Vívelo como candidato", "Experience it as a candidate")}</div>
+                <p className="text-sm text-neutral-600 mt-1 leading-relaxed">{t("No disponible en la demo pública: responder las actividades guardaría datos y usaría IA y voz.", "Not available in the public demo: answering the activities would store data and use AI and voice.")}</p>
+              </div>
+            )}
+            <Explore href={L.panel} emoji="🧑‍⚕️" title={t("El panel del psicólogo", "The psychologist's dashboard")}
               desc={t("Donde se crean los procesos, se agregan candidatos y se generan los reportes.", "Where processes are created, candidates are added and reports are generated.")} />
-            <Explore href={NUEVO} emoji="✨" title={t("Crea un proceso", "Create a process")}
-              desc={t("Pega un puesto y una empresa y mira cómo la IA arma el perfil de referencia y los ejercicios.", "Paste a role and a company and watch the AI build the reference profile and the exercises.")} />
+            <Explore href={L.nuevo} emoji="✨" title={t("Crea un proceso", "Create a process")}
+              desc={L.demo
+                ? t("Mira el formulario donde se pega un puesto y una empresa para que la IA arme el perfil de referencia (en la demo no se crean procesos).", "See the form where a role and a company are pasted so the AI builds the reference profile (no processes are created in the demo).")
+                : t("Pega un puesto y una empresa y mira cómo la IA arma el perfil de referencia y los ejercicios.", "Paste a role and a company and watch the AI build the reference profile and the exercises.")} />
           </div>
         </section>
 

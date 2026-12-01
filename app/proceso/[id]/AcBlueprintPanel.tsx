@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useT } from "@/components/LangProvider";
+import { useDemo, DemoHint } from "@/components/Demo";
 import type { AcBlueprint, AcCustomization } from "@/lib/ac/types";
 import { AC_QUESTIONS, AC_NOTES_MAX } from "@/lib/ac/customize";
 
@@ -9,6 +10,7 @@ export default function AcBlueprintPanel({
   processId, blueprint, aiEnabled, customize = true,
 }: { processId: string; blueprint: AcBlueprint | null; aiEnabled: boolean; customize?: boolean }) {
   const { t, lang } = useT();
+  const demo = useDemo();
   const router = useRouter();
   const [busy, setBusy] = useState<"gen" | "approve" | null>(null);
   const [open, setOpen] = useState(false);
@@ -95,7 +97,7 @@ export default function AcBlueprintPanel({
           placeholder={t("Ej.: incluye un conflicto con un proveedor y una urgencia de seguridad.", "E.g.: include a conflict with a supplier and a safety emergency.")} />
       </div>
       <div className="flex gap-2">
-        <button className="btn-primary text-sm" disabled={busy === "gen" || !aiEnabled} onClick={generateCustom}>
+        <button className="btn-primary text-sm" disabled={busy === "gen" || (!aiEnabled || demo)} onClick={generateCustom}>
           {busy === "gen" ? t("Generando…", "Generating…") : t("Generar personalizado", "Generate customized")}
         </button>
         <button className="btn-ghost text-sm" disabled={busy === "gen"} onClick={() => setCustomOpen(false)}>{t("Cancelar", "Cancel")}</button>
@@ -118,13 +120,13 @@ export default function AcBlueprintPanel({
               "Generate an exercise (inbox + situations) calibrated to the role. The AI builds it; you review and approve it before activating it."
             )}
           </p>
-          {!aiEnabled && <p className="text-xs text-amber-600">{t("Requiere la capa de IA (ANTHROPIC_API_KEY) para generar el ejercicio.", "Requires the AI layer (ANTHROPIC_API_KEY) to generate the exercise.")}</p>}
+          {!aiEnabled && !demo && <p className="text-xs text-amber-600">{t("Requiere la capa de IA (ANTHROPIC_API_KEY) para generar el ejercicio.", "Requires the AI layer (ANTHROPIC_API_KEY) to generate the exercise.")}</p>}
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary text-sm" disabled={busy === "gen" || !aiEnabled} onClick={() => generate()}>
+            <button className="btn-primary text-sm" disabled={busy === "gen" || (!aiEnabled || demo)} onClick={() => generate()}>
               {busy === "gen" && !customOpen ? t("Generando… (~1 min)", "Generating… (~1 min)") : t("Generar con IA", "Generate with AI")}
             </button>
             {customize && (
-              <button className="btn-ghost text-sm" disabled={!aiEnabled || busy === "gen"} onClick={() => setCustomOpen((o) => !o)}>
+              <button className="btn-ghost text-sm" disabled={(!aiEnabled || demo) || busy === "gen"} onClick={() => setCustomOpen((o) => !o)}>
                 {customOpen ? t("▾ Personalizar", "▾ Customize") : t("Personalizar", "Customize")}
               </button>
             )}
@@ -164,17 +166,17 @@ export default function AcBlueprintPanel({
 
           <div className="flex gap-2 pt-1 flex-wrap">
             {!blueprint.approved ? (
-              <button className="btn-primary text-sm" disabled={busy === "approve"} onClick={approve}>
+              <button className="btn-primary text-sm" disabled={busy === "approve" || demo} onClick={approve}>
                 {busy === "approve" ? t("Activando…", "Activating…") : t("Aprobar y activar", "Approve and activate")}
               </button>
             ) : (
               <span className="text-sm text-S self-center">{t("✓ Aprobado — los candidatos ya pueden resolverlo.", "✓ Approved — candidates can now complete it.")}</span>
             )}
-            <button className="btn-ghost text-sm" disabled={busy === "gen" || !aiEnabled} onClick={() => generate()}>
+            <button className="btn-ghost text-sm" disabled={busy === "gen" || (!aiEnabled || demo)} onClick={() => generate()}>
               {busy === "gen" && !customOpen ? t("Regenerando…", "Regenerating…") : t("Regenerar con IA", "Regenerate with AI")}
             </button>
             {customize && (
-              <button className="btn-ghost text-sm" disabled={busy === "gen" || !aiEnabled} onClick={() => setCustomOpen((o) => !o)}>
+              <button className="btn-ghost text-sm" disabled={busy === "gen" || (!aiEnabled || demo)} onClick={() => setCustomOpen((o) => !o)}>
                 {customOpen ? t("▾ Personalizar", "▾ Customize") : t("Personalizar", "Customize")}
               </button>
             )}
@@ -186,6 +188,7 @@ export default function AcBlueprintPanel({
       {busy === "gen" && (
         <p className="text-xs text-neutral-500">{t("La IA está construyendo el ejercicio; puede tardar hasta un minuto. No cierres esta pestaña.", "The AI is building the exercise; it may take up to a minute. Do not close this tab.")}</p>
       )}
+      <DemoHint />
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   );

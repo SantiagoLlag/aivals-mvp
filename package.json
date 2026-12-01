@@ -9,6 +9,8 @@
     "test:motor": "tsx scripts/validate-motor.ts",
     "test:bigfive": "tsx scripts/check-bigfive.ts",
     "test:auth": "tsx scripts/check-auth.ts",
+    "test:demo": "tsx scripts/check-demo.ts",
+    "demo:fixtures": "tsx scripts/build-demo-fixtures.ts",
     "migrate:supabase": "tsx scripts/migrate-to-supabase.ts",
     "backfill:refs": "tsx scripts/backfill-references.ts",
     "backfill:voice": "tsx scripts/backfill-voice.ts"
