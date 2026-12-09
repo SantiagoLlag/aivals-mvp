@@ -46,6 +46,9 @@ export const FLAGS = {
   // visitante resuelve una charola sintética y ve su resultado en tres capas.
   // Apagar con FF_VITRINA_AC_DEMO=0 → la ruta responde 404 y desaparece el botón que lleva a ella.
   vitrinaAcDemo: read("FF_VITRINA_AC_DEMO", true),
+  // Vitrina: entrevistadora por voz de demostración en /vitrina/entrevista (requiere FF_VITRINA).
+  // Apagar con FF_VITRINA_ENTREVISTA=0 → la página y su API responden 404/403 y desaparece el enlace.
+  vitrinaEntrevista: read("FF_VITRINA_ENTREVISTA", true),
 };
 
 export type FlagName = keyof typeof FLAGS;

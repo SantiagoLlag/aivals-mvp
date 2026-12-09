@@ -1,5 +1,7 @@
+import Link from "next/link";
 import Hub from "@/components/vitrina/Hub";
 import { PIEZAS } from "@/lib/vitrina/catalog";
+import { FLAGS } from "@/lib/flags";
 
 export default function VitrinaPage() {
   return (
@@ -8,6 +10,7 @@ export default function VitrinaPage() {
         <header>
           <div className="vt-over">Aivals · presentación privada</div>
           <div className="vt-over">La IA amplifica a la evaluadora. Nunca decide.</div>
+          {FLAGS.vitrinaEntrevista && <Link href="/vitrina/entrevista" className="vt-over vt-ent-link">En vivo · Entrevistadora por voz</Link>}
         </header>
         <Hub piezas={PIEZAS} />
         <footer>

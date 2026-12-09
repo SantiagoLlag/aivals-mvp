@@ -246,3 +246,21 @@
 @keyframes vtAcxWait { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
 @media (max-width: 760px) { .vt-acx-equipo { grid-template-columns: 1fr; } }
 @media print { .vt-acx-det > summary { display: none; } }
+/* Entrevistadora por voz (FF_VITRINA_ENTREVISTA) */
+.vt-stage header a.vt-ent-link { color: var(--signal); border: 1px solid var(--signal-soft); border-radius: 999px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center; }
+.vt-stage header a.vt-ent-link:hover { background: var(--signal-soft); }
+.vt-ent-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.vt-ent-tabs button { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; color: var(--teal); font: inherit; font-size: 15px; cursor: pointer; }
+.vt-ent-tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.vt-ent-tabs button:disabled { opacity: 0.55; cursor: default; }
+.vt-ent-brief { margin-top: 16px; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 26px 26px 22px; }
+.vt-ent-brief .vt-over { color: var(--teal-5); }
+.vt-ent-brief h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; color: var(--brand); margin: 8px 0 0; }
+.vt-ent-brief .emp { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--teal); margin: 6px 0 0; }
+.vt-ent-brief .ctx { font-size: 16px; line-height: 1.55; max-width: 68ch; margin: 14px 0 0; }
+.vt-ent-comps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 18px 0 0; }
+.vt-ent-comps li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--paper); }
+.vt-ent-comps b { display: block; font-weight: 600; color: var(--brand); }
+.vt-ent-comps span { display: block; font-size: 14px; line-height: 1.4; color: var(--text-2); margin-top: 3px; }
+.vt-ent-pend { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
+@media (max-width: 720px) { .vt-ent-comps { grid-template-columns: 1fr; } .vt-ent-brief { padding: 20px 18px; } }
