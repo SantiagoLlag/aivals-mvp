@@ -42,6 +42,10 @@ export const FLAGS = {
   // capacitaciones) con datos sintéticos, y en la demo pública pasa a ser la portada.
   // Apagar con FF_VITRINA=0 → /vitrina responde 404 y la app queda idéntica a antes.
   vitrina: read("FF_VITRINA", true),
+  // Vitrina: demo en vivo del Assessment Center (/vitrina/assessment-center/demo), donde la
+  // visitante resuelve una charola sintética y ve su resultado en tres capas.
+  // Apagar con FF_VITRINA_AC_DEMO=0 → la ruta responde 404 y desaparece el botón que lleva a ella.
+  vitrinaAcDemo: read("FF_VITRINA_AC_DEMO", true),
 };
 
 export type FlagName = keyof typeof FLAGS;
