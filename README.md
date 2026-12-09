@@ -127,3 +127,9 @@ lib/demo/    # demo pública: decisión DEMO_MODE (mode.ts) + datos sintéticos 
 middleware.ts # segunda capa de acceso + refresh de la sesión
 app/         # Next.js App Router (dashboard, proceso, test del candidato, reporte)
 ```
+
+## Vitrina de servicios (`/vitrina`)
+
+Presenta cada herramienta por separado, con datos sintéticos, para vender evaluaciones y capacitaciones. Flag `FF_VITRINA` (ver `docs/FLAGS.md`) y reglas de diseño en `docs/DESIGN-VITRINA.md`.
+
+La llamada de voz en vivo de `/vitrina/role-play` gasta créditos y por eso pide dos cosas: que el despliegue no esté en `DEMO_MODE=1` y que defina `VITRINA_VOZ_KEY` (12 caracteres o más). Se abre una vez con `/vitrina/role-play?k=<clave>`; la clave queda guardada en ese navegador.
