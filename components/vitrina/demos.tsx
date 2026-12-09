@@ -122,7 +122,7 @@ export function BigFiveDemo({ scores, cruce }: { scores: Record<string, number>;
         </div>
         <p className="vt-note">Descripción estándar del rasgo. Es autoinforme: describe cómo se ve la persona, no cómo se desempeña.</p>
       </Capa>
-      <Capa kind="ia" title="Cruce con HUMAN">
+      <Capa kind="ev" title="Cruce con HUMAN">
         <div className="vt-prose"><p>{cruce}</p></div>
       </Capa>
     </div>

@@ -40,7 +40,7 @@ export function bigFiveProps(): { scores: Record<string, number>; cruce: string 
   const { cand } = muestra();
   const bf = cand.bigFive!.result.scores;
   const d = cand.result!.disc.profiles[cand.result!.disc.interpretedProfile];
-  const lado = (v: number) => (v >= 60 ? "alta" : v <= 40 ? "baja" : "media");
+  const lado = (v: number) => (v >= 60 ? "en nivel alto" : v <= 40 ? "en nivel bajo" : "en nivel medio");
   const cruce =
     `Extraversión ${lado(bf.E)} (${r0(bf.E)}) junto a Influencia ${lado(d.I)} en DISC (${r0(d.I)}). ` +
     `Responsabilidad ${lado(bf.C)} (${r0(bf.C)}) junto a Cumplimiento ${lado(d.C)} en DISC (${r0(d.C)}). ` +
