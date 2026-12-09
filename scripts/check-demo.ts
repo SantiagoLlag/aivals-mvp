@@ -220,7 +220,16 @@ async function phaseOff() {
   assert("requireRecruiterApi() => 401", (await auth.requireRecruiterApi())?.status, 401);
   assert("rejectInDemo() => null", auth.rejectInDemo(), null);
   for (const f of await routeFiles()) {
-    if (!f.includes(`${path.sep}api${path.sep}test${path.sep}`) && !f.includes(`${path.sep}api${path.sep}auth${path.sep}`)) {
+    if (f.includes(`${path.sep}api${path.sep}vitrina${path.sep}`)) {
+      // Vitrina: pública pero con clave. Sin VITRINA_VOZ_KEY (o sin presentarla) responde 403 sin salir a la red.
+      const mod = (await import(f)) as Record<string, unknown>;
+      for (const m of METHODS.filter((m) => typeof mod[m] === "function")) {
+        const res = (await (mod[m] as (r: Request) => Promise<Response>)(
+          new Request("http://localhost/x", { method: m, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k: "cualquiera", conversationId: "conv_123456" }) })
+        )) as Response;
+        assert(`${m} ${rel(f)} sin clave configurada => 403`, res.status, 403);
+      }
+    } else if (!f.includes(`${path.sep}api${path.sep}test${path.sep}`) && !f.includes(`${path.sep}api${path.sep}auth${path.sep}`)) {
       const mod = (await import(f)) as Record<string, unknown>;
       for (const m of METHODS.filter((m) => typeof mod[m] === "function")) {
         const res = (await (mod[m] as (r: Request, c: unknown) => Promise<Response>)(

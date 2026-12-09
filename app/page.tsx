@@ -4,10 +4,16 @@ import { aiEnabled } from "@/lib/ai";
 import { candidateProgress } from "@/lib/progress";
 import { getServerT } from "@/lib/i18n-server";
 import { requireRecruiterPage } from "@/lib/auth/server";
+import { redirect } from "next/navigation";
+import { FLAGS } from "@/lib/flags";
+import { isDemoMode } from "@/lib/demo/mode";
 
 export const dynamic = "force-dynamic";
 
-export default async function Dashboard() {
+export default async function Dashboard({ searchParams }: { searchParams?: { panel?: string } }) {
+  // FF_VITRINA: en la demo pública la portada es la vitrina de servicios. El panel de ejemplo
+  // sigue disponible en /?panel=1. Con el flag apagado, o fuera de la demo, nada cambia.
+  if (FLAGS.vitrina && isDemoMode() && searchParams?.panel !== "1") redirect("/vitrina");
   await requireRecruiterPage("/");
   const processes = await listProcesses();
   const ai = aiEnabled();

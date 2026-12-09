@@ -6,6 +6,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { devBypassActive, isAuthorizedRecruiter, isPublicPath, parseAllowlist, safeNextPath } from "../lib/auth/policy";
+import { isVitrinaPath } from "../lib/vitrina/paths";
 
 let ok = true;
 const assert = (label: string, got: unknown, exp: unknown) => {
@@ -68,6 +69,18 @@ async function coverage() {
   for (const f of files) {
     const src = await fs.readFile(f, "utf-8");
     const url = urlOf(f);
+    // Vitrina de servicios (FF_VITRINA): pública por diseño. A cambio, no puede tocar el store
+    // (solo lee los fixtures sintéticos) y sus rutas /api llevan guardia de demo y de clave.
+    if (isVitrinaPath(url)) {
+      const leaks = ["@/lib/store", "getCandidate(", "getProcess(", "listProcesses("].filter((fn) => src.includes(fn));
+      assert(`vitrina ${f} sin acceso al store`, leaks, []);
+      if (f.endsWith("route.ts")) {
+        const handlers = (src.match(/export async function (GET|POST|PUT|PATCH|DELETE)\(/g) ?? []).length;
+        const guards = (src.match(/const demo = rejectInDemo\(\);[^\n]*\n\s*if \(demo\) return demo;\n[^\n]*\n\s*if \(!vozKeyOk\(/g) ?? []).length;
+        assert(`vitrina ${f} exige clave (${handlers} handler/s)`, handlers > 0 && guards === handlers, true);
+      }
+      continue;
+    }
     if (isPublicPath(url)) {
       // El flujo por token no debe leer por id interno (eso es del panel).
       if (url.startsWith("/test/") || url.startsWith("/api/test/")) {

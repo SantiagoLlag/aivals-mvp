@@ -38,6 +38,10 @@ export const FLAGS = {
   procesoV2: read("FF_PROCESO_V2", true),
   // Nuevo proceso: importar una vacante desde un link de LinkedIn (prellena el formulario).
   linkedinImport: read("FF_LINKEDIN_IMPORT", true),
+  // Vitrina de servicios: /vitrina presenta cada herramienta por separado (evaluaciones y
+  // capacitaciones) con datos sintéticos, y en la demo pública pasa a ser la portada.
+  // Apagar con FF_VITRINA=0 → /vitrina responde 404 y la app queda idéntica a antes.
+  vitrina: read("FF_VITRINA", true),
 };
 
 export type FlagName = keyof typeof FLAGS;

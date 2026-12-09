@@ -8,6 +8,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { devBypassActive, isAuthorizedRecruiter, isPublicPath, parseAllowlist } from "@/lib/auth/policy";
 import { DEMO_REFUSAL_MESSAGE, demoModeActive } from "@/lib/demo/mode";
+import { FLAGS } from "@/lib/flags";
+import { isVitrinaPath } from "@/lib/vitrina/paths";
 
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
@@ -18,6 +20,9 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
   if (isPublicPath(pathname) || devBypassActive(process.env)) return NextResponse.next();
+  // Vitrina de servicios (FF_VITRINA): pública, solo lee datos sintéticos del repo. Su única
+  // ruta /api (llamada de voz) exige además VITRINA_VOZ_KEY dentro del handler.
+  if (FLAGS.vitrina && isVitrinaPath(pathname)) return NextResponse.next();
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
