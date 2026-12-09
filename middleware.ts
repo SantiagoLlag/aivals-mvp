@@ -23,6 +23,13 @@ export async function middleware(req: NextRequest) {
   // Vitrina de servicios (FF_VITRINA): pública, solo lee datos sintéticos del repo. Su única
   // ruta /api (llamada de voz) exige además VITRINA_VOZ_KEY dentro del handler.
   if (FLAGS.vitrina && isVitrinaPath(pathname)) return NextResponse.next();
+  // Despliegue dedicado a la vitrina (VITRINA_HOME=1): la portada lleva a /vitrina en vez de al login.
+  if (FLAGS.vitrina && process.env.VITRINA_HOME === "1" && pathname === "/" && req.nextUrl.searchParams.get("panel") !== "1") {
+    const to = req.nextUrl.clone();
+    to.pathname = "/vitrina";
+    to.search = "";
+    return NextResponse.redirect(to);
+  }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
