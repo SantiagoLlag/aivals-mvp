@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Marco, { Hero, Quien } from "@/components/vitrina/Marco";
 import { AcDemo, BigFiveDemo, CvDemo, HumanDemo, Transcripcion } from "@/components/vitrina/demos";
 import VozLive from "@/components/vitrina/VozLive";
+import VideoPieza from "@/components/vitrina/VideoPieza";
 import { PIEZAS, piezaBySlug } from "@/lib/vitrina/catalog";
 import { MUESTRA_NOTA } from "@/lib/vitrina/data";
 import { acItems, bigFiveProps, cvProps, humanProps, vozProps } from "@/lib/vitrina/muestra";
@@ -25,6 +26,7 @@ export default function PiezaPage({ params }: { params: { slug: string } }) {
   return (
     <Marco pieza={pieza}>
       <Hero pieza={pieza} />
+      <VideoPieza pieza={pieza} />
 
       <section className="vt-sec">
         <h2 className="vt-h2">Qué responde</h2>

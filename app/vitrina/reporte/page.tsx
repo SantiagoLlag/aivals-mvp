@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Marco, { Quien } from "@/components/vitrina/Marco";
 import { Bars, Capa, Icon } from "@/components/vitrina/ui";
+import VideoPieza from "@/components/vitrina/VideoPieza";
 import { Dictamen, ReporteMetodos } from "@/components/vitrina/demos";
 import { piezaBySlug } from "@/lib/vitrina/catalog";
 import { reporteProps } from "@/lib/vitrina/muestra";
@@ -28,6 +29,8 @@ export default function ReportePage() {
           <div><dt>Dictamen</dt><dd>Pendiente de la evaluadora</dd></div>
         </dl>
       </header>
+
+      <VideoPieza pieza={pieza} />
 
       <section className="vt-sec">
         <h2 className="vt-h2">Lo esencial</h2>

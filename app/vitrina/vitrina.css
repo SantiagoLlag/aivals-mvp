@@ -118,6 +118,7 @@
 .vt-sec { padding: 36px 0 0; }
 .vt-h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; color: var(--brand); margin: 0; }
 .vt-lead { color: var(--text-2); font-size: 15px; margin: 6px 0 0; max-width: 68ch; }
+.vt-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--brand); }
 .vt-qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; list-style: none; padding: 0; }
 .vt-qs li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; font-size: 16px; line-height: 1.4; }
 .vt-qs li span { display: block; font-family: var(--mono); font-size: 12px; color: var(--teal-5); margin-bottom: 6px; }

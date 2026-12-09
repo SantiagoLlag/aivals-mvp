@@ -13,6 +13,8 @@ import { isVitrinaPath } from "@/lib/vitrina/paths";
 
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  // Los videos de la vitrina son archivos estáticos: con FF_VITRINA apagada no se sirven.
+  if (!FLAGS.vitrina && pathname.startsWith("/vitrina/videos/")) return new NextResponse(null, { status: 404 });
   if (demoModeActive(process.env)) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: DEMO_REFUSAL_MESSAGE, demo: true }, { status: 403 });
