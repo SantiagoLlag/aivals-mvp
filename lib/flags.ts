@@ -57,6 +57,11 @@ export const FLAGS = {
   // como descarga) y guía de voz que lo explica. Apagar con FF_VITRINA_ENTREVISTA_VISUAL=0 →
   // el resultado vuelve a ser la transcripción completa + la lista de puntajes.
   vitrinaEntrevistaVisual: read("FF_VITRINA_ENTREVISTA_VISUAL", true),
+  // AC: calificación v2. La IA lee el texto completo de cada mensaje y el contexto del puesto,
+  // califica cada competencia una sola vez en el ejercicio donde se observa y, si no hay
+  // conducta citable, la marca "sin evidencia suficiente" en vez de ponerle 1-2.
+  // Apagar con FF_AC_SCORING_V2=0 → scoreAc vuelve EXACTO al evaluador anterior.
+  acScoringV2: read("FF_AC_SCORING_V2", true),
 };
 
 export type FlagName = keyof typeof FLAGS;

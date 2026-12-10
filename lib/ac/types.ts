@@ -63,6 +63,9 @@ export interface AcScoring {
   porCompetencia: CompetencyScore[];
   resumen: string;
   semaforo: { competency: string; color: "verde" | "amarillo" | "rojo" }[];
+  // FF_AC_SCORING_V2: competencias sin conducta citable. No llevan puntaje (no entran en
+  // promedios ni en el comparador): el psicólogo decide si las explora por otra vía.
+  sinEvidencia?: { competency: string; exercise: "charola" | "sjt"; motivo: string }[];
 }
 
 export interface AcResult {

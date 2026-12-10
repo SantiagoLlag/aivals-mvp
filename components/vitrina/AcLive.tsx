@@ -230,7 +230,9 @@ function Resultado({ resp, res, minutos, aviso, iaPosible, onReiniciar, voz }: {
 
   const c = comps.find((x) => x.key === sel) ?? comps[0];
   const ia = (key: string) => (res?.scores ?? []).filter((s) => s.competency === key);
+  const sinEv = (key: string) => (res?.sinEvidencia ?? []).filter((s) => s.competency === key);
   const propuestas = c ? ia(c.key) : [];
+  const faltan = c ? sinEv(c.key) : [];
   const citas = propuestas.flatMap((s) => s.evidence);
   const donde = c ? hechos.filter((e) => OBSERVA[c.key].includes(e.id)) : [];
   const sueltas = citas.filter((q) => !hechos.some((e) => resp[e.id].texto.includes(q)));
@@ -284,7 +286,7 @@ function Resultado({ resp, res, minutos, aviso, iaPosible, onReiniciar, voz }: {
                 return (
                   <button key={x.key} type="button" aria-pressed={x.key === c.key} onClick={() => setSel(x.key)}>
                     {x.nombre}
-                    <small>{p.length ? `IA propone ${p.map((s) => s.score).join(" y ")}` : "Sin propuesta de IA"} · {mine[x.key] != null ? `Tú: ${mine[x.key]}` : "Tú: pendiente"}</small>
+                    <small>{p.length ? `IA propone ${p.map((s) => s.score).join(" y ")}` : sinEv(x.key).length ? "IA: sin evidencia suficiente" : "Sin propuesta de IA"} · {mine[x.key] != null ? `Tú: ${mine[x.key]}` : "Tú: pendiente"}</small>
                   </button>
                 );
               })}
@@ -307,6 +309,12 @@ function Resultado({ resp, res, minutos, aviso, iaPosible, onReiniciar, voz }: {
                   <div className="vt-score"><Dots value={s.score} /> {s.score} de 5</div>
                   <p className="vt-prose" style={{ marginTop: 8 }}>{s.rationale}</p>
                   <p className="vt-note"><b>Ancla del nivel {s.score}:</b> {c.anclas[s.score]}</p>
+                </Capa>
+              ))}
+              {faltan.map((s, i) => (
+                <Capa key={`f${i}`} kind="ia" title="Sin evidencia suficiente">
+                  <p className="vt-prose" style={{ marginTop: 0 }}>La IA no propone puntaje: {s.motivo}</p>
+                  <p className="vt-note">Un número aquí diría que la persona lo hizo mal, cuando en realidad no se observó. Si importa para el puesto, explóralo en la entrevista.</p>
                 </Capa>
               ))}
               {sueltas.length > 0 && (
