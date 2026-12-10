@@ -101,11 +101,11 @@ export async function signedUrlEntrevista(): Promise<string> {
 export interface LecturaEntrevista {
   calificado: boolean;
   resumen: string;
-  scores: { competencia: string; score: number; rationale: string; evidence: string[] }[];
+  scores: { competencia: string; score: number; rationale: string; evidence: string[]; star?: { s: boolean; a: boolean; r: boolean } }[];
   pendientes: string[];
 }
 
-const SYSTEM = `Eres una psicóloga organizacional experta en entrevista conductual por competencias. Te entrego la
+const SYSTEM = () => `Eres una psicóloga organizacional experta en entrevista conductual por competencias. Te entrego la
 TRANSCRIPCIÓN de una entrevista por voz: una entrevistadora virtual (turnos "ENTREVISTADORA") y una persona
 candidata (turnos "CANDIDATA"). Valoras SOLO la evidencia conductual que dio la persona candidata.
 Escala por competencia, según la calidad de la evidencia (método STAR):
@@ -120,7 +120,7 @@ contratar ni descartar: eres insumo para la evaluadora, nunca un veredicto. Reda
 y en tercera persona ("la persona candidata").
 Responde SOLO con JSON válido (sin fences, sin saltos de línea dentro de los valores):
 {
-  "porCompetencia": [ { "competency": "key", "score": 1-5, "evidence": ["cita textual", ...], "rationale": "1-2 frases" } ],
+  "porCompetencia": [ { "competency": "key", "score": 1-5, "evidence": ["cita textual", ...], "rationale": "1-2 frases"${FLAGS.vitrinaEntrevistaVisual ? ', "star": { "s": true|false, "a": true|false, "r": true|false } (si en las respuestas hubo una situación concreta, una acción propia y un resultado)' : ""} } ],
   "resumen": "2-4 líneas sobre la calidad de la evidencia obtenida, sin veredicto",
   "pendientes": ["2 a 4 preguntas concretas que la evaluadora debería hacer en su propia entrevista"]
 }`;
@@ -132,7 +132,7 @@ export async function leerEntrevista(p: PuestoEntrevista, transcript: Transcript
   const conv = transcript.map((t) => `${t.role === "user" ? "CANDIDATA" : "ENTREVISTADORA"}: ${t.text}`).join("\n");
   const user = `PUESTO: ${p.puesto} en ${p.empresa}.\nCONTEXTO: ${p.contexto}\n\nCOMPETENCIAS (usa estas keys, en este orden):\n${comps}\n\nTRANSCRIPCIÓN:\n${conv}`;
   try {
-    const j = extractJson(await ask(SYSTEM, user, 3000));
+    const j = extractJson(await ask(SYSTEM(), user, 3000));
     if (!j) throw new Error("no json");
     const by = new Map<string, any>((j.porCompetencia ?? []).map((x: any) => [x.competency, x]));
     return {
@@ -145,12 +145,15 @@ export async function leerEntrevista(p: PuestoEntrevista, transcript: Transcript
           score: Math.max(1, Math.min(5, Math.round(Number(x?.score)) || 1)),
           rationale: typeof x?.rationale === "string" ? x.rationale : "No se obtuvo evidencia de esta competencia.",
           evidence: Array.isArray(x?.evidence) ? x.evidence.filter((e: unknown) => typeof e === "string") : [],
+          ...(FLAGS.vitrinaEntrevistaVisual && x?.star && typeof x.star === "object"
+            ? { star: { s: x.star.s === true, a: x.star.a === true, r: x.star.r === true } }
+            : {}),
         };
       }),
       pendientes: Array.isArray(j.pendientes) ? j.pendientes.filter((e: unknown) => typeof e === "string").slice(0, 4) : [],
     };
   } catch (e) {
     console.error("[VITRINA] leerEntrevista:", e);
-    return vacio("No se pudo generar la lectura de la evidencia. La transcripción está completa arriba.");
+    return vacio(FLAGS.vitrinaEntrevistaVisual ? "No se pudo generar la lectura de la evidencia. La transcripción completa se puede descargar." : "No se pudo generar la lectura de la evidencia. La transcripción está completa arriba.");
   }
 }

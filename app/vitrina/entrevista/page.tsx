@@ -7,6 +7,7 @@ import EntrevistaLive from "@/components/vitrina/EntrevistaLive";
 import { Icon } from "@/components/vitrina/ui";
 import { FLAGS } from "@/lib/flags";
 import { ENTREVISTADORA, PUESTOS, entrevistaLiveConfigured } from "@/lib/vitrina/entrevista";
+import { ENTREVISTA_VOZ_NOMBRE, entrevistaVozConfigured } from "@/lib/vitrina/entrevista-voz";
 
 export const dynamic = "force-dynamic"; // la llamada en vivo depende de variables de entorno
 export const metadata: Metadata = { title: "Entrevistadora por voz · Aivals" };
@@ -38,14 +39,14 @@ export default function EntrevistaPage() {
           <dl className="vt-facts">
             <div><dt>Formato</dt><dd>Llamada en vivo, 8 minutos</dd></div>
             <div><dt>Guion</dt><dd>A la medida del puesto</dd></div>
-            <div><dt>Entrega</dt><dd>Transcripción y evidencia por competencia</dd></div>
+            <div><dt>Entrega</dt><dd>{FLAGS.vitrinaEntrevistaVisual ? "Mapa de evidencia por competencia" : "Transcripción y evidencia por competencia"}</dd></div>
           </dl>
         </header>
 
         <section className="vt-sec">
           <h2 className="vt-h2">Elige el puesto y pruébala</h2>
           <p className="vt-lead">Los tres puestos y sus empresas son ficticios. En un proceso real, el puesto y las competencias los defines tú.</p>
-          <EntrevistaLive configured={entrevistaLiveConfigured()} entrevistadora={ENTREVISTADORA} puestos={puestos} />
+          <EntrevistaLive configured={entrevistaLiveConfigured()} entrevistadora={ENTREVISTADORA} puestos={puestos} visual={FLAGS.vitrinaEntrevistaVisual} voz={entrevistaVozConfigured() ? ENTREVISTA_VOZ_NOMBRE : null} />
         </section>
 
         <section className="vt-sec">

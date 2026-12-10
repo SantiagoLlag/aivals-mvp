@@ -53,6 +53,10 @@ export const FLAGS = {
   // agente explica cómo hacer la práctica y otra acompaña la lectura del resultado, sin veredicto.
   // Apagar con FF_VITRINA_AC_VOZ=0 → desaparecen las dos llamadas y su API responde 403.
   vitrinaAcVoz: read("FF_VITRINA_AC_VOZ", true),
+  // Vitrina: resultado visual de la entrevistadora (cifras, mapa de evidencia, transcripción solo
+  // como descarga) y guía de voz que lo explica. Apagar con FF_VITRINA_ENTREVISTA_VISUAL=0 →
+  // el resultado vuelve a ser la transcripción completa + la lista de puntajes.
+  vitrinaEntrevistaVisual: read("FF_VITRINA_ENTREVISTA_VISUAL", true),
 };
 
 export type FlagName = keyof typeof FLAGS;

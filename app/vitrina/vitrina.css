@@ -275,3 +275,63 @@
 .vt-acvoz__tx b { font-weight: 600; color: var(--brand); }
 .vt-acvoz .vt-btn { flex: none; }
 @media (prefers-reduced-motion: reduce) { .vt-acvoz__orb.on { animation: none; } }
+
+/* Resultado visual de la entrevistadora (FF_VITRINA_ENTREVISTA_VISUAL) */
+.vt-entc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.vt-entc dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+.vt-entc dd { margin: 2px 0 0; font-family: var(--mono); font-size: 28px; color: var(--brand); line-height: 1.15; }
+.vt-entg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
+.vt-entg figure { margin: 0; }
+.vt-entg figcaption { font-size: 15px; font-weight: 600; color: var(--brand); margin-bottom: 8px; }
+.vt-reparto { height: 28px; border-radius: 8px; background: #e3e1d9; overflow: hidden; }
+.vt-reparto i { display: block; height: 100%; background: var(--brand); border-right: 2px solid #fff; transition: width 0.6s var(--ease); }
+.vt-reparto__l { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--text-2); margin-top: 6px; }
+.vt-reparto__l b { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+.vt-ritmo { height: 64px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid var(--line-2); }
+.vt-ritmo i { flex: 1 1 0; background: var(--teal-5); border-radius: 4px 4px 0 0; }
+.vt-entdl { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.vt-entdl .vt-note { flex: 1 1 260px; }
+
+.vt-mapa { --mapa: radial; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px 64px; align-items: center; margin-top: 18px; }
+.vt-mapa > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.vt-mapa > svg path { fill: none; stroke: var(--ai-line); stroke-width: 1.5; transition: stroke 0.2s var(--ease); }
+.vt-mapa > svg path.on { stroke: var(--teal); stroke-width: 2; }
+.vt-mapa__c { grid-column: 2; position: relative; max-width: 190px; padding: 18px 20px; border-radius: 999px; background: var(--brand); color: #fff; text-align: center; font-weight: 600; font-size: 16px; line-height: 1.25; }
+.vt-mapa__c small { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: #b9cdd0; margin-bottom: 2px; }
+.vt .vt-mapa__n { position: relative; display: grid; gap: 8px; text-align: left; min-height: 44px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--ai-line); background: #fff; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.vt .vt-mapa__n:hover { border-color: var(--teal-5); }
+.vt .vt-mapa__n[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.vt-mapa__n b { font-weight: 600; color: var(--brand); line-height: 1.25; }
+.vt-mapa__n .fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.vt-star { display: inline-flex; gap: 4px; }
+.vt-star i { width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 12px; border: 1.5px dashed var(--teal-5); color: var(--teal-5); }
+.vt-star i.f { border-style: solid; border-color: var(--teal); background: var(--teal); color: #fff; }
+.vt-mapa__ley { display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: 14px; color: var(--text-2); margin: 14px 0 0; }
+.vt-mapa__ley > span { display: inline-flex; align-items: center; gap: 8px; }
+
+.vt-entd { margin-top: 18px; padding: 18px; border-radius: 12px; background: #fff; border: 1px solid var(--ai-line); }
+.vt-entd h3 { font-size: 22px; font-weight: 600; color: var(--brand); margin: 0 0 14px; letter-spacing: -0.01em; }
+.vt-entd__g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.vt-entd .vt-over { color: var(--teal-5); }
+.vt-esc { height: 110px; display: flex; align-items: flex-end; gap: 6px; margin-top: 10px; }
+.vt-esc i { flex: 1 1 0; position: relative; border-radius: 6px 6px 0 0; border: 1.5px solid var(--ai-line); border-bottom: 0; background: transparent; font-style: normal; transition: background-color 0.3s var(--ease); }
+.vt-esc i.pas { background: var(--ai-bg); }
+.vt-esc i.on { background: var(--teal); border-color: var(--teal); }
+.vt-esc i b { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--mono); font-weight: 500; font-size: 14px; color: var(--teal); }
+.vt-esc i.on b { color: #fff; }
+.vt-esc__t { font-size: 15px; line-height: 1.45; margin: 10px 0 0; }
+.vt-esc__t.sig { color: var(--text-2); margin-top: 4px; }
+.vt-starl { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.vt-starl li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; }
+.vt-starl li > i { flex: none; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 14px; border: 1.5px dashed var(--teal-5); color: var(--teal-5); }
+.vt-starl li.f > i { border-style: solid; border-color: var(--teal); background: var(--teal); color: #fff; }
+.vt-starl small { display: block; font-size: 14px; color: var(--text-2); }
+@media (max-width: 720px) {
+  .vt-entg, .vt-entd__g { grid-template-columns: 1fr; }
+  .vt-entc dd { font-size: 22px; }
+  .vt-mapa { --mapa: col; grid-template-columns: 1fr; gap: 10px; padding-left: 18px; border-left: 2px solid var(--ai-line); margin-left: 8px; }
+  .vt-mapa > svg { display: none; }
+  .vt-mapa__c { grid-column: 1 !important; grid-row: auto !important; max-width: none; justify-self: start; margin-left: -28px; border-radius: 14px; text-align: left; padding: 12px 16px; }
+  .vt .vt-mapa__n { grid-column: 1 !important; grid-row: auto !important; }
+}
+@media (prefers-reduced-motion: reduce) { .vt-reparto i, .vt-esc i { transition: none; } }
