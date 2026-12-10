@@ -6,6 +6,7 @@
 // sin ella el demo funciona completo y la evaluadora califica con la rúbrica.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Capa, Dots, Icon, Marked } from "./ui";
+import AcVoz from "./AcVoz";
 import {
   AC_DEMO_ACCIONES, AC_DEMO_BLUEPRINT, AC_DEMO_COMPETENCIAS, AC_DEMO_EJERCICIOS, AC_DEMO_MAX_CHARS, AC_DEMO_MIN, AC_DEMO_MOMENTOS, AC_DEMO_PUESTO,
   respondido, type AcDemoRespuestas, type AcDemoResultado,
@@ -27,7 +28,9 @@ const OBSERVA: Record<string, string[]> = Object.fromEntries(
   ]),
 );
 
-export default function AcLive({ configured }: { configured: boolean }) {
+type Voz = { guia: string; resultados: string } | null; // nombres de las guías de voz, o null si no hay
+
+export default function AcLive({ configured, voz = null }: { configured: boolean; voz?: Voz }) {
   const [k, setK] = useState<string | null>(null);
   const [fase, setFase] = useState<Fase>("intro");
   const [idx, setIdx] = useState(0);
@@ -126,6 +129,9 @@ export default function AcLive({ configured }: { configured: boolean }) {
               <li><span>03</span>Al terminar cambias de silla y ves tu resultado como evaluadora.</li>
             </ol>
             <p className="vt-note">No hay respuestas correctas. Puedes saltarte ejercicios: con {AC_DEMO_MIN} respondidos ya hay resultado. Completo toma de 10 a 12 minutos.</p>
+            {voz && k && (
+              <AcVoz tipo="guia" k={k} nombre={voz.guia} titulo={`${voz.guia} te lo explica por voz`} texto="Una llamada de dos minutos sobre cómo se hace la práctica. Es opcional y no te dice qué responder." boton="Escuchar la explicación" />
+            )}
             <button type="button" className="vt-btn vt-btn--solid" style={{ marginTop: 14 }} onClick={empezar}><Icon name="assessment-center" /> Abrir la charola</button>
             <p className="vt-note">
               {configured && k
@@ -203,12 +209,12 @@ export default function AcLive({ configured }: { configured: boolean }) {
         </div>
       )}
 
-      {fase === "done" && <Resultado resp={resp} res={res} minutos={minutos} aviso={aviso} iaPosible={configured && !!k} onReiniciar={reiniciar} />}
+      {fase === "done" && <Resultado resp={resp} res={res} minutos={minutos} aviso={aviso} iaPosible={configured && !!k} onReiniciar={reiniciar} voz={voz && k ? { k, nombre: voz.resultados } : null} />}
     </div>
   );
 }
 
-function Resultado({ resp, res, minutos, aviso, iaPosible, onReiniciar }: { resp: AcDemoRespuestas; res: AcDemoResultado | null; minutos: number | null; aviso: string | null; iaPosible: boolean; onReiniciar: () => void }) {
+function Resultado({ resp, res, minutos, aviso, iaPosible, onReiniciar, voz }: { resp: AcDemoRespuestas; res: AcDemoResultado | null; minutos: number | null; aviso: string | null; iaPosible: boolean; onReiniciar: () => void; voz: { k: string; nombre: string } | null }) {
   const hechos = useMemo(() => EJ.filter((e) => respondido(e, resp[e.id])), [resp]);
   const ids = useMemo(() => new Set(hechos.map((e) => e.id)), [hechos]);
   // Solo las competencias que tuvieron dónde observarse en lo que sí respondió.
@@ -237,6 +243,9 @@ function Resultado({ resp, res, minutos, aviso, iaPosible, onReiniciar }: { resp
         <h2 className="vt-h2">Tu resultado, visto como evaluadora</h2>
         <p className="vt-lead">Así llega un Assessment Center a tu escritorio: lo que la persona hizo, lo que la IA propone y el lugar donde decides tú. No hay puntaje global ni recomendación.</p>
         {aviso && <p className="vt-note" role="status">{aviso}</p>}
+        {voz && (
+          <AcVoz tipo="resultados" k={voz.k} nombre={voz.nombre} titulo={`${voz.nombre} te explica el resultado por voz`} texto="Te dice cómo leer la pantalla y qué propone la IA. No da veredicto: los puntajes y el dictamen son tuyos." boton="Escuchar la lectura" respuestas={resp} resultado={res} />
+        )}
       </div>
 
       <Capa kind="ev" title="Lo que hiciste">

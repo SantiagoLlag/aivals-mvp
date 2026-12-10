@@ -250,6 +250,7 @@
 /* Entrevistadora por voz (FF_VITRINA_ENTREVISTA) */
 .vt-stage header a.vt-ent-link { color: var(--signal); border: 1px solid var(--signal-soft); border-radius: 999px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center; }
 .vt-stage header a.vt-ent-link:hover { background: var(--signal-soft); }
+.vt-stage header .vt-vivo { display: flex; gap: 8px; flex-wrap: wrap; }
 .vt-ent-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .vt-ent-tabs button { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; color: var(--teal); font: inherit; font-size: 15px; cursor: pointer; }
 .vt-ent-tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
@@ -265,3 +266,12 @@
 .vt-ent-comps span { display: block; font-size: 14px; line-height: 1.4; color: var(--text-2); margin-top: 3px; }
 .vt-ent-pend { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
 @media (max-width: 720px) { .vt-ent-comps { grid-template-columns: 1fr; } .vt-ent-brief { padding: 20px 18px; } }
+/* Guías de voz del demo del Assessment Center (FF_VITRINA_AC_VOZ) */
+.vt-acvoz { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--ai-line); border-radius: 14px; background: var(--ai-bg); }
+.vt-acvoz__orb { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--teal); border: 1px solid var(--ai-line); transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+.vt-acvoz__orb svg { width: 20px; height: 20px; }
+.vt-acvoz__orb.on { background: var(--teal); color: #fff; animation: vtPulse 1.6s ease-in-out infinite; }
+.vt-acvoz__tx { flex: 1 1 240px; display: grid; gap: 2px; font-size: 15px; line-height: 1.45; }
+.vt-acvoz__tx b { font-weight: 600; color: var(--brand); }
+.vt-acvoz .vt-btn { flex: none; }
+@media (prefers-reduced-motion: reduce) { .vt-acvoz__orb.on { animation: none; } }

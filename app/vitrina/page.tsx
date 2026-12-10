@@ -10,7 +10,12 @@ export default function VitrinaPage() {
         <header>
           <div className="vt-over">Aivals · presentación privada</div>
           <div className="vt-over">La IA amplifica a la evaluadora. Nunca decide.</div>
-          {FLAGS.vitrinaEntrevista && <Link href="/vitrina/entrevista" className="vt-over vt-ent-link">En vivo · Entrevistadora por voz</Link>}
+          {(FLAGS.vitrinaEntrevista || FLAGS.vitrinaAcDemo) && (
+            <nav className="vt-vivo" aria-label="Demostraciones en vivo">
+              {FLAGS.vitrinaEntrevista && <Link href="/vitrina/entrevista" className="vt-over vt-ent-link">En vivo · Entrevistadora por voz</Link>}
+              {FLAGS.vitrinaAcDemo && <Link href="/vitrina/assessment-center/demo" className="vt-over vt-ent-link">En vivo · Assessment Center</Link>}
+            </nav>
+          )}
         </header>
         <Hub piezas={PIEZAS} />
         <footer>
