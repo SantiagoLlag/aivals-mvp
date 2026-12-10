@@ -49,6 +49,10 @@ export const FLAGS = {
   // Vitrina: entrevistadora por voz de demostración en /vitrina/entrevista (requiere FF_VITRINA).
   // Apagar con FF_VITRINA_ENTREVISTA=0 → la página y su API responden 404/403 y desaparece el enlace.
   vitrinaEntrevista: read("FF_VITRINA_ENTREVISTA", true),
+  // Vitrina: guías de voz en el demo del Assessment Center (requiere FF_VITRINA_AC_DEMO). Una
+  // agente explica cómo hacer la práctica y otra acompaña la lectura del resultado, sin veredicto.
+  // Apagar con FF_VITRINA_AC_VOZ=0 → desaparecen las dos llamadas y su API responde 403.
+  vitrinaAcVoz: read("FF_VITRINA_AC_VOZ", true),
 };
 
 export type FlagName = keyof typeof FLAGS;
