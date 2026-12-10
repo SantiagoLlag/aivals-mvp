@@ -5,11 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { Capa, Icon } from "./ui";
 import { Puntajes, type VozScore } from "./demos";
+import EntrevistaResultado from "./EntrevistaResultado";
 
 export interface PuestoVista { slug: string; puesto: string; empresa: string; contexto: string; competencias: { nombre: string; busca: string }[] }
-type Props = { configured: boolean; entrevistadora: string; puestos: PuestoVista[] };
+// visual: resultado en cifras y mapa de evidencia (FF_VITRINA_ENTREVISTA_VISUAL); voz: nombre de la guía de voz del resultado, o null.
+type Props = { configured: boolean; entrevistadora: string; puestos: PuestoVista[]; visual?: boolean; voz?: string | null };
 type Step = "idle" | "call" | "scoring" | "done";
-type Result = { transcript: { role: "agent" | "user"; text: string }[]; resumen: string; scores: VozScore[]; pendientes: string[]; calificado: boolean };
+type Result = { transcript: { role: "agent" | "user"; text: string }[]; durationSecs?: number | null; resumen: string; scores: VozScore[]; pendientes: string[]; calificado: boolean };
 const LS = "vt_voz_k"; // la misma clave de sesión que la llamada del role-play
 
 export default function EntrevistaLive(props: Props) {
@@ -20,7 +22,7 @@ export default function EntrevistaLive(props: Props) {
   );
 }
 
-function Inner({ configured, entrevistadora, puestos }: Props) {
+function Inner({ configured, entrevistadora, puestos, visual, voz }: Props) {
   const [k, setK] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState<Step>("idle");
@@ -160,7 +162,10 @@ function Inner({ configured, entrevistadora, puestos }: Props) {
           </div>
         </section>
 
-        {step === "done" && res && (
+        {step === "done" && res && visual && (
+          <EntrevistaResultado res={res} puesto={{ slug: p.slug, puesto: p.puesto, empresa: p.empresa }} entrevistadora={entrevistadora} voz={voz && k ? { k, nombre: voz, candidata: nombre } : null} onReset={() => { setRes(null); setStep("idle"); }} />
+        )}
+        {step === "done" && res && !visual && (
           <>
             <Capa kind="ev" title="Tu entrevista, transcrita">
               <div style={{ display: "grid", gap: 10 }}>

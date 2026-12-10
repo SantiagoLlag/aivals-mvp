@@ -7,7 +7,7 @@ import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { Icon } from "./ui";
 import type { AcDemoRespuestas, AcDemoResultado } from "@/lib/vitrina/ac-demo";
 
-type Props = { tipo: "guia" | "resultados"; k: string; nombre: string; titulo: string; texto: string; boton: string; respuestas?: AcDemoRespuestas; resultado?: AcDemoResultado | null };
+type Props = { tipo: "guia" | "resultados"; k: string; nombre: string; titulo: string; texto: string; boton: string; respuestas?: AcDemoRespuestas; resultado?: AcDemoResultado | null; endpoint?: string; payload?: Record<string, unknown> };
 
 export default function AcVoz(props: Props) {
   return (
@@ -17,7 +17,7 @@ export default function AcVoz(props: Props) {
   );
 }
 
-function Inner({ tipo, k, nombre, titulo, texto, boton, respuestas, resultado }: Props) {
+function Inner({ tipo, k, nombre, titulo, texto, boton, respuestas, resultado, endpoint, payload }: Props) {
   const [on, setOn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +37,7 @@ function Inner({ tipo, k, nombre, titulo, texto, boton, respuestas, resultado }:
       return;
     }
     try {
-      const r = await fetch("/api/vitrina/ac/voz/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, tipo, respuestas, resultado }) });
+      const r = await fetch(endpoint ?? "/api/vitrina/ac/voz/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload ? { k, ...payload } : { k, tipo, respuestas, resultado }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "No se pudo iniciar la guía de voz.");
       conversation.startSession({ signedUrl: j.signedUrl, dynamicVariables: j.dynamicVariables, connectionType: "websocket" } as never);
