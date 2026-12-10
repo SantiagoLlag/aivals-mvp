@@ -250,6 +250,7 @@
 /* Entrevistadora por voz (FF_VITRINA_ENTREVISTA) */
 .vt-stage header a.vt-ent-link { color: var(--signal); border: 1px solid var(--signal-soft); border-radius: 999px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center; }
 .vt-stage header a.vt-ent-link:hover { background: var(--signal-soft); }
+.vt-stage header .vt-vivo { display: flex; gap: 8px; flex-wrap: wrap; }
 .vt-ent-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .vt-ent-tabs button { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; color: var(--teal); font: inherit; font-size: 15px; cursor: pointer; }
 .vt-ent-tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
