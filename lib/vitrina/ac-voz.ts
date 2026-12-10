@@ -59,7 +59,7 @@ export function variablesAcVoz(tipo: AcVozTipo, nombre: string, respuestas: unkn
     mensajes.length ? `Atendió antes de la junta ${antes} de ${mensajes.length} mensajes.` : "",
   ].filter(Boolean).join(" ");
 
-  const res = (resultado && typeof resultado === "object" ? resultado : {}) as { resumen?: unknown; scores?: unknown };
+  const res = (resultado && typeof resultado === "object" ? resultado : {}) as { resumen?: unknown; scores?: unknown; sinEvidencia?: unknown };
   const nombres = new Map(AC_DEMO_COMPETENCIAS.map((c) => [c.key, c.nombre]));
   const scores = (Array.isArray(res.scores) ? res.scores : [])
     .filter((s): s is { competency: string; exercise?: unknown; score: number; rationale?: unknown; evidence?: unknown } =>
@@ -70,6 +70,11 @@ export function variablesAcVoz(tipo: AcVozTipo, nombre: string, respuestas: unkn
     const cita = Array.isArray(s.evidence) ? corta(s.evidence.find((e) => typeof e === "string"), 220) : "";
     return `- ${nombres.get(s.competency)} (${s.exercise === "sjt" ? "en los casos" : "en la charola"}): la IA propone ${n} de 5. Razón: ${corta(s.rationale, 420)}${cita ? ` Cita: «${cita}»` : ""}`;
   });
+  for (const s of (Array.isArray(res.sinEvidencia) ? res.sinEvidencia : []).slice(0, 7)) {
+    const x = (s ?? {}) as { competency?: string; exercise?: unknown; motivo?: unknown };
+    if (!x.competency || !nombres.has(x.competency)) continue;
+    propuestas.push(`- ${nombres.get(x.competency)} (${x.exercise === "sjt" ? "en los casos" : "en la charola"}): la IA no propone puntaje por falta de evidencia. Motivo: ${corta(x.motivo, 240)}`);
+  }
 
   return {
     saludo,

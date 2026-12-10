@@ -261,6 +261,19 @@ export default async function ReportPage({ params, searchParams }: { params: { i
             }))}
           />
 
+          {(candidate.acResult.calificacion.sinEvidencia ?? []).length > 0 && (
+            <div className="text-sm text-neutral-700 rounded-md border border-line bg-paper px-3 py-2">
+              <p className="font-medium">{t("Sin evidencia suficiente (sin puntaje)", "Not enough evidence (no score)")}</p>
+              <ul className="mt-1 space-y-0.5">
+                {candidate.acResult.calificacion.sinEvidencia!.map((s) => (
+                  <li key={`${s.competency}-${s.exercise}`}>
+                    <span className="font-medium">{competencyByKey(s.competency)?.name ?? s.competency}</span> ({s.exercise === "sjt" ? "SJT" : t("charola", "in-basket")}): {s.motivo}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {candidate.acResult.calificacion.resumen && (
             <p className="text-sm text-neutral-700 border-t border-line pt-3">{candidate.acResult.calificacion.resumen}</p>
           )}

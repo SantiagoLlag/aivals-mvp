@@ -130,4 +130,5 @@ export function respondido(e: AcDemoEjercicio, r: AcDemoRespuesta | undefined): 
 }
 
 export interface AcDemoScore { competency: string; exercise: "charola" | "sjt"; score: number; rationale: string; evidence: string[] }
-export interface AcDemoResultado { calificado: boolean; resumen: string; scores: AcDemoScore[] }
+export interface AcDemoSinEvidencia { competency: string; exercise: "charola" | "sjt"; motivo: string }
+export interface AcDemoResultado { calificado: boolean; resumen: string; scores: AcDemoScore[]; sinEvidencia?: AcDemoSinEvidencia[] }

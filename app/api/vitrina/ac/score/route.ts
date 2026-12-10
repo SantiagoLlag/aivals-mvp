@@ -42,12 +42,14 @@ export async function POST(req: Request) {
   const keys = AC_DEMO_BLUEPRINT.competencyKeys.filter((k) => !soloCasos.includes(k) || conCasos.has(k));
   const cal = await scoreAc({ ...AC_DEMO_BLUEPRINT, competencyKeys: keys }, captura);
   const valid = new Set(keys);
+  const sinEvidencia = (cal.sinEvidencia ?? []).filter((x) => valid.has(x.competency));
   const out: AcDemoResultado = {
-    calificado: cal.source === "ai" && cal.porCompetencia.length > 0,
+    calificado: cal.source === "ai" && (cal.porCompetencia.length > 0 || sinEvidencia.length > 0),
     resumen: cal.resumen,
     scores: cal.porCompetencia
       .filter((p) => valid.has(p.competency))
       .map((p) => ({ competency: p.competency, exercise: p.exercise, score: p.score, rationale: p.rationale, evidence: p.evidence.filter((e) => typeof e === "string") })),
+    ...(sinEvidencia.length ? { sinEvidencia } : {}),
   };
   return NextResponse.json(out);
 }
