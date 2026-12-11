@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import EntrevistaLive from "@/components/vitrina/EntrevistaLive";
+import VideoPieza from "@/components/vitrina/VideoPieza";
 import { Icon } from "@/components/vitrina/ui";
 import { FLAGS } from "@/lib/flags";
 import { ENTREVISTADORA, PUESTOS, entrevistaLiveConfigured } from "@/lib/vitrina/entrevista";
@@ -42,6 +43,8 @@ export default function EntrevistaPage() {
             <div><dt>Entrega</dt><dd>{FLAGS.vitrinaEntrevistaVisual ? "Mapa de evidencia por competencia" : "Transcripción y evidencia por competencia"}</dd></div>
           </dl>
         </header>
+
+        <VideoPieza pieza={{ slug: "entrevista", nombre: "Entrevistadora por voz" }} />
 
         <section className="vt-sec">
           <h2 className="vt-h2">Elige el puesto y pruébala</h2>

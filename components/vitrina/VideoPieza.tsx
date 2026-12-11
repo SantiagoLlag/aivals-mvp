@@ -1,8 +1,9 @@
-// Video narrado de ~30 s por pieza (FF_VITRINA). Los MP4 viven en public/vitrina/videos/<slug>.mp4
+// Video narrado de ~30 s por pieza (FF_VITRINA), y también de la entrevistadora (slug "entrevista").
+// Los MP4 viven en public/vitrina/videos/<slug>.mp4
 // y llevan los subtítulos quemados, así que no hace falta pista de texto aparte.
 import type { Pieza } from "@/lib/vitrina/catalog";
 
-export default function VideoPieza({ pieza }: { pieza: Pieza }) {
+export default function VideoPieza({ pieza }: { pieza: { slug: Pieza["slug"] | "entrevista"; nombre: string } }) {
   return (
     <section className="vt-sec no-print">
       <h2 className="vt-h2">En 30 segundos</h2>
