@@ -62,6 +62,11 @@ export const FLAGS = {
   // conducta citable, la marca "sin evidencia suficiente" en vez de ponerle 1-2.
   // Apagar con FF_AC_SCORING_V2=0 → scoreAc vuelve EXACTO al evaluador anterior.
   acScoringV2: read("FF_AC_SCORING_V2", true),
+  // Vitrina: demo en vivo del test HUMAN (/vitrina/human/demo, requiere FF_VITRINA). La visitante
+  // responde DISC + Valores + Proceso Pensante, el motor del producto calcula en el servidor y ve
+  // sus resultados y su lectura en tres capas. Nada se guarda.
+  // Apagar con FF_VITRINA_HUMAN_DEMO=0 → la ruta responde 404, su API 404 y desaparecen los enlaces.
+  vitrinaHumanDemo: read("FF_VITRINA_HUMAN_DEMO", true),
 };
 
 export type FlagName = keyof typeof FLAGS;
