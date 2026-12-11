@@ -9,6 +9,7 @@ import { MUESTRA_NOTA } from "@/lib/vitrina/data";
 import { acItems, bigFiveProps, cvProps, humanProps, vozProps } from "@/lib/vitrina/muestra";
 import { vozLiveConfigured } from "@/lib/vitrina/voz";
 import { FLAGS } from "@/lib/flags";
+import { humanDemoEnabled } from "@/lib/vitrina/human-demo-server";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic"; // la llamada en vivo depende de variables de entorno
@@ -42,6 +43,14 @@ export default function PiezaPage({ params }: { params: { slug: string } }) {
           <h2 className="vt-h2">Pruébalo en vivo</h2>
           <p className="vt-lead">Tú eres la jefa. {voz.colaborador} es un colaborador simulado que llega a la defensiva y guarda una razón de fondo que solo aparece si la exploras.</p>
           <VozLive configured={vozLiveConfigured()} contexto={voz.contexto} instrucciones={voz.instrucciones} colaborador={voz.colaborador} />
+        </section>
+      )}
+
+      {pieza.slug === "human" && humanDemoEnabled() && (
+        <section className="vt-sec">
+          <h2 className="vt-h2">Pruébalo tú</h2>
+          <p className="vt-lead">Contesta el HUMAN completo como candidata y al final ve tus resultados: tus tres gráficas DISC, tus motivadores, tu mapa de pensamiento y su lectura. Toma de 15 a 25 minutos.</p>
+          <Link href="/vitrina/human/demo" className="vt-btn vt-btn--solid" style={{ marginTop: 14 }}>Contestar el HUMAN</Link>
         </section>
       )}
 
