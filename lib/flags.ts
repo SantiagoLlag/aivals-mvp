@@ -67,6 +67,10 @@ export const FLAGS = {
   // sus resultados y su lectura en tres capas. Nada se guarda.
   // Apagar con FF_VITRINA_HUMAN_DEMO=0 → la ruta responde 404, su API 404 y desaparecen los enlaces.
   vitrinaHumanDemo: read("FF_VITRINA_HUMAN_DEMO", true),
+  // Vitrina: las llamadas de voz y las lecturas de IA arrancan sin la clave de sesión (?k=...),
+  // para cualquiera que abra el sitio. Gasta créditos de ElevenLabs y de IA sin tope por visita.
+  // Apagar con FF_VITRINA_SIN_CLAVE=0 → vuelven a exigir VITRINA_VOZ_KEY + ?k=, como antes.
+  vitrinaSinClave: read("FF_VITRINA_SIN_CLAVE", true),
 };
 
 export type FlagName = keyof typeof FLAGS;

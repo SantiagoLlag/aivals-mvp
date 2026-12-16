@@ -45,7 +45,7 @@ const bloqueDe = (i: Inst) => (i === "disc" ? "disc" : i === "valores" ? "valore
 
 const vacio = (): HumanDemoRespuestas => ({ disc: {}, valores: {}, pensante: {} });
 
-export default function HumanLive({ test, configured }: { test: PublicTest; configured: boolean }) {
+export default function HumanLive({ test, configured, abierta = false }: { test: PublicTest; configured: boolean; abierta?: boolean }) {
   const PAG = useMemo(() => paginas(test), [test]);
   const [k, setK] = useState<string | null>(null);
   const [fase, setFase] = useState<Fase>("intro");
@@ -69,7 +69,7 @@ export default function HumanLive({ test, configured }: { test: PublicTest; conf
     }
     let stored: string | null = q;
     try { stored = stored ?? window.localStorage.getItem(LS_K); } catch {}
-    setK(stored);
+    setK(stored ?? (abierta ? "abierta" : null));
     try {
       const s = JSON.parse(window.localStorage.getItem(LS_HUMAN) ?? "null");
       if (s && typeof s === "object") {

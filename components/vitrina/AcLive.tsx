@@ -30,7 +30,7 @@ const OBSERVA: Record<string, string[]> = Object.fromEntries(
 
 type Voz = { guia: string; resultados: string } | null; // nombres de las guías de voz, o null si no hay
 
-export default function AcLive({ configured, voz = null }: { configured: boolean; voz?: Voz }) {
+export default function AcLive({ configured, voz = null, abierta = false }: { configured: boolean; voz?: Voz; abierta?: boolean }) {
   const [k, setK] = useState<string | null>(null);
   const [fase, setFase] = useState<Fase>("intro");
   const [idx, setIdx] = useState(0);
@@ -52,7 +52,7 @@ export default function AcLive({ configured, voz = null }: { configured: boolean
     }
     let stored: string | null = q;
     try { stored = stored ?? window.localStorage.getItem(LS_K); } catch {}
-    setK(stored);
+    setK(stored ?? (abierta ? "abierta" : null));
     try {
       const s = JSON.parse(window.localStorage.getItem(LS) ?? "null");
       if (s && typeof s === "object") {

@@ -12,6 +12,7 @@ export function vozLiveConfigured(): boolean {
 }
 
 export function vozKeyOk(k: unknown): boolean {
+  if (FLAGS.vitrinaSinClave) return vozLiveConfigured();
   if (!vozLiveConfigured() || typeof k !== "string" || !k) return false;
   const h = (s: string) => createHash("sha256").update(s).digest();
   return timingSafeEqual(h(k), h(secret()));

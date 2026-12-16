@@ -1,5 +1,6 @@
 // Demo en vivo del test HUMAN (FF_VITRINA_HUMAN_DEMO): la visitante contesta DISC + Valores +
 // Proceso Pensante y ve su resultado. El navegador solo recibe los reactivos, sin claves.
+import { FLAGS } from "@/lib/flags";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,7 +25,7 @@ export default function HumanDemoPage() {
         <p className="vt-prom">Primero respondes como candidata. Al final ves tus resultados y su lectura.</p>
         <p className="vt-note no-print"><Link href="/vitrina/human" style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 40, color: "var(--teal)" }}><span style={{ width: 16, display: "inline-flex" }}><Icon name="back" /></span> Volver a la pieza</Link></p>
       </header>
-      <HumanLive test={publicTest} configured={humanDemoIaConfigured()} />
+      <HumanLive test={publicTest} configured={humanDemoIaConfigured()} abierta={FLAGS.vitrinaSinClave} />
     </Marco>
   );
 }
