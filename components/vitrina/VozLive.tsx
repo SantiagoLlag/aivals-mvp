@@ -6,7 +6,7 @@ import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { Capa, Icon } from "./ui";
 import { Puntajes, type VozScore } from "./demos";
 
-type Props = { configured: boolean; contexto: string; instrucciones: string; colaborador: string };
+type Props = { configured: boolean; contexto: string; instrucciones: string; colaborador: string; abierta?: boolean };
 type Step = "idle" | "call" | "scoring" | "done";
 type Result = { transcript: { role: "agent" | "user"; text: string }[]; resumen: string; scores: VozScore[]; calificado: boolean };
 const LS = "vt_voz_k";
@@ -19,7 +19,7 @@ export default function VozLive(props: Props) {
   );
 }
 
-function Inner({ configured, contexto, instrucciones, colaborador }: Props) {
+function Inner({ configured, contexto, instrucciones, colaborador, abierta = false }: Props) {
   const [k, setK] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState<Step>("idle");
@@ -39,7 +39,7 @@ function Inner({ configured, contexto, instrucciones, colaborador }: Props) {
     }
     let stored: string | null = q;
     try { stored = stored ?? window.localStorage.getItem(LS); } catch {}
-    setK(stored);
+    setK(stored ?? (abierta ? "abierta" : null));
     setReady(true);
   }, []);
 

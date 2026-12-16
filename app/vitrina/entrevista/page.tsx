@@ -49,7 +49,7 @@ export default function EntrevistaPage() {
         <section className="vt-sec">
           <h2 className="vt-h2">Elige el puesto y pruébala</h2>
           <p className="vt-lead">Los tres puestos y sus empresas son ficticios. En un proceso real, el puesto y las competencias los defines tú.</p>
-          <EntrevistaLive configured={entrevistaLiveConfigured()} entrevistadora={ENTREVISTADORA} puestos={puestos} visual={FLAGS.vitrinaEntrevistaVisual} voz={entrevistaVozConfigured() ? ENTREVISTA_VOZ_NOMBRE : null} />
+          <EntrevistaLive abierta={FLAGS.vitrinaSinClave} configured={entrevistaLiveConfigured()} entrevistadora={ENTREVISTADORA} puestos={puestos} visual={FLAGS.vitrinaEntrevistaVisual} voz={entrevistaVozConfigured() ? ENTREVISTA_VOZ_NOMBRE : null} />
         </section>
 
         <section className="vt-sec">

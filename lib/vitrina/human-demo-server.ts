@@ -29,6 +29,7 @@ export function humanDemoIaConfigured(): boolean {
 }
 
 export function humanDemoKeyOk(k: unknown): boolean {
+  if (FLAGS.vitrinaSinClave) return humanDemoIaConfigured();
   if (!humanDemoIaConfigured() || typeof k !== "string" || !k) return false;
   const h = (s: string) => createHash("sha256").update(s).digest();
   return timingSafeEqual(h(k), h(secret()));

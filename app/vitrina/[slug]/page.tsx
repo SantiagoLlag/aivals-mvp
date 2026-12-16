@@ -42,7 +42,7 @@ export default function PiezaPage({ params }: { params: { slug: string } }) {
         <section className="vt-sec">
           <h2 className="vt-h2">Pruébalo en vivo</h2>
           <p className="vt-lead">Tú eres la jefa. {voz.colaborador} es un colaborador simulado que llega a la defensiva y guarda una razón de fondo que solo aparece si la exploras.</p>
-          <VozLive configured={vozLiveConfigured()} contexto={voz.contexto} instrucciones={voz.instrucciones} colaborador={voz.colaborador} />
+          <VozLive abierta={FLAGS.vitrinaSinClave} configured={vozLiveConfigured()} contexto={voz.contexto} instrucciones={voz.instrucciones} colaborador={voz.colaborador} />
         </section>
       )}
 
