@@ -4,6 +4,7 @@ import "./vitrina.css";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FLAGS } from "@/lib/flags";
+import ClaveSesion from "@/components/vitrina/ClaveSesion";
 
 export const metadata: Metadata = {
   title: "Aivals · Evaluaciones y capacitaciones",
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 
 export default function VitrinaLayout({ children }: { children: React.ReactNode }) {
   if (!FLAGS.vitrina) notFound();
-  return <div className="vt">{children}</div>;
+  return (
+    <div className="vt">
+      {FLAGS.vitrinaClavePortada && <ClaveSesion />}
+      {children}
+    </div>
+  );
 }

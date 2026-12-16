@@ -67,6 +67,10 @@ export const FLAGS = {
   // sus resultados y su lectura en tres capas. Nada se guarda.
   // Apagar con FF_VITRINA_HUMAN_DEMO=0 → la ruta responde 404, su API 404 y desaparecen los enlaces.
   vitrinaHumanDemo: read("FF_VITRINA_HUMAN_DEMO", true),
+  // Vitrina: la clave de sesión guiada (?k=...) se acepta en cualquier pantalla, portada incluida,
+  // para compartir un solo enlace. Apagar con FF_VITRINA_CLAVE_PORTADA=0 → solo la leen las
+  // pantallas en vivo, como antes.
+  vitrinaClavePortada: read("FF_VITRINA_CLAVE_PORTADA", true),
 };
 
 export type FlagName = keyof typeof FLAGS;
